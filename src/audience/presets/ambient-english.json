@@ -1,0 +1,17 @@
+{
+  "id": "ambient-english",
+  "name": "Ambient English (general web reader)",
+  "description": "Baseline audience: general-interest web reader, no specialist vocabulary assumed. Useful as a control and as the most conservative rewrite target.",
+  "personaCard": "A general-interest reader on the web. Curious and willing to read, but assumes no specialist vocabulary from any field. Anything a newspaper's business or science section would gloss, gloss.",
+  "zipfThreshold": 3.3,
+  "nativeTiers": [],
+  "collisionTerms": [
+    { "term": "falsified", "misreadAs": "forged or faked", "substituteWith": "disproven by the data" },
+    { "term": "significant", "misreadAs": "large or important", "substituteWith": "statistically detectable" }
+  ],
+  "bannedPhrases": ["delve", "seamless", "game-changer", "in today's fast-paced", "unlock the power", "it's worth noting", "supercharge", "elevate your", "revolutionize", "cutting-edge"],
+  "knownConcepts": [],
+  "quantaPerFold": 4,
+  "foldWords": 160,
+  "channels": ["plaintext", "link-out"]
+}

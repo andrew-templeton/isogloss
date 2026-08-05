@@ -1,0 +1,38 @@
+{
+  "id": "pe-partner",
+  "name": "Private-equity partner",
+  "description": "Managing partner at a mid-market PE firm deciding whether to understand something well enough to invest. Fully fluent in deal vocabulary; not a mathematician, statistician, or engineer.",
+  "personaCard": "A managing partner at a mid-market private-equity firm. High IQ, fully fluent in deal vocabulary (EV, EBITDA, MOIC, bps, ARR, GRR, term sheets, tranches, underwriting, marks, IRR, hurdle rates, holdbacks). NOT a mathematician, statistician, or engineer: never took a stats course past the MBA, has never run an experiment. Motivated: wants to understand the thing well enough to make the call, and wants the deal to be real. Impatient with decoding: reads screenful by screenful, will hover a term that visibly offers an explanation, but will not stop to decode one. If two terms in one screenful force a guess, trust in the document's craft drops and skimming for the price begins.",
+  "zipfThreshold": 3.3,
+  "nativeTiers": [
+    {
+      "id": "deal-vocab",
+      "label": "Deal vocabulary",
+      "terms": ["ebitda", "ebit", "moic", "irr", "arr", "grr", "nrr", "bps", "tranche", "tranches", "earnout", "earnouts", "clawback", "covenant", "covenants", "unitranche", "mezzanine", "holdback", "holdbacks", "escrow", "carve-out", "bolt-on", "roll-up", "recap", "rollover", "syndication", "waterfall", "dpi", "tvpi", "loi", "nda", "qoe", "dataroom", "diligence", "underwrite", "underwriting", "accretive", "accretion", "dilutive", "dilution", "capex", "opex", "wacc", "run-rate", "add-back", "add-backs", "pro-forma", "top-line", "hurdle", "marks", "multiples", "leverage", "leveraged", "amortization"]
+    },
+    {
+      "id": "business-vocab",
+      "label": "Modern business vocabulary the ambient baseline underrates",
+      "terms": ["onboarding", "churn", "cac", "ltv", "saas", "martech", "fintech", "kpi", "kpis", "okr", "okrs", "roadmap", "playbook", "repricing", "upsell", "cross-sell", "renewals", "pipeline", "backlog", "headcount", "offboarding", "gtm"]
+    }
+  ],
+  "collisionTerms": [
+    { "term": "falsified", "misreadAs": "forged or faked", "substituteWith": "disproven by the data" },
+    { "term": "falsifiable", "misreadAs": "able to be forged", "substituteWith": "testable with an objective pass/fail" },
+    { "term": "prior", "misreadAs": "previous (as in prior year)", "substituteWith": "today's estimate, before new data" },
+    { "term": "posterior", "misreadAs": "anatomy, or simply later", "substituteWith": "the updated estimate after the data" },
+    { "term": "holdout", "misreadAs": "a party refusing to sign", "substituteWith": "held-back control group" },
+    { "term": "regression", "misreadAs": "going backwards / getting worse", "substituteWith": "the statistical trend fit" },
+    { "term": "significant", "misreadAs": "large or important", "substituteWith": "statistically detectable" },
+    { "term": "instrumentation", "misreadAs": "an engineering build", "substituteWith": "baseline tracking" },
+    { "term": "distributional", "misreadAs": "distribution (logistics or investor payouts)", "substituteWith": "the mix of what the system sees" },
+    { "term": "classifier", "misreadAs": "someone who classifies documents", "substituteWith": "the AI model that sorts cases" },
+    { "term": "hysteresis", "misreadAs": "nothing - opaque", "substituteWith": "deliberately separated proceed and stop thresholds" },
+    { "term": "stochastic", "misreadAs": "nothing - opaque", "substituteWith": "randomness-driven" }
+  ],
+  "bannedPhrases": ["delve", "seamless", "game-changer", "in today's fast-paced", "unlock the power", "it's worth noting", "supercharge", "elevate your", "revolutionize", "cutting-edge", "at the end of the day"],
+  "knownConcepts": ["maintenance capex", "working capital", "customer churn", "unit economics", "payback period", "discounted cash flow", "quality of earnings", "management fee", "carried interest", "purchase price allocation"],
+  "quantaPerFold": 4,
+  "foldWords": 180,
+  "channels": ["plaintext", "hovertext", "mid-prose-viz", "link-out"]
+}

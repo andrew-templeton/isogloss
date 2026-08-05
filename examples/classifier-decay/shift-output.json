@@ -1,0 +1,137 @@
+{
+  "audienceId": "pe-partner",
+  "producer": "anthropic:claude-opus-4-8",
+  "judges": [
+    "openai:gpt-5.6-sol"
+  ],
+  "plan": {
+    "audienceId": "pe-partner",
+    "findings": [
+      {
+        "term": "classifier's",
+        "occurrences": 1,
+        "audienceZipf": 3.123797663280939,
+        "ambientZipf": 3.123797663280939,
+        "standing": "collision",
+        "misreadAs": "someone who classifies documents",
+        "treatment": "substitute",
+        "rationale": "audience confidently misreads this as \"someone who classifies documents\"; hover cannot save a term the reader doesn't know to distrust",
+        "spans": [
+          {
+            "start": 17,
+            "end": 29
+          }
+        ]
+      },
+      {
+        "term": "distributional",
+        "occurrences": 1,
+        "audienceZipf": 2.8342608313000164,
+        "ambientZipf": 2.8342608313000164,
+        "standing": "collision",
+        "misreadAs": "distribution (logistics or investor payouts)",
+        "treatment": "substitute",
+        "rationale": "audience confidently misreads this as \"distribution (logistics or investor payouts)\"; hover cannot save a term the reader doesn't know to distrust",
+        "spans": [
+          {
+            "start": 61,
+            "end": 75
+          }
+        ]
+      },
+      {
+        "term": "populace",
+        "occurrences": 1,
+        "audienceZipf": 3.114425067010065,
+        "ambientZipf": 3.114425067010065,
+        "standing": "jargon",
+        "treatment": "substitute",
+        "rationale": "incidental term of art: replace it rather than defining it",
+        "spans": [
+          {
+            "start": 150,
+            "end": 158
+          }
+        ]
+      }
+    ],
+    "folds": [
+      {
+        "index": 0,
+        "start": 0,
+        "end": 181,
+        "novelTerms": [
+          "classifier's",
+          "distributional",
+          "populace"
+        ],
+        "figures": [],
+        "quanta": 3,
+        "cap": 4,
+        "overloaded": false
+      }
+    ],
+    "overloadedFolds": 0,
+    "nonNativeRate": 0.10714285714285714
+  },
+  "result": {
+    "rephrased": "The model's accuracy degrades over time because the inputs it sees keep shifting: the customer mix changes, and so do the ways customers react to what it produces. Budget accordingly, because this is not a one-time purchase; it needs periodic re-tuning.",
+    "edits": [
+      {
+        "term": "classifier's",
+        "treatment": "substitute",
+        "before": "the classifier's performance",
+        "after": "the model's accuracy",
+        "rationale": "'Classifier' would be misread as a person who sorts documents; 'model' names the AI system in terms the reader owns."
+      },
+      {
+        "term": "distributional",
+        "treatment": "substitute",
+        "before": "distributional shift in the observed inputs",
+        "after": "the inputs it sees keep shifting: the customer mix changes",
+        "rationale": "'Distributional' would be misread as logistics or investor payouts; restated as the customer mix shifting, which is the actual meaning."
+      },
+      {
+        "term": "populace",
+        "treatment": "substitute",
+        "before": "reactions to outputs of the populace it communicates with",
+        "after": "the ways customers react to what it produces",
+        "rationale": "Incidental term of art replaced with 'customers,' the concrete population meant here."
+      },
+      {
+        "term": "takeaway",
+        "treatment": "surface implication",
+        "before": "(implicit)",
+        "after": "Budget accordingly, because this is not a one-time purchase; it needs periodic re-tuning.",
+        "rationale": "The source states decay-from-drift only implicitly; the buyer needs the explicit consequence that ongoing re-tuning must be funded."
+      }
+    ]
+  },
+  "bannedViolations": [],
+  "equivalence": {
+    "pass": true,
+    "verdicts": [
+      {
+        "judgeId": "openai:gpt-5.6-sol",
+        "retell": "The model will become less accurate as the customer mix and customer behavior change. Budget for ongoing re-tuning, not a one-time implementation.",
+        "carriesTakeaway": true,
+        "drift": ""
+      }
+    ]
+  },
+  "legibility": {
+    "before": {
+      "flaggedTerms": 3,
+      "collisionTerms": 2,
+      "nonNativeRate": 0.10714285714285714,
+      "overloadedFolds": 0
+    },
+    "after": {
+      "flaggedTerms": 3,
+      "collisionTerms": 0,
+      "nonNativeRate": 0.07317073170731707,
+      "overloadedFolds": 0
+    },
+    "improved": true
+  }
+}

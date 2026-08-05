@@ -1,0 +1,27 @@
+{
+  "id": "general-exec",
+  "name": "General executive",
+  "description": "Operating executive (CEO/COO/GM register): fluent in business language, allergic to method vocabulary, reads for decisions.",
+  "personaCard": "An operating executive - CEO, COO, or GM of a mid-size company. Fluent in P&L, budget, and org vocabulary. NOT fluent in statistics, engineering, or academic method language. Reads for the decision: what changes, what it costs, who owns it, when we know if it worked. Motivated but time-boxed; a paragraph that delays the 'so what' gets skimmed. Will hover a term that visibly offers an explanation.",
+  "zipfThreshold": 3.3,
+  "nativeTiers": [
+    {
+      "id": "operating-vocab",
+      "label": "Operating vocabulary",
+      "terms": ["ebitda", "kpi", "kpis", "headcount", "churn", "onboarding", "quarterly", "forecast", "budget", "variance", "margin", "margins", "pricing", "renewals", "pipeline", "backlog", "capex", "opex", "run-rate", "top-line", "bottom-line", "gtm", "roi"]
+    }
+  ],
+  "collisionTerms": [
+    { "term": "falsified", "misreadAs": "forged or faked", "substituteWith": "disproven by the data" },
+    { "term": "prior", "misreadAs": "previous (as in prior quarter)", "substituteWith": "today's estimate, before new data" },
+    { "term": "holdout", "misreadAs": "a person refusing to cooperate", "substituteWith": "held-back comparison group" },
+    { "term": "regression", "misreadAs": "getting worse", "substituteWith": "the statistical trend fit" },
+    { "term": "significant", "misreadAs": "large or important", "substituteWith": "statistically detectable" },
+    { "term": "classifier", "misreadAs": "someone who classifies documents", "substituteWith": "the AI model that sorts cases" }
+  ],
+  "bannedPhrases": ["delve", "seamless", "game-changer", "in today's fast-paced", "unlock the power", "it's worth noting", "supercharge", "elevate your", "revolutionize", "cutting-edge", "at the end of the day", "synergy"],
+  "knownConcepts": ["maintenance cost", "customer mix", "staff turnover", "payback period", "pilot program", "vendor contract"],
+  "quantaPerFold": 4,
+  "foldWords": 160,
+  "channels": ["plaintext", "hovertext", "link-out"]
+}

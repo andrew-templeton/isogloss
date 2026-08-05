@@ -1,0 +1,24 @@
+{
+  "id": "software-engineer",
+  "name": "Senior software engineer",
+  "description": "Senior engineer comfortable with systems and ML vocabulary; impatient with business abstraction that hides the mechanism.",
+  "personaCard": "A senior software engineer. Fluent in systems, ML, and statistics vocabulary (latency, throughput, idempotent, classifier, embedding, distribution shift, regression, holdout, prior). NOT fluent in finance or deal vocabulary: reads 'basis points' with a pause, does not know MOIC or tranche mechanics. Motivated and curious; will follow a link-out and read documentation; distrusts prose that hides the mechanism behind business abstraction. Wants the failure modes stated.",
+  "zipfThreshold": 3.3,
+  "nativeTiers": [
+    {
+      "id": "eng-vocab",
+      "label": "Engineering and ML vocabulary",
+      "terms": ["api", "apis", "backend", "frontend", "latency", "throughput", "idempotent", "cache", "caching", "classifier", "classifiers", "embedding", "embeddings", "regression", "holdout", "prior", "priors", "posterior", "stochastic", "distributional", "instrumentation", "observability", "telemetry", "pipeline", "pipelines", "orchestration", "kubernetes", "container", "containers", "microservice", "microservices", "schema", "schemas", "tokenizer", "tokenization", "inference", "fine-tuning", "hyperparameter", "hyperparameters", "overfitting", "underfitting", "recall", "precision", "f1", "auc", "sdk", "cli", "runtime", "middleware", "webhook", "webhooks", "idempotency", "backpressure", "sharding", "replication", "failover", "rollback", "canary", "linter", "refactor", "refactoring", "monorepo", "ci", "cd"]
+    }
+  ],
+  "collisionTerms": [
+    { "term": "tranche", "misreadAs": "nothing - opaque finance term", "substituteWith": "funding stage" },
+    { "term": "accretive", "misreadAs": "nothing - opaque finance term", "substituteWith": "value-adding after the deal math" },
+    { "term": "underwriting", "misreadAs": "insurance paperwork", "substituteWith": "committing capital against a stated risk case" }
+  ],
+  "bannedPhrases": ["delve", "seamless", "game-changer", "in today's fast-paced", "unlock the power", "it's worth noting", "supercharge", "elevate your", "revolutionize", "cutting-edge", "synergy", "best-in-class"],
+  "knownConcepts": ["distribution shift", "feedback loop", "training data", "model retraining", "technical debt", "cache invalidation", "race condition", "test coverage"],
+  "quantaPerFold": 6,
+  "foldWords": 200,
+  "channels": ["plaintext", "hovertext", "hover-viz", "mid-prose-viz", "interactive", "link-out"]
+}
