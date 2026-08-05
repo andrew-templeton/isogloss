@@ -48,6 +48,15 @@ export { routeTerm, type Treatment, type RoutedTerm } from './channels/routing.j
 export { foldReport, type Fold } from './folds/quanta.js'
 export { buildPlan, type RewritePlan, type PlannedTerm } from './plan/plan.js'
 export {
+  frontierPolicy,
+  resolveFrontier,
+  frontierPresets,
+  type FrontierPoint,
+  type FrontierPreset,
+  type FrontierPolicy,
+  type MovementBias,
+} from './frontier/frontier.js'
+export {
   generateStructured,
   openAiLlm,
   anthropicLlm,

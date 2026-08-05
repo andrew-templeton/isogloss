@@ -1,0 +1,456 @@
+{
+  "blocks": [
+    {
+      "id": "lawyer-scientist",
+      "registerA": "a lawyer",
+      "registerB": "a research scientist",
+      "collisions": [
+        {
+          "term": "control",
+          "readingA": "Legal power or dominion over a person, entity, or asset: controlling interest, change of control, care, custody, and control.",
+          "readingB": "The comparison condition or group from which the manipulated variable is absent, isolating the treatment effect: control group, negative control, well-controlled study.",
+          "rationale": "Corporate, securities, and custody law lean on control constantly; experimental design is defined by it. Dominion over an entity vs the untreated comparison condition are distinct denotations, not broader/narrower senses of one meaning. Each reader's parse is instant and confident: 'the control was inadequate' is a governance claim to one and a methods critique to the other.",
+          "votes": 3
+        },
+        {
+          "term": "trial",
+          "readingA": "The courtroom adjudication of a dispute before a judge or jury; the main event all litigation builds toward or settles away from.",
+          "readingB": "A single experimental run or repetition (Bernoulli trials, behavioral trials), or a designed study such as a randomized controlled trial.",
+          "rationale": "Both communities use the word weekly; the readings share only the faint ancestor 'a test'. A scientist reading 'the trial was terminated early' thinks stopping rules and data safety monitoring boards; a lawyer thinks mistrial or settlement. Genuinely different denotations with no felt ambiguity on either side.",
+          "votes": 3
+        },
+        {
+          "term": "power",
+          "readingA": "Legal authority or capacity to act: power of attorney, police power, powers granted to the board under the bylaws.",
+          "readingB": "The probability a study detects a true effect (statistical power, an underpowered study); in physical sciences, the rate of energy transfer in watts.",
+          "rationale": "Both registers use the bare word daily. The legal sense is authorization to act; the statistical sense is a detection probability fixed at design time. 'The power was inadequate' is a confident, entirely different sentence in each register: ultra vires in one, sample-size failure in the other. Divergent denotations, not one sense at two widths.",
+          "votes": 3
+        },
+        {
+          "term": "significant",
+          "readingA": "Substantively important; large enough to matter to the outcome or the parties: significant harm, significant risk. A judgment of magnitude and importance.",
+          "readingB": "Cleared a statistical threshold such as p < 0.05: the result is unlikely under the null. Says nothing about whether the effect is large or important.",
+          "rationale": "Possibly the highest-stakes collision in expert testimony. Both communities use the word constantly, and the readings are orthogonal: a result can be statistically significant yet trivially small, or important yet nonsignificant. That orthogonality proves this is divergence, not a broader/narrower pair. Neither reader feels ambiguity, which is exactly why cross-register documents mislead.",
+          "votes": 3
+        },
+        {
+          "term": "bias",
+          "readingA": "Culpable prejudice or partiality in a decision-maker that poisons the proceeding: juror bias, judicial bias requiring recusal. A defect in a person.",
+          "readingB": "Systematic deviation of an estimate or sampling process from the true value: selection bias, biased estimator. A value-neutral technical property; no bad actor implied.",
+          "rationale": "Both use the word daily, and the framings actively invert across the boundary: 'the study is biased' is a routine methods statement to a scientist and sounds like an accusation of partiality to the legal ear. Moral-attitudinal defect vs neutral statistical property is a genuine framing divergence, not a narrowing, and neither reader senses the other frame.",
+          "votes": 3
+        },
+        {
+          "term": "material",
+          "readingA": "Adjective: important enough to affect the legal outcome. A material fact, material breach, material misrepresentation. It is an outcome-relevance qualifier, nothing physical about it.",
+          "readingB": "Noun: the physical substance studied or used in an experiment. Materials and Methods, sample material, novel 2D materials.",
+          "rationale": "Litigators and transactional lawyers use it in nearly every document; scientists put it in section headings. Different part of speech and denotation: outcome-relevance qualifier vs physical substance, not sense-widths of one meaning. Neither reader pauses. Fails if scientists are shown to routinely use the outcome-relevance sense unprompted; in practice they reach for 'significant' or 'relevant' instead.",
+          "votes": 2
+        },
+        {
+          "term": "deposition",
+          "readingA": "Sworn out-of-court witness testimony taken under oath during discovery, transcribed for later use and impeachment.",
+          "readingB": "The physical laying down of material onto a surface or site: chemical vapor deposition, sediment deposition, amyloid deposition.",
+          "rationale": "Litigators spend careers taking depositions; chemists, geologists, and biologists write about vapor, sediment, and protein deposition routinely. Sworn pretrial testimony vs material accumulating on a surface: unrelated denotations from the same Latin root, and neither community ever feels the other sense.",
+          "votes": 2
+        },
+        {
+          "term": "error",
+          "readingA": "A mistake of law or procedure by the court below, graded by appellate consequence: reversible error, harmless error, plain error. Someone got it wrong.",
+          "readingB": "The expected, quantified deviation between measurement and true value: error bars, standard error, the error term. Not a mistake; no fault implied.",
+          "rationale": "Appellate practice is organized around error; measurement science reports error in every figure. The fault framing flips across the boundary: 'a 5% error rate' reads as malpractice to one side and as routine, well-characterized variability to the other. Both top-frequency terms; genuinely divergent framings with no felt ambiguity either way.",
+          "votes": 2
+        }
+      ],
+      "stable": [
+        {
+          "term": "threshold",
+          "sharedReading": "A critical boundary value that must be crossed before a consequence triggers; below it nothing happens, above it the regime changes. Threshold question, statutory threshold / detection threshold, significance threshold.",
+          "rationale": "Same conceptualization on both sides: a regime-flipping boundary, with nothing gradual beneath it. Very high frequency in briefs, statutes, methods sections, and results. No divergent lurking sense in either register; the doorway etymology is inert and carries the same analogy anyway.",
+          "votes": 3
+        },
+        {
+          "term": "corroborate",
+          "sharedReading": "An independent second source that raises the credibility of an existing claim precisely because it was not derived from the same origin: corroborating testimony / corroborating evidence from an independent replication.",
+          "rationale": "The concept is identical and precise in both registers, including the load-bearing independence requirement: a copy of the first source corroborates nothing in either field. Routine in evidence law and in research writing alike, with no lurking second meaning.",
+          "votes": 3
+        },
+        {
+          "term": "outlier",
+          "sharedReading": "A member of a set lying far from the central mass of its peers, treated with suspicion and requiring either special explanation or exclusion: an outlier decision among the circuits / an outlier data point.",
+          "rationale": "Same conceptualization down to the operational consequence: you must either explain it or justify discarding it, and silently keeping it distorts the picture. Both communities use it freely in analytic prose. No divergent second meaning exists on either side.",
+          "votes": 3
+        },
+        {
+          "term": "misconduct",
+          "sharedReading": "A breach of the profession's codified integrity norms, adjudicated by an institutional tribunal with expulsion as the terminal sanction: attorney misconduct and disbarment / research misconduct (fabrication, falsification, plagiarism) and debarment.",
+          "rationale": "The shared conceptualization is exact, including the institutional machinery: bar discipline on one side, ORI and university panels on the other. Both are terms of art used routinely in each community's governance writing. No second sense diverges.",
+          "votes": 3
+        },
+        {
+          "term": "disclosure",
+          "sharedReading": "Obligatory revelation of information the counterparty or community is entitled to, where concealment is itself the sanctionable offense: discovery and securities disclosures / conflict-of-interest, funding, and data disclosures.",
+          "rationale": "Every sub-sense on both sides (patent disclosure, whistleblower disclosure, COI disclosure) instantiates the same schema: entitled recipient, mandatory revelation, sanction for withholding. Very high frequency in both registers; no divergent reading lurks.",
+          "votes": 3
+        },
+        {
+          "term": "rebuttal",
+          "sharedReading": "A structured counter-presentation, owed by procedure to the party whose position was attacked, aimed at neutralizing a specific challenge rather than opening a new front: rebuttal evidence and witnesses / rebuttal letters to reviewers and published replies.",
+          "rationale": "Same conceptualization including the proceduralized right of response: trial and expert practice on one side, peer review and comment-reply exchanges on the other. Routine in both communities' own writing, and no divergent second meaning exists.",
+          "votes": 3
+        },
+        {
+          "term": "smoking gun",
+          "sharedReading": "A single piece of evidence so decisive it settles the question by itself, typically found amid masses of indecisive material: the smoking-gun email in discovery / the smoking-gun observation for a hypothesis.",
+          "rationale": "Identical analogy in both registers, used unironically in professional prose: litigators hunt smoking guns in document productions, and scientists label decisive predicted signatures the smoking gun for a theory (e.g. primordial B-modes for inflation). Two words, high frequency, no lurking divergent sense.",
+          "votes": 3
+        },
+        {
+          "term": "framework",
+          "sharedReading": "The pre-existing organizing structure of rules or concepts inside which specific work is positioned and against which it is evaluated: statutory or regulatory framework / theoretical or analytical framework.",
+          "rationale": "Identical concept with different substrate (doctrine vs theory). Ubiquitous in both registers' prose, often in the same sentence position ('within the framework of...'). No competing second sense on either side, so nothing lurks to diverge.",
+          "votes": 2
+        }
+      ]
+    },
+    {
+      "id": "exec-mleng",
+      "registerA": "a business executive",
+      "registerB": "a machine-learning engineer",
+      "collisions": [
+        {
+          "term": "pipeline",
+          "readingA": "the queue of prospective deals or sales opportunities moving through stages toward close ('our Q3 pipeline is thin')",
+          "readingB": "a chained sequence of data-processing or training steps (ingest, transform, train, evaluate) executed as one automated flow",
+          "rationale": "Both registers use it daily and unqualified. Denotations are disjoint: a forecastable inventory of revenue opportunities vs an executable DAG of compute steps. 'The pipeline broke' means lost deals to one reader and a failed job to the other; neither pauses to disambiguate.",
+          "votes": 3
+        },
+        {
+          "term": "model",
+          "readingA": "the business or financial model: how the company makes money, or the spreadsheet projecting it ('the model shows breakeven in Q2')",
+          "readingB": "a trained statistical artifact, learned parameters mapping inputs to predictions",
+          "rationale": "Extremely high frequency on both sides with confident, non-overlapping defaults. 'Update the model' is a re-forecast to one and a retrain to the other. Not broader/narrower: revenue architecture vs fitted function are different objects, not nested senses.",
+          "votes": 3
+        },
+        {
+          "term": "feature",
+          "readingA": "a unit of product functionality shipped to customers ('the roadmap has three new features')",
+          "readingB": "an input variable or engineered column fed to a model",
+          "rationale": "Both communities use it constantly. 'Feature engineering' reads as building product capabilities to an executive and as constructing predictive inputs to an MLE; 'we cut features' means opposite kinds of scope. Genuinely different denotations, each held without any felt ambiguity.",
+          "votes": 3
+        },
+        {
+          "term": "distribution",
+          "readingA": "the channels and logistics that get product to market ('our distribution strategy', distribution partners, DCs)",
+          "readingB": "a probability distribution over data; 'the distribution shifted' means the statistical properties of inputs changed",
+          "rationale": "Core vocabulary in both registers. Channel economics vs probability measure share nothing but the word. A sentence like 'distribution changed after launch' is a supply-chain event to one reader and covariate shift to the other, and both are certain of their parse.",
+          "votes": 3
+        },
+        {
+          "term": "production",
+          "readingA": "manufacturing output: the factory floor, production runs, production costs",
+          "readingB": "the live serving environment; 'in production' means deployed to real traffic, as opposed to dev or staging",
+          "rationale": "Routine both sides. 'Production issues' is line stoppage vs a live-serving incident; 'production capacity' is units per day vs serving headroom. Different framings of unrelated systems, not one sense at two granularities.",
+          "votes": 3
+        },
+        {
+          "term": "precision",
+          "readingA": "exactness and care in execution ('precision operations', precise numbers), roughly a synonym for accuracy",
+          "readingB": "the metric TP/(TP+FP), explicitly distinct from accuracy; a model can be highly precise while missing most positives",
+          "rationale": "Both use it routinely. The collision is sharp because the exec reading treats precision as general correctness while the MLE reading is a specific ratio that can coexist with terrible overall performance; '95% precision' quietly overclaims to the executive ear.",
+          "votes": 3
+        },
+        {
+          "term": "target",
+          "readingA": "a goal or quota to hit ('we missed our revenue target'), aspirational and negotiated",
+          "readingB": "the ground-truth label a supervised model is trained to predict, the y in (X, y)",
+          "rationale": "Ubiquitous in both registers. Aspirational quota vs observed label are different categories: one is set by management and can be sandbagged, the other is data. 'The targets were wrong' means unrealistic goals to one reader and label noise to the other.",
+          "votes": 3
+        },
+        {
+          "term": "recall",
+          "readingA": "a product recall: pulling defective goods from the market, a costly liability event",
+          "readingB": "the metric TP/(TP+FN): the fraction of true positives the model actually catches",
+          "rationale": "Both routine ('vehicle recall' in exec press vs precision/recall tradeoffs in every eval writeup). The readings are fully disjoint denotations with opposite valence: 'high recall' is a disaster to an executive and a virtue to an engineer. Nobody stops to check.",
+          "votes": 2
+        }
+      ],
+      "stable": [
+        {
+          "term": "benchmark",
+          "sharedReading": "an external standardized reference you measure yourself against to claim relative performance ('beat the benchmark')",
+          "rationale": "Executives benchmark KPIs against industry peers; MLEs evaluate on standard datasets and leaderboards. Identical conceptualization: performance only means something relative to an agreed comparison point, and gaming the benchmark is a recognized failure in both. No strong divergent second sense on either side.",
+          "votes": 3
+        },
+        {
+          "term": "baseline",
+          "sharedReading": "the simple internal reference point from which improvement is measured; anything fancier must beat it to justify its cost",
+          "rationale": "Baseline budget/forecast vs baseline model: same concept, including the shared norm that you are cheating if you never establish one. Distinct from benchmark (internal floor vs external peer). Both use it routinely and neither has a competing common meaning.",
+          "votes": 3
+        },
+        {
+          "term": "throughput",
+          "sharedReading": "units processed per unit time through a system; the flow-rate capacity of the whole chain, limited by its slowest stage",
+          "rationale": "Factory throughput and inference throughput are the same quantity over different substrates, and both communities reason about it the same way (queues, constraints, batch sizes). Common in ops reviews and in serving-performance docs alike; no lurking second sense.",
+          "votes": 3
+        },
+        {
+          "term": "overhead",
+          "sharedReading": "cost consumed by keeping the system running that produces no output directly; the tax you pay before any useful work happens",
+          "rationale": "Corporate overhead (G&A) and computational overhead (orchestration, serialization, memory) share the exact frame: unavoidable indirect cost you try to amortize over more useful work. Both registers use it constantly with the same accounting instinct.",
+          "votes": 3
+        },
+        {
+          "term": "deployment",
+          "sharedReading": "committing an asset into active service where it starts earning (or losing) against real conditions, as opposed to sitting in reserve",
+          "rationale": "Executives deploy capital and teams; MLEs deploy models to production. Same conceptualization: an asset creates value only once fielded, and fielding is the moment risk becomes real. Both use it as a routine milestone verb; no common divergent reading.",
+          "votes": 3
+        },
+        {
+          "term": "black box",
+          "sharedReading": "a system you can only judge by inputs and outputs because its internals are opaque, which makes trust and debugging expensive",
+          "rationale": "Executives call an opaque team, vendor, or pricing process a black box; MLEs call an uninterpretable model one. The concept, including the implied governance problem (you cannot audit what you cannot open), transfers exactly. Routine phrase in both registers.",
+          "votes": 3
+        },
+        {
+          "term": "feedback loop",
+          "sharedReading": "outputs recirculating as inputs so the system amplifies or corrects itself over time; the loop, not any single pass, determines where you end up",
+          "rationale": "Customer-feedback and incentive loops for executives; deployed models shaping their own future training data for MLEs. Identical dynamics vocabulary (virtuous/vicious, reinforcing/dampening) on both sides, used routinely, with no divergent competing sense.",
+          "votes": 3
+        },
+        {
+          "term": "utilization",
+          "sharedReading": "the fraction of an expensive resource's available time spent doing productive work; low utilization means you are paying for idleness",
+          "rationale": "Billable or asset utilization for executives, GPU or cluster utilization for MLEs. Same metric shape, same economic instinct (raise it, but past a point queuing pain explodes), same denominator logic. Routine in both registers with no divergent second meaning.",
+          "votes": 3
+        }
+      ]
+    },
+    {
+      "id": "structeng-swarch",
+      "registerA": "a structural engineer",
+      "registerB": "a software architect",
+      "collisions": [
+        {
+          "term": "code",
+          "readingA": "The governing design standard (IBC, ACI 318, Eurocode). \"The code requires...\" means the regulatory document mandates it; \"code check\" means verifying a member against those provisions.",
+          "readingB": "Source code - the program text itself. \"Check the code\" means read the implementation; \"code review\" means scrutinize the diff.",
+          "rationale": "Both registers use bare \"code\" dozens of times per document with zero felt ambiguity, and the denotations share nothing: a legal conformance standard vs the artifact being built. \"Per code\" and \"in code\" are near-opposite referents (external mandate vs internal implementation). Wrong if structural engineers routinely said \"the building code\" in full - they don't; bare \"code\" is standard.",
+          "votes": 3
+        },
+        {
+          "term": "concrete",
+          "readingA": "The material: cement, aggregate, water. Cast-in-place or precast; the thing with compressive strength f'c that cracks, creeps, and cures.",
+          "readingB": "Non-abstract: a concrete class or concrete implementation is one that can actually be instantiated, as opposed to an interface or abstract base.",
+          "rationale": "Ubiquitous in both registers (concrete design vs \"depend on abstractions, not concretions\"). Denotations are unrelated - a physical material vs a position on the abstraction axis. Neither reader would pause: \"concrete implementation\" parses instantly and differently for each. Kept from the hint pool because nothing stronger displaces it - it is the canonical pair for this register pairing.",
+          "votes": 3
+        },
+        {
+          "term": "member",
+          "readingA": "A load-carrying structural element: beam, column, brace, chord. \"Member sizing\", \"compression member\", \"member forces\".",
+          "readingB": "A field or method belonging to a class: \"member variable\", \"private member\", \"member function\".",
+          "rationale": "Both communities use \"member\" constantly and confidently: physical element in a load path vs named constituent of a type. The framings are disjoint (force-carrying object vs namespace entry), so a sentence like \"access to that member is restricted\" reads as site safety to A and encapsulation to B with neither noticing ambiguity.",
+          "votes": 3
+        },
+        {
+          "term": "column",
+          "readingA": "A vertical compression member carrying gravity load down the structure; the thing that buckles, that you never want to lose (strong column, weak beam).",
+          "readingB": "A field of a database table (or columnar storage layout): \"add a column\", \"index that column\", \"column-oriented store\".",
+          "rationale": "Extremely high everyday frequency on both sides, fully divergent denotations: physical load path element vs data schema attribute. \"Dropping a column\" is a catastrophe in reading A and a routine migration in reading B - a clean untrue analogy with confident, unhesitating readers on both sides.",
+          "votes": 3
+        },
+        {
+          "term": "service",
+          "readingA": "The normal in-use condition: service loads, serviceability limit state, \"in service\" - the everyday demands a structure sees, as opposed to ultimate/factored conditions.",
+          "readingB": "An independently deployable networked component: microservice, service boundary, service mesh, \"stand up a new service\".",
+          "rationale": "Both registers lean on \"service\" as a core technical term (SLS design vs service-oriented architecture) with entirely different denotations: an operating regime vs a software unit. \"Service level\" is the tell - performance-under-normal-use category to A, an SLA/SLO contract on a component to B - and neither reader would stop to check.",
+          "votes": 3
+        },
+        {
+          "term": "drift",
+          "readingA": "Lateral displacement of one story relative to the next under wind or seismic load - story drift, drift limits (h/400), the quantity that governs tall-building stiffness.",
+          "readingB": "Divergence of live state from the declared/desired state over time: configuration drift, schema drift, model drift. The running system quietly stops matching the source of truth.",
+          "rationale": "High frequency in both registers (drift limits are a governing check; drift detection is a whole infra tooling category). Denotations differ in kind: an instantaneous elastic displacement under load vs a slow temporal divergence from a specification. Both readers parse \"we have a drift problem\" confidently and incompatibly.",
+          "votes": 3
+        },
+        {
+          "term": "partition",
+          "readingA": "A non-load-bearing interior dividing wall. Shows up constantly as \"partition allowance\" in live loads and \"demountable partitions\" on drawings - the walls you may remove without structural consequence.",
+          "readingB": "A shard of data distributed across nodes, or a network split severing communication between them - \"partition tolerance\", \"repartition the topic\", Kafka partitions.",
+          "rationale": "Routine in both registers with unrelated denotations: an intentionally non-structural physical divider vs either a data-distribution unit or a failure event. Ironically inverted stakes: partitions are the one wall class A can ignore structurally, while partitions are the failure case B's whole CAP tradeoff exists to survive.",
+          "votes": 3
+        },
+        {
+          "term": "compression",
+          "readingA": "Axial squeezing force or stress: compression members, compressive strength, the compression block in a beam. The regime where buckling lives.",
+          "readingB": "Encoding data in fewer bytes: gzip the payload, compression ratio, compressed columnar storage, image compression.",
+          "rationale": "Both registers use it daily and neither meaning gestures at the other: a mechanical stress state vs an information-encoding transform. \"Compression failure\" is a crushed column to A and a corrupt archive or bad codec to B - confidently divergent denotations with no broader/narrower relationship.",
+          "votes": 3
+        }
+      ],
+      "stable": [
+        {
+          "term": "load-bearing",
+          "sharedReading": "The element that actually carries the system: remove or weaken it and the whole thing comes down, even if it looks unremarkable. Distinguishes components you may freely change from those whose removal is catastrophic.",
+          "rationale": "Canonical for A (load-bearing wall vs partition) and a fully naturalized idiom in B (\"that comment/config/regex is load-bearing\"). The analogical transfer is exact: an unglamorous element silently in the critical path of collapse. No divergent second sense lurks on either side. Kept from the hint pool because it remains the cleanest stable term for this pair.",
+          "votes": 3
+        },
+        {
+          "term": "failure mode",
+          "sharedReading": "A distinct, enumerable way the artifact can fail - buckling vs shear vs fatigue; crash vs timeout vs silent corruption - catalogued in advance so each can be designed against, with the worst modes (sudden, silent) prioritized.",
+          "rationale": "Both registers use the phrase constantly and inherit the same FMEA-style conceptualization: failure is not one event but a taxonomy, and design means choosing which modes you accept. Even the shared preference structure transfers (ductile/loud failure over brittle/silent). Two words, no lurking divergent reading on either side.",
+          "votes": 3
+        },
+        {
+          "term": "capacity",
+          "sharedReading": "The maximum demand the element or system can sustain before failure or unacceptable degradation - always evaluated as a ratio against expected demand, with headroom deliberately designed in.",
+          "rationale": "Demand/capacity is the central fraction of structural design; capacity planning is the same fraction for throughput, storage, and connections. The conceptualization is identical: a scalar ceiling compared against imposed load, with margin as the design variable. Both sides use it in nearly every document; no strong second meaning competes in either register.",
+          "votes": 3
+        },
+        {
+          "term": "resilience",
+          "sharedReading": "The ability to absorb a disturbance, degrade in a controlled way rather than collapse, and recover function afterward - measured by recovery time and residual function, not just by whether failure occurred.",
+          "rationale": "Seismic resilience (post-event functional recovery) and system resilience (retries, failover, self-healing) are the same conceptualization: the design goal shifts from \"never fail\" to \"fail shallow and recover fast.\" Both communities use the word routinely and mean the disturbance-recovery loop; neither carries a divergent competing sense.",
+          "votes": 3
+        },
+        {
+          "term": "robustness",
+          "sharedReading": "Insensitivity to conditions outside design assumptions: a local abnormality (one damaged member, one malformed input) must not propagate into disproportionate, system-wide failure.",
+          "rationale": "Structural robustness is codified as disproportionate-collapse resistance; software robustness is graceful handling of unexpected input and partial failure. The shared concept is proportionality - damage bounded by cause - and both fields treat it as a property distinct from strength/correctness under nominal conditions. Routine on both sides, no divergent second sense.",
+          "votes": 3
+        },
+        {
+          "term": "brittle",
+          "sharedReading": "Fails abruptly and completely under a small perturbation, with no warning and no graceful intermediate state - the opposite of ductile/tolerant behavior that deforms visibly before breaking.",
+          "rationale": "Brittle fracture (no yielding before rupture) and brittle tests/code (any small change snaps them) share the exact conceptualization: the failure is sudden, total, and disproportionate to the disturbance, and the cure in both fields is adding ductility/tolerance. High-frequency in both registers; neither side holds a competing meaning.",
+          "votes": 3
+        },
+        {
+          "term": "spec",
+          "sharedReading": "The binding document stating what must be built and to what standard, against which the delivered artifact is checked for conformance - authoritative over any individual's recollection or preference.",
+          "rationale": "Project specifications (materials, workmanship) and software specs (API, protocol, language) play the identical role: the conformance oracle that settles disputes and defines \"done correctly.\" Both communities say bare \"spec\" daily and mean exactly this; the surface substrate differs (concrete mix vs endpoint behavior) but the conceptualization does not.",
+          "votes": 3
+        },
+        {
+          "term": "modular",
+          "sharedReading": "Composed of standardized, interchangeable units with defined interfaces, so units can be fabricated independently, swapped without disturbing neighbors, and failure or change stays localized to one unit.",
+          "rationale": "Modular construction and modular software are the same design philosophy on different substrates: standardize the unit, standardize the connection, and gain parallel fabrication plus localized change. Both registers use it as an everyday term of praise with matching implications; no competing sense lurks on either side.",
+          "votes": 3
+        }
+      ]
+    },
+    {
+      "id": "clinician-statistician",
+      "registerA": "a practicing clinician",
+      "registerB": "a statistician",
+      "collisions": [
+        {
+          "term": "sample",
+          "readingA": "A physical specimen taken off the patient (blood, urine, tissue) and sent to the lab. Counted in tubes, not in data points.",
+          "readingB": "A set of observations drawn from a population; the n of the study, the object from which inference to the population is made.",
+          "rationale": "Both write the word many times a day and neither pauses. 'We only have one sample' means one tube to the clinician and n=1 to the statistician: disjoint denotations, not nested senses. Rejectable if clinicians routinely used 'sample' for the enrolled n, but they say cohort, series, or population for that.",
+          "votes": 3
+        },
+        {
+          "term": "significant",
+          "readingA": "Clinically important: large enough to change management or to matter to the patient in front of you.",
+          "readingB": "p below the pre-set alpha, so the null was rejected. Carries no information about the magnitude or importance of the effect.",
+          "rationale": "High frequency in both registers' own writing and neither reader feels ambiguity. A trivial effect can be significant at n=50,000 and a decisive one non-significant at n=20, so the readings are different denotations (importance vs a decision rule on a p-value), not one broader sense of the other.",
+          "votes": 3
+        },
+        {
+          "term": "normal",
+          "readingA": "Within the reference interval, no pathology found: 'the CBC is normal', 'normal exam'.",
+          "readingB": "Gaussian-distributed. Secondarily orthogonal (normal equations, normal vector).",
+          "rationale": "Both use it constantly. 'The values are normal' reads as healthy to one and bell-shaped to the other, and a variable can be markedly non-Gaussian while every value is clinically healthy. Would fail only if clinicians commonly meant distributional shape, which they never do.",
+          "votes": 3
+        },
+        {
+          "term": "error",
+          "readingA": "A mistake by a person or system that could harm the patient: medication error, diagnostic error. Blameworthy, preventable, reportable.",
+          "readingB": "Stochastic deviation of an observation from the model, or the rate of a decision misclassification. Nobody is at fault and it is not eliminable.",
+          "rationale": "'Sources of error' triggers a root-cause analysis on one side and a variance decomposition on the other. Both write it daily and neither pauses. The framing divergence is total: culpable human failure vs irreducible noise, which is a difference in kind, not scope.",
+          "votes": 3
+        },
+        {
+          "term": "random",
+          "readingA": "Arbitrary, unplanned, incidental: 'a random finding on the scan', 'some random patient walked in'.",
+          "readingB": "Generated by a specified probability mechanism. A random variable obeys a known law and is the opposite of arbitrary.",
+          "rationale": "Both registers use the word every day. Clinicians know randomization from trials, but the unmarked everyday reading is haphazard/without pattern, while the statistician's is law-governed with a definite distribution. Lawless vs law-governed is a denotational flip, not a narrowing.",
+          "votes": 3
+        },
+        {
+          "term": "robust",
+          "readingA": "Strong, vigorous, large in magnitude: a robust immune response, a robust improvement, a robust patient who tolerates surgery.",
+          "readingB": "Insensitive to violated assumptions or to outliers: robust standard errors, robust regression. Silent about the size of the effect.",
+          "rationale": "'A robust effect' means large to the clinician and assumption-insensitive (possibly tiny) to the statistician. Both use it routinely in their own writing without hedging. Fails only if clinicians typically meant assumption-insensitivity, which they do not.",
+          "votes": 3
+        },
+        {
+          "term": "posterior",
+          "readingA": "Toward the back of the body or structure: posterior wall MI, posterior fossa, posterior chamber.",
+          "readingB": "The distribution of a parameter after conditioning on data, p(theta | y); the output of a Bayesian update.",
+          "rationale": "Anatomical direction terms are constant in clinical writing; prior/posterior are routine in modern statistical writing, Bayesian or not. Wrong only if Bayesian vocabulary were non-routine for statisticians, which it has not been for two decades. Denotations share no content.",
+          "votes": 2
+        },
+        {
+          "term": "regression",
+          "readingA": "The disease shrinking or a patient losing acquired function: tumor regression, developmental regression, regression of symptoms.",
+          "readingB": "Fitting the conditional mean of an outcome on covariates: linear regression, logistic regression.",
+          "rationale": "Both are routine. 'Significant regression' reads as the tumor shrank or as a fitted model. The statistical sense descends from Galton's regression toward the mean, not from clinical improvement, so the two denotations are historically and semantically distinct rather than nested.",
+          "votes": 2
+        }
+      ],
+      "stable": [
+        {
+          "term": "false positive",
+          "sharedReading": "The test declared the condition present when it was absent; an alarm that should not have fired, and the cost is acting on something that is not there.",
+          "rationale": "Substrate differs (a diagnostic assay on a patient vs rejecting a true null) but the conceptualization is identical: a two-by-two truth table where one off-diagonal cell is a spurious alarm, traded against the other cell. Both registers write it constantly and neither carries a competing sense.",
+          "votes": 3
+        },
+        {
+          "term": "threshold",
+          "sharedReading": "A cut point on a continuum that converts a graded quantity into a binary action, chosen because the two error costs are asymmetric.",
+          "rationale": "Transfusion or treatment threshold vs significance or classification threshold: same operation, different substrate, and both registers share the awareness that the cut is a chosen tradeoff rather than a fact. Pain threshold is the same state-flip concept, not a divergent reading.",
+          "votes": 3
+        },
+        {
+          "term": "screening",
+          "sharedReading": "A cheap wide first pass over many candidates to flag a few for expensive confirmation, deliberately accepting false positives to avoid missing true ones.",
+          "rationale": "Patients (mammography, newborn screening) vs variables and hypotheses (screening designs, variable screening). Identical cost asymmetry and identical confirm-later logic. Both use the word routinely in their own writing, and neither has a strong competing reading.",
+          "votes": 3
+        },
+        {
+          "term": "diagnostic",
+          "sharedReading": "A cheap check run on the object in front of you to detect whether something is wrong with it before you trust it.",
+          "rationale": "Clinicians run diagnostics on patients, statisticians on models (residual plots, influence measures, convergence diagnostics). Same role in the workflow, different substrate, which is exactly the load-bearing pattern. Neither register has a divergent second sense of the word.",
+          "votes": 3
+        },
+        {
+          "term": "noise",
+          "sharedReading": "Variation carrying no information about the quantity of interest, which has to be separated from signal before acting on anything.",
+          "rationale": "Clinicians apply it to monitor artifact, incidental findings, and non-specific symptoms; statisticians to the error term. Different substrate, same concept, and the signal/noise pairing is used identically in both registers. No strong second reading on either side.",
+          "votes": 3
+        },
+        {
+          "term": "stratify",
+          "sharedReading": "Partition a heterogeneous group into internally homogeneous subgroups before acting on or analyzing it.",
+          "rationale": "Risk stratification for triage vs stratified randomization, sampling, or analysis. Motives differ (target the treatment vs control confounding and cut variance) but the conceptual operation, a partition into homogeneous strata, is the same. Both routine; no divergent reading in either register.",
+          "votes": 3
+        },
+        {
+          "term": "protocol",
+          "sharedReading": "A procedure specified in writing in advance and committed to; departures from it must be documented or the result cannot be trusted.",
+          "rationale": "A bedside sepsis protocol and a pre-specified analysis plan share the same commitment-device logic and the same treatment of deviations as a threat to validity. Both write the word daily. Neither register has a competing sense strong enough to cause a misread.",
+          "votes": 3
+        },
+        {
+          "term": "follow-up",
+          "sharedReading": "Continued observation of the same units after the initial contact; whatever is missing from it biases the conclusion you draw.",
+          "rationale": "Clinic follow-up visits vs loss to follow-up in the analysis. Both registers use the term constantly and, importantly, both treat incomplete follow-up as a validity threat rather than a logistical annoyance, so the conceptualization matches. No competing reading on either side.",
+          "votes": 3
+        }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import { z } from 'zod'
 import { generateStructured, type JsonLlm } from '../llm/adapter.js'
 import type { AudienceModel } from '../audience/schema.js'
 import type { RewritePlan } from '../plan/plan.js'
+import { frontierPolicy, type FrontierPoint } from '../frontier/frontier.js'
 
 export const RephraseResultSchema = z.object({
   rephrased: z.string(),
@@ -32,8 +33,14 @@ export const buildRephrasePrompt = (
   text: string,
   plan: RewritePlan,
   audience: AudienceModel,
-  opts: { readonly frozenSpans?: readonly string[]; readonly intendedTakeaway?: string } = {},
+  opts: {
+    readonly frozenSpans?: readonly string[]
+    readonly intendedTakeaway?: string
+    /** Frontier operating point; defaults to the plan's own position. */
+    readonly frontier?: FrontierPoint
+  } = {},
 ): { system: string; user: string } => {
+  const policy = frontierPolicy(opts.frontier ?? plan.frontier)
   const nativeVocab = audience.nativeTiers.flatMap((t) => t.terms)
   const planLines = plan.findings
     .map((f) => {
@@ -54,10 +61,11 @@ export const buildRephrasePrompt = (
     'RULES:',
     '1. Preserve every claim: same commitments, same hedges, same quantities. Do not weaken, strengthen, or drop qualifiers. Surfacing an implication the audience needs (a consequence the source states only implicitly) is allowed; inventing information is not.',
     '2. Apply the treatment plan below. "substitute" = replace with vocabulary the audience owns. "introduce-then-use" = keep the term but introduce it gently at first use (e.g.: pre-agreed checkpoints ("gates")), after which the bare term is free. "hover-gloss" = keep the term and emit a one-sentence plain gloss for it in the edits list (the rendering surface attaches it on hover). "inline-gloss" = keep the term with a brief appositive gloss at first use.',
-    `3. STRONGLY prefer words from the audience's native vocabulary when choosing replacements: ${nativeVocab.slice(0, 200).join(', ')}`,
+    `3. STRONGLY prefer words from the audience's native vocabulary when choosing replacements: ${nativeVocab.slice(0, policy.nativeVocabLimit).join(', ')}`,
     `4. NEVER use these phrases: ${audience.bannedPhrases.join('; ')}`,
     '5. Match the source\'s register of confidence and its length within reason. No marketing energy. No filler added to dilute density - fewer, clearer sentences beat padding.',
     '6. Report every change in the edits array with the before/after phrasing.',
+    `7. ${policy.directive}`,
   ].join('\n')
 
   // The producer sees the author's intent (what must land with the reader);
@@ -77,7 +85,11 @@ export const rephrase = async (
   text: string,
   plan: RewritePlan,
   audience: AudienceModel,
-  opts: { readonly frozenSpans?: readonly string[]; readonly intendedTakeaway?: string } = {},
+  opts: {
+    readonly frozenSpans?: readonly string[]
+    readonly intendedTakeaway?: string
+    readonly frontier?: FrontierPoint
+  } = {},
 ): Promise<RephraseResult> => {
   const prompt = buildRephrasePrompt(text, plan, audience, opts)
   return generateStructured(llm, {

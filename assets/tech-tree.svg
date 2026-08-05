@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1896" height="658" viewBox="0 0 1896 658" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="1896" height="658" fill="#09090b"/>
+<text x="28" y="36" fill="#fafafa" font-size="15" font-weight="700">isogloss tech tree</text>
+<text x="28" y="56" fill="#a1a1aa" font-size="11">Concepts port; words do not. Minimal semantic loss with maximal legibility between readers.</text>
+<rect x="1418.4" y="26" width="12" height="12" rx="3" fill="#022c22" stroke="#10b981"/>
+<text x="1436.4" y="36" fill="#a1a1aa" font-size="10">measured (bench evidence)</text>
+<rect x="1584.4" y="26" width="12" height="12" rx="3" fill="#082f49" stroke="#38bdf8"/>
+<text x="1602.4" y="36" fill="#a1a1aa" font-size="10">shipped (unit-tested)</text>
+<rect x="1728" y="26" width="12" height="12" rx="3" fill="#3b2005" stroke="#f59e0b"/>
+<text x="1746" y="36" fill="#a1a1aa" font-size="10">building</text>
+<rect x="1798.8" y="26" width="12" height="12" rx="3" fill="#111113" stroke="#52525b" stroke-dasharray="4 3"/>
+<text x="1816.8" y="36" fill="#a1a1aa" font-size="10">planned</text>
+<path d="M 236 295.5 C 268 295.5, 268 268, 300 268" fill="none" stroke="#3f3f46" stroke-width="1.4"/>
+<circle cx="300" cy="268" r="2.4" fill="#3f3f46"/>
+<path d="M 236 295.5 C 268 295.5, 268 406.5, 300 406.5" fill="none" stroke="#3f3f46" stroke-width="1.4"/>
+<circle cx="300" cy="406.5" r="2.4" fill="#3f3f46"/>
+<path d="M 236 406.5 C 268 406.5, 268 406.5, 300 406.5" fill="none" stroke="#3f3f46" stroke-width="1.4"/>
+<circle cx="300" cy="406.5" r="2.4" fill="#3f3f46"/>
+<path d="M 508 268 C 540 268, 540 295.5, 572 295.5" fill="none" stroke="#3f3f46" stroke-width="1.4"/>
+<circle cx="572" cy="295.5" r="2.4" fill="#3f3f46"/>
+<path d="M 508 268 C 540 268, 540 439.5, 572 439.5" fill="none" stroke="#3f3f46" stroke-width="1.4"/>
+<circle cx="572" cy="439.5" r="2.4" fill="#3f3f46"/>
+<path d="M 236 406.5 C 272 406.5, 272 621, 308 621 L 500 621 C 536 621, 536 439.5, 572 439.5" fill="none" stroke="#3f3f46" stroke-width="1.4"/>
+<circle cx="572" cy="439.5" r="2.4" fill="#3f3f46"/>
+<path d="M 780 295.5 C 812 295.5, 812 179.5, 844 179.5" fill="none" stroke="#3f3f46" stroke-width="1.4"/>
+<circle cx="844" cy="179.5" r="2.4" fill="#3f3f46"/>
+<path d="M 780 295.5 C 812 295.5, 812 351, 844 351" fill="none" stroke="#3f3f46" stroke-width="1.4"/>
+<circle cx="844" cy="351" r="2.4" fill="#3f3f46"/>
+<path d="M 236 406.5 C 272 406.5, 272 628, 308 628 L 772 628 C 808 628, 808 351, 844 351" fill="none" stroke="#3f3f46" stroke-width="1.4"/>
+<circle cx="844" cy="351" r="2.4" fill="#3f3f46"/>
+<path d="M 780 439.5 C 812 439.5, 812 522.5, 844 522.5" fill="none" stroke="#3f3f46" stroke-width="1.4"/>
+<circle cx="844" cy="522.5" r="2.4" fill="#3f3f46"/>
+<path d="M 1052 179.5 C 1084 179.5, 1084 179.5, 1116 179.5" fill="none" stroke="#3f3f46" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="1116" cy="179.5" r="2.4" fill="#3f3f46"/>
+<path d="M 508 406.5 C 544 406.5, 544 81, 580 81 L 1044 81 C 1080 81, 1080 179.5, 1116 179.5" fill="none" stroke="#3f3f46" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="1116" cy="179.5" r="2.4" fill="#3f3f46"/>
+<path d="M 780 439.5 C 816 439.5, 816 635, 852 635 L 1044 635 C 1080 635, 1080 356.5, 1116 356.5" fill="none" stroke="#3f3f46" stroke-width="1.4"/>
+<circle cx="1116" cy="356.5" r="2.4" fill="#3f3f46"/>
+<path d="M 1052 522.5 C 1084 522.5, 1084 356.5, 1116 356.5" fill="none" stroke="#3f3f46" stroke-width="1.4"/>
+<circle cx="1116" cy="356.5" r="2.4" fill="#3f3f46"/>
+<path d="M 1052 522.5 C 1084 522.5, 1084 528, 1116 528" fill="none" stroke="#3f3f46" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="1116" cy="528" r="2.4" fill="#3f3f46"/>
+<path d="M 1052 351 C 1088 351, 1088 74, 1124 74 L 1316 74 C 1352 74, 1352 284.5, 1388 284.5" fill="none" stroke="#3f3f46" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="1388" cy="284.5" r="2.4" fill="#3f3f46"/>
+<path d="M 1052 179.5 C 1088 179.5, 1088 67, 1124 67 L 1316 67 C 1352 67, 1352 284.5, 1388 284.5" fill="none" stroke="#3f3f46" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="1388" cy="284.5" r="2.4" fill="#3f3f46"/>
+<path d="M 1324 356.5 C 1356 356.5, 1356 439.5, 1388 439.5" fill="none" stroke="#3f3f46" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="1388" cy="439.5" r="2.4" fill="#3f3f46"/>
+<path d="M 1324 528 C 1356 528, 1356 439.5, 1388 439.5" fill="none" stroke="#3f3f46" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="1388" cy="439.5" r="2.4" fill="#3f3f46"/>
+<path d="M 1324 356.5 C 1360 356.5, 1360 642, 1396 642 L 1588 642 C 1624 642, 1624 351, 1660 351" fill="none" stroke="#3f3f46" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="1660" cy="351" r="2.4" fill="#3f3f46"/>
+<path d="M 1596 284.5 C 1628 284.5, 1628 351, 1660 351" fill="none" stroke="#3f3f46" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="1660" cy="351" r="2.4" fill="#3f3f46"/>
+<path d="M 1324 179.5 C 1360 179.5, 1360 60, 1396 60 L 1588 60 C 1624 60, 1624 351, 1660 351" fill="none" stroke="#3f3f46" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="1660" cy="351" r="2.4" fill="#3f3f46"/>
+<path d="M 1596 439.5 C 1628 439.5, 1628 351, 1660 351" fill="none" stroke="#3f3f46" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="1660" cy="351" r="2.4" fill="#3f3f46"/>
+<rect x="28" y="251" width="208" height="89" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.4"/>
+<text x="40" y="270" fill="#fafafa" font-size="12" font-weight="600">Ambient English baseline</text>
+<text x="40" y="285" fill="#7dd3fc" font-size="9" font-weight="600">SHIPPED</text>
+<text x="40" y="299" fill="#a1a1aa" font-size="8.5">Gate: Baseline loads, caches, and</text>
+<text x="40" y="310" fill="#a1a1aa" font-size="8.5">Zipf-scores a spot-check vocabulary</text>
+<text x="40" y="321" fill="#a1a1aa" font-size="8.5">within known bands (unit tests).</text>
+<rect x="28" y="362" width="208" height="89" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.4"/>
+<text x="40" y="381" fill="#fafafa" font-size="12" font-weight="600">Typed audience models</text>
+<text x="40" y="396" fill="#7dd3fc" font-size="9" font-weight="600">SHIPPED</text>
+<text x="40" y="410" fill="#a1a1aa" font-size="8.5">Gate: Presets parse against the Zod</text>
+<text x="40" y="421" fill="#a1a1aa" font-size="8.5">schema; merge is vocabulary-additive and</text>
+<text x="40" y="432" fill="#a1a1aa" font-size="8.5">capacity-conservative (unit tests).</text>
+<rect x="300" y="223.5" width="208" height="89" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.4"/>
+<text x="312" y="242.5" fill="#fafafa" font-size="12" font-weight="600">Term standings</text>
+<text x="312" y="257.5" fill="#7dd3fc" font-size="9" font-weight="600">SHIPPED</text>
+<text x="312" y="271.5" fill="#a1a1aa" font-size="8.5">Gate: Canonical register-offender</text>
+<text x="312" y="282.5" fill="#a1a1aa" font-size="8.5">sentence yields the expected standings</text>
+<text x="312" y="293.5" fill="#a1a1aa" font-size="8.5">with correct source spans (unit tests).</text>
+<rect x="300" y="334.5" width="208" height="144" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.4"/>
+<text x="312" y="353.5" fill="#fafafa" font-size="12" font-weight="600">Audience from corpus</text>
+<text x="312" y="368.5" fill="#7dd3fc" font-size="9" font-weight="600">SHIPPED</text>
+<text x="312" y="382.5" fill="#a1a1aa" font-size="8.5">Gate: Distinctive-vocabulary extraction</text>
+<text x="312" y="393.5" fill="#a1a1aa" font-size="8.5">achieves recall &gt;= 0.7 against a</text>
+<text x="312" y="404.5" fill="#a1a1aa" font-size="8.5">pre-committed, geometry-blind list of &gt;=</text>
+<text x="312" y="415.5" fill="#a1a1aa" font-size="8.5">25 register-distinctive terms for a</text>
+<text x="312" y="426.5" fill="#a1a1aa" font-size="8.5">held-out register (list frozen before</text>
+<text x="312" y="437.5" fill="#a1a1aa" font-size="8.5">extraction runs; a spot-audit with no</text>
+<text x="312" y="448.5" fill="#a1a1aa" font-size="8.5">denominator cannot fail and is not a</text>
+<text x="312" y="459.5" fill="#a1a1aa" font-size="8.5">gate).</text>
+<rect x="572" y="218" width="208" height="155" rx="8" fill="#022c22" stroke="#10b981" stroke-width="1.4"/>
+<text x="584" y="237" fill="#fafafa" font-size="12" font-weight="600">Collision geometry</text>
+<text x="584" y="252" fill="#34d399" font-size="9" font-weight="600">MEASURED</text>
+<text x="584" y="266" fill="#a1a1aa" font-size="8.5">Gate: Matched-block calibration at n &gt;=</text>
+<text x="584" y="277" fill="#a1a1aa" font-size="8.5">64: each signal evaluated separately</text>
+<text x="584" y="288" fill="#a1a1aa" font-size="8.5">against pooled within-block AUC with</text>
+<text x="584" y="299" fill="#a1a1aa" font-size="8.5">bootstrap CI excluding 0.5; a failing</text>
+<text x="584" y="310" fill="#a1a1aa" font-size="8.5">signal takes the pre-registered demotion</text>
+<text x="584" y="321" fill="#a1a1aa" font-size="8.5">branch (diagnostic only) and does NOT</text>
+<text x="584" y="332" fill="#a1a1aa" font-size="8.5">block the node - the node needs at least</text>
+<text x="584" y="343" fill="#a1a1aa" font-size="8.5">one surviving signal. MET 2026-08-05:</text>
+<text x="584" y="354" fill="#a1a1aa" font-size="8.5">cross-register (0.875-0.898) and…</text>
+<rect x="572" y="395" width="208" height="89" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.4"/>
+<text x="584" y="414" fill="#fafafa" font-size="12" font-weight="600">Deterministic plan + routing</text>
+<text x="584" y="429" fill="#7dd3fc" font-size="9" font-weight="600">SHIPPED</text>
+<text x="584" y="443" fill="#a1a1aa" font-size="8.5">Gate: Canonical example routes offenders</text>
+<text x="584" y="454" fill="#a1a1aa" font-size="8.5">correctly with spans intact; collisions</text>
+<text x="584" y="465" fill="#a1a1aa" font-size="8.5">are never hover-only (unit tests).</text>
+<rect x="844" y="102" width="208" height="155" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.4"/>
+<text x="856" y="121" fill="#fafafa" font-size="12" font-weight="600">Boundary mapping</text>
+<text x="856" y="136" fill="#7dd3fc" font-size="9" font-weight="600">SHIPPED</text>
+<text x="856" y="150" fill="#a1a1aa" font-size="8.5">Gate: Top-k retrieval accuracy on a</text>
+<text x="856" y="161" fill="#a1a1aa" font-size="8.5">labeled cross-register term-pair set</text>
+<text x="856" y="172" fill="#a1a1aa" font-size="8.5">(does the geometry rank the true</text>
+<text x="856" y="183" fill="#a1a1aa" font-size="8.5">equivalent in the top 3?). Label</text>
+<text x="856" y="194" fill="#a1a1aa" font-size="8.5">provenance: pair set frozen and</text>
+<text x="856" y="205" fill="#a1a1aa" font-size="8.5">committed before scoring, generated by a</text>
+<text x="856" y="216" fill="#a1a1aa" font-size="8.5">cross-provider battery with adversarial</text>
+<text x="856" y="227" fill="#a1a1aa" font-size="8.5">refuters (the calibration-blocks</text>
+<text x="856" y="238" fill="#a1a1aa" font-size="8.5">protocol), geometry-blind.</text>
+<rect x="844" y="279" width="208" height="144" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.4"/>
+<text x="856" y="298" fill="#fafafa" font-size="12" font-weight="600">Concept manifold</text>
+<text x="856" y="313" fill="#7dd3fc" font-size="9" font-weight="600">SHIPPED</text>
+<text x="856" y="327" fill="#a1a1aa" font-size="8.5">Gate: Concept-equivalence calls reach</text>
+<text x="856" y="338" fill="#a1a1aa" font-size="8.5">accuracy &gt;= 0.8 on &gt;= 20 labeled concept</text>
+<text x="856" y="349" fill="#a1a1aa" font-size="8.5">pairs across register boundaries. Label</text>
+<text x="856" y="360" fill="#a1a1aa" font-size="8.5">provenance: pairs frozen pre-scoring,</text>
+<text x="856" y="371" fill="#a1a1aa" font-size="8.5">labeled by a cross-provider battery with</text>
+<text x="856" y="382" fill="#a1a1aa" font-size="8.5">reported agreement (geometry-blind), not</text>
+<text x="856" y="393" fill="#a1a1aa" font-size="8.5">by the instrument's author against known</text>
+<text x="856" y="404" fill="#a1a1aa" font-size="8.5">scores.</text>
+<rect x="844" y="445" width="208" height="155" rx="8" fill="#022c22" stroke="#10b981" stroke-width="1.4"/>
+<text x="856" y="464" fill="#fafafa" font-size="12" font-weight="600">Gated rephrase</text>
+<text x="856" y="479" fill="#34d399" font-size="9" font-weight="600">MEASURED</text>
+<text x="856" y="493" fill="#a1a1aa" font-size="8.5">Gate: Pre-stated criterion: non-native</text>
+<text x="856" y="504" fill="#a1a1aa" font-size="8.5">rate and flagged-term count &lt;= 1/2 of</text>
+<text x="856" y="515" fill="#a1a1aa" font-size="8.5">the strongest ungated baseline, with</text>
+<text x="856" y="526" fill="#a1a1aa" font-size="8.5">judged fidelity and legibility not worse</text>
+<text x="856" y="537" fill="#a1a1aa" font-size="8.5">than that baseline beyond BT-CI overlap,</text>
+<text x="856" y="548" fill="#a1a1aa" font-size="8.5">at n &gt;= 10 passages. Tournament</text>
+<text x="856" y="559" fill="#a1a1aa" font-size="8.5">evidence: measured legibility met</text>
+<text x="856" y="570" fill="#a1a1aa" font-size="8.5">decisively (1.4 flagged / 1.3%</text>
+<text x="856" y="581" fill="#a1a1aa" font-size="8.5">non-native vs 4.1 / 3.9% for…</text>
+<rect x="1116" y="102" width="208" height="155" rx="8" fill="#111113" stroke="#52525b" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="1128" y="121" fill="#fafafa" font-size="12" font-weight="600">Shared residual lexicon</text>
+<text x="1128" y="136" fill="#a1a1aa" font-size="9" font-weight="600">PLANNED</text>
+<text x="1128" y="150" fill="#a1a1aa" font-size="8.5">Gate: Indexed lookup reproduces &gt;= 90%</text>
+<text x="1128" y="161" fill="#a1a1aa" font-size="8.5">of live mapAcrossBoundary top-3 results</text>
+<text x="1128" y="172" fill="#a1a1aa" font-size="8.5">on a held-out term set, at less than 1%</text>
+<text x="1128" y="183" fill="#a1a1aa" font-size="8.5">of the embedding calls. Version rule:</text>
+<text x="1128" y="194" fill="#a1a1aa" font-size="8.5">index entries are keyed by embedder id;</text>
+<text x="1128" y="205" fill="#a1a1aa" font-size="8.5">cross-version lookups are refused; an</text>
+<text x="1128" y="216" fill="#a1a1aa" font-size="8.5">embedder change invalidates the index</text>
+<text x="1128" y="227" fill="#a1a1aa" font-size="8.5">and this gate must be re-passed under</text>
+<text x="1128" y="238" fill="#a1a1aa" font-size="8.5">the new model.</text>
+<rect x="1116" y="279" width="208" height="155" rx="8" fill="#022c22" stroke="#10b981" stroke-width="1.4"/>
+<text x="1128" y="298" fill="#fafafa" font-size="12" font-weight="600">Frontier control</text>
+<text x="1128" y="313" fill="#34d399" font-size="9" font-weight="600">MEASURED</text>
+<text x="1128" y="327" fill="#a1a1aa" font-size="8.5">Gate: Sweep across the five presets</text>
+<text x="1128" y="338" fill="#a1a1aa" font-size="8.5">shows movement rising with lambda</text>
+<text x="1128" y="349" fill="#a1a1aa" font-size="8.5">(semantic loss, fixed-ruler flagged</text>
+<text x="1128" y="360" fill="#a1a1aa" font-size="8.5">terms). MET 2026-08-05 in regime terms:</text>
+<text x="1128" y="371" fill="#a1a1aa" font-size="8.5">preserve-bias points (loss ~0.07,</text>
+<text x="1128" y="382" fill="#a1a1aa" font-size="8.5">flagged ~6-7, judged legibility CI below</text>
+<text x="1128" y="393" fill="#a1a1aa" font-size="8.5">zero) vs move points (loss ~0.20-0.23,</text>
+<text x="1128" y="404" fill="#a1a1aa" font-size="8.5">flagged ~2, CI above zero).</text>
+<text x="1128" y="415" fill="#a1a1aa" font-size="8.5">Within-regime monotonicity not…</text>
+<rect x="1116" y="456" width="208" height="144" rx="8" fill="#111113" stroke="#52525b" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="1128" y="475" fill="#fafafa" font-size="12" font-weight="600">Gate calibration</text>
+<text x="1128" y="490" fill="#a1a1aa" font-size="9" font-weight="600">PLANNED</text>
+<text x="1128" y="504" fill="#a1a1aa" font-size="8.5">Gate: On a labeled set (real drift vs</text>
+<text x="1128" y="515" fill="#a1a1aa" font-size="8.5">faithful rewrite), gate agreement with</text>
+<text x="1128" y="526" fill="#a1a1aa" font-size="8.5">labels &gt;= 0.8 kappa; first-pass rate</text>
+<text x="1128" y="537" fill="#a1a1aa" font-size="8.5">lands in a calibrated band rather than</text>
+<text x="1128" y="548" fill="#a1a1aa" font-size="8.5">0%. Label provenance: drift/faithful</text>
+<text x="1128" y="559" fill="#a1a1aa" font-size="8.5">pairs frozen and committed before any</text>
+<text x="1128" y="570" fill="#a1a1aa" font-size="8.5">threshold is chosen, authored blind to</text>
+<text x="1128" y="581" fill="#a1a1aa" font-size="8.5">the judge's scores.</text>
+<rect x="1388" y="207" width="208" height="155" rx="8" fill="#111113" stroke="#52525b" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="1400" y="226" fill="#fafafa" font-size="12" font-weight="600">Portability index</text>
+<text x="1400" y="241" fill="#a1a1aa" font-size="9" font-weight="600">PLANNED</text>
+<text x="1400" y="255" fill="#a1a1aa" font-size="8.5">Gate: Index separates labeled portable</text>
+<text x="1400" y="266" fill="#a1a1aa" font-size="8.5">from non-portable concept pairs at AUC</text>
+<text x="1400" y="277" fill="#a1a1aa" font-size="8.5">&gt;= 0.8 with a bootstrap CI excluding</text>
+<text x="1400" y="288" fill="#a1a1aa" font-size="8.5">0.5. Label provenance rule: labels</text>
+<text x="1400" y="299" fill="#a1a1aa" font-size="8.5">frozen and committed BEFORE any geometry</text>
+<text x="1400" y="310" fill="#a1a1aa" font-size="8.5">scores are computed, sourced from</text>
+<text x="1400" y="321" fill="#a1a1aa" font-size="8.5">external domain glossaries or a</text>
+<text x="1400" y="332" fill="#a1a1aa" font-size="8.5">cross-provider adversarial battery with</text>
+<text x="1400" y="343" fill="#a1a1aa" font-size="8.5">reported agreement - never authored wit…</text>
+<rect x="1388" y="384" width="208" height="111" rx="8" fill="#111113" stroke="#52525b" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="1400" y="403" fill="#fafafa" font-size="12" font-weight="600">Two-way bridge</text>
+<text x="1400" y="418" fill="#a1a1aa" font-size="9" font-weight="600">PLANNED</text>
+<text x="1400" y="432" fill="#a1a1aa" font-size="8.5">Gate: Round-trip fidelity gate pass rate</text>
+<text x="1400" y="443" fill="#a1a1aa" font-size="8.5">&gt;= one-way pass rate minus 10 points on</text>
+<text x="1400" y="454" fill="#a1a1aa" font-size="8.5">the bench corpus (the return trip costs</text>
+<text x="1400" y="465" fill="#a1a1aa" font-size="8.5">little once the outbound trip is</text>
+<text x="1400" y="476" fill="#a1a1aa" font-size="8.5">honest).</text>
+<rect x="1660" y="273.5" width="208" height="155" rx="8" fill="#111113" stroke="#52525b" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="1672" y="292.5" fill="#fafafa" font-size="12" font-weight="600">Minimal-loss frontier</text>
+<text x="1672" y="307.5" fill="#a1a1aa" font-size="9" font-weight="600">PLANNED</text>
+<text x="1672" y="321.5" fill="#a1a1aa" font-size="8.5">Gate: The terminal sweep must exercise</text>
+<text x="1672" y="332.5" fill="#a1a1aa" font-size="8.5">its whole dependency closure, not re-run</text>
+<text x="1672" y="343.5" fill="#a1a1aa" font-size="8.5">the fixed bench: &gt;= 4 register pairs</text>
+<text x="1672" y="354.5" fill="#a1a1aa" font-size="8.5">SELECTED by portability-index scores</text>
+<text x="1672" y="365.5" fill="#a1a1aa" font-size="8.5">(high concept-match, high</text>
+<text x="1672" y="376.5" fill="#a1a1aa" font-size="8.5">word-distance), executed via</text>
+<text x="1672" y="387.5" fill="#a1a1aa" font-size="8.5">residual-lexicon lookups, run in BOTH</text>
+<text x="1672" y="398.5" fill="#a1a1aa" font-size="8.5">directions per pair (two-way-bridge),</text>
+<text x="1672" y="409.5" fill="#a1a1aa" font-size="8.5">and in each pair-direction a chosen…</text>
+</svg>

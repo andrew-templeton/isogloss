@@ -1,0 +1,3876 @@
+{
+  "producer": "anthropic:claude-opus-4-8",
+  "judge": "openai:gpt-5.6-sol",
+  "passages": 10,
+  "points": [
+    {
+      "name": "verbatim",
+      "lambda": 0
+    },
+    {
+      "name": "conservative",
+      "lambda": 0.25
+    },
+    {
+      "name": "balanced",
+      "lambda": 0.5
+    },
+    {
+      "name": "native",
+      "lambda": 0.75
+    },
+    {
+      "name": "immersive",
+      "lambda": 1
+    }
+  ],
+  "bt": {
+    "fidelity": {
+      "abilities": {
+        "balanced": 0.08306777258012447,
+        "conservative": 0.36108627760852174,
+        "immersive": 0.08306777258012447,
+        "native": 0.16184135114363005,
+        "verbatim": -0.6890631739124002
+      },
+      "ci": {
+        "balanced": {
+          "lo": -0.2692732844410097,
+          "hi": 0.43998583885224757
+        },
+        "conservative": {
+          "lo": 0.00541830278983415,
+          "hi": 0.7336590673432508
+        },
+        "immersive": {
+          "lo": -0.2837610866534786,
+          "hi": 0.46984851636684305
+        },
+        "native": {
+          "lo": -0.2002532413209012,
+          "hi": 0.5215259708452284
+        },
+        "verbatim": {
+          "lo": -1.0928247792360515,
+          "hi": -0.34144296454612866
+        }
+      },
+      "comparisons": 200
+    },
+    "legibility": {
+      "abilities": {
+        "balanced": 1.23488335847225,
+        "conservative": -1.5967733283392784,
+        "immersive": 0.7368870103787086,
+        "native": 1.2920753086507224,
+        "verbatim": -1.6670723491624027
+      },
+      "ci": {
+        "balanced": {
+          "lo": 0.8118793391109435,
+          "hi": 1.6444764202508497
+        },
+        "conservative": {
+          "lo": -2.2037653476401093,
+          "hi": -1.1961345511683208
+        },
+        "immersive": {
+          "lo": 0.3035062148342392,
+          "hi": 1.2683387552057703
+        },
+        "native": {
+          "lo": 0.895877676807779,
+          "hi": 1.7580230303588913
+        },
+        "verbatim": {
+          "lo": -2.1890870654440646,
+          "hi": -1.1728218940197244
+        }
+      },
+      "comparisons": 200
+    }
+  },
+  "perPoint": {
+    "verbatim": {
+      "lambda": 0,
+      "planFindings": 0.6,
+      "flagged": 5.7,
+      "collisions": 0.7,
+      "nonNativeRate": 0.07699037695399527,
+      "overloadedFolds": 0.8,
+      "semanticLoss": 0.07644039630706082,
+      "gatePassedFirst": 1,
+      "gateRevised": 9,
+      "n": 10
+    },
+    "conservative": {
+      "lambda": 0.25,
+      "planFindings": 6.4,
+      "flagged": 7.2,
+      "collisions": 0.5,
+      "nonNativeRate": 0.0736006925782299,
+      "overloadedFolds": 1,
+      "semanticLoss": 0.0721539506962899,
+      "gatePassedFirst": 1,
+      "gateRevised": 9,
+      "n": 10
+    },
+    "balanced": {
+      "lambda": 0.5,
+      "planFindings": 6.4,
+      "flagged": 1.9,
+      "collisions": 0,
+      "nonNativeRate": 0.01655880764443733,
+      "overloadedFolds": 0.1,
+      "semanticLoss": 0.19956826440806608,
+      "gatePassedFirst": 0,
+      "gateRevised": 10,
+      "n": 10
+    },
+    "native": {
+      "lambda": 0.75,
+      "planFindings": 6.4,
+      "flagged": 2.5,
+      "collisions": 0,
+      "nonNativeRate": 0.02254885039771747,
+      "overloadedFolds": 0.5,
+      "semanticLoss": 0.20274765456419092,
+      "gatePassedFirst": 0,
+      "gateRevised": 10,
+      "n": 10
+    },
+    "immersive": {
+      "lambda": 1,
+      "planFindings": 11,
+      "flagged": 2,
+      "collisions": 0,
+      "nonNativeRate": 0.016311234806237022,
+      "overloadedFolds": 0,
+      "semanticLoss": 0.2262642820922606,
+      "gatePassedFirst": 1,
+      "gateRevised": 9,
+      "n": 10
+    }
+  },
+  "usage": {
+    "producer": {
+      "inputTokens": 190360,
+      "outputTokens": 91285,
+      "calls": 97
+    },
+    "gate": {
+      "inputTokens": 28408,
+      "outputTokens": 10959,
+      "calls": 100
+    },
+    "judge": {
+      "inputTokens": 184312,
+      "outputTokens": 71004,
+      "calls": 400
+    }
+  },
+  "candidates": [
+    {
+      "passageId": "classifier-drift-half-life",
+      "point": "verbatim",
+      "lambda": 0,
+      "text": "The classifier's precision — here \"classifier\" means the model doing the scoring, not a person sorting documents — has decayed eleven points since deployment, consistent with covariate shift in the inbound distribution rather than label noise. Retraining on a refreshed window restores the original operating point, but the drift monitor shows the input mix migrating every quarter, so the restoration is perishable. Any accuracy figure quoted in diligence is a snapshot with a half-life, not a property of the asset; sustaining it implies a standing retraining cadence and ongoing labeling spend budgeted indefinitely.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 1,
+      "ruler": {
+        "flagged": 8,
+        "collisions": 2,
+        "nonNativeRate": 0.0989010989010989,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.04066224102272975
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "point": "conservative",
+      "lambda": 0.25,
+      "text": "The model's precision—here the model is the automated scoring system, not a person sorting documents—has decayed eleven points since deployment, consistent with covariate shift in the inbound distribution rather than label noise. Retraining on a refreshed window restores the original operating point, but the drift monitor shows the input mix migrating every quarter, so the restoration is perishable. Any accuracy figure quoted in diligence is a snapshot with a half-life, not a property of the asset: sustaining it at the quoted level requires a standing retraining cadence and ongoing labeling spend, budgeted indefinitely.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 7,
+      "ruler": {
+        "flagged": 6,
+        "collisions": 0,
+        "nonNativeRate": 0.07368421052631578,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.08926421575594523
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "point": "balanced",
+      "lambda": 0.5,
+      "text": "The model's precision has decayed eleven points since deployment, consistent with a shift in the mix of incoming data rather than errors in how the training examples were labeled. Rebuilding the model on a refreshed window restores the original performance level, but the monitoring shows the input mix migrating every quarter, so that restoration does not hold. Any accuracy figure quoted in diligence is a decaying snapshot, not a fixed property of the asset: holding it at the quoted level requires ongoing model rebuilds and continued labeling spend, budgeted indefinitely.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 7,
+      "ruler": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.11202010116368921
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "point": "native",
+      "lambda": 0.75,
+      "text": "The model's precision has fallen eleven points since it went live. The pattern points to a shift in the mix of data coming in, not to bad labels. Rebuilding the model on a fresh window of recent data restores the original performance, but the drift monitor shows that input mix moving every quarter, so any restoration decays. That means any accuracy figure quoted in diligence is a decaying snapshot, not a fixed property of the asset: it degrades as the data mix keeps moving. Holding it at the quoted level requires a standing schedule of model rebuilds on fresh data plus ongoing labeling spend, budgeted indefinitely.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 7,
+      "ruler": {
+        "flagged": 1,
+        "collisions": 0,
+        "nonNativeRate": 0.009433962264150943,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.14044427901028356
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "point": "immersive",
+      "lambda": 1,
+      "text": "The model's accuracy has dropped eleven points since it went live. The cause isn't bad tagging in the training data; it's that the profile of the data coming in has shifted away from what the model was originally built on. Rebuilding the model on a fresh window of recent data brings accuracy back to where it started, but their monitoring shows the input mix moving every quarter, so that fix doesn't hold. The upshot: any accuracy number quoted in diligence is a number with an expiration date, not a fixed property of the asset. Holding it at the quoted level requires a permanent, recurring model-rebuild schedule plus ongoing spend to tag new data budgeted indefinitely.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 12,
+      "ruler": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.017391304347826087,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.2227141838035991
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "point": "verbatim",
+      "lambda": 0,
+      "text": "We traced the reported lift to leakage: the holdout — the set of accounts walled off from training and used only to score the model — contained accounts that also appeared, post-transformation, in the training partition, so the model was graded partly on material it had memorized. On a clean, temporally split holdout the lift falls from 31 percent to roughly 6, within noise of the incumbent rules engine. The headline number is not an arithmetic error; it is an invalid experiment, and nothing downstream of it should be trusted until the evaluation is rerun.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 1,
+      "ruler": {
+        "flagged": 5,
+        "collisions": 1,
+        "nonNativeRate": 0.06593406593406594,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.024117316068618222
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "point": "conservative",
+      "lambda": 0.25,
+      "text": "We traced the reported lift to leakage: the holdout — the set of accounts walled off from training and used only to score the model, not any party refusing to sign — contained accounts that also appeared, post-transformation, in the training partition, so the model was graded partly on material it had memorized. On a clean holdout split cleanly by time, the lift falls from 31 percent to roughly 6, within noise of the incumbent rules engine. The headline 31 percent is not an arithmetic error; it is an invalid test, and nothing downstream of it should be trusted until the evaluation is rerun.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 5,
+      "ruler": {
+        "flagged": 5,
+        "collisions": 1,
+        "nonNativeRate": 0.06060606060606061,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.03624736538014128
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "point": "balanced",
+      "lambda": 0.5,
+      "text": "We traced the reported 31 percent lift to a broken test. The sample of accounts set aside to grade the model wasn't truly held back: some of those accounts also showed up, in reworked form, in the data the model trained on. So the model was partly graded on material it had already seen and effectively knew the answers to. When we grade it instead on a clean sample set aside by date, with no overlap into training, the lift drops from 31 percent to roughly 6, close enough to the existing rules engine to sit within normal variation. The headline number is not a math error; it is an invalid experiment. Nothing that depends on it should be trusted until the test is run again properly.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 5,
+      "ruler": {
+        "flagged": 1,
+        "collisions": 0,
+        "nonNativeRate": 0.008064516129032258,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.16133342566699616
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "point": "native",
+      "lambda": 0.75,
+      "text": "We traced the reported 31 percent lift to a broken test. The sample we scored the model against included accounts that also sat in the data used to train it (they showed up again after the data was reshaped), so the model was partly graded on accounts it had already seen and effectively memorized. When we score it against a clean sample that is properly separated in time, the lift drops from 31 percent to roughly 6, which is within the noise of the incumbent rules engine. The 31 percent is not an arithmetic error; it is an invalid test. No decision should rest on it until the evaluation is redone.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 5,
+      "ruler": {
+        "flagged": 3,
+        "collisions": 0,
+        "nonNativeRate": 0.028037383177570093,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.13006875028714737
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "point": "immersive",
+      "lambda": 1,
+      "text": "The reported 31 percent lift traces to a broken test. The evaluation set overlapped with the training set: some accounts used to grade the model, after processing, were the same accounts it had already been trained on, so the model was partly scored on data it had already seen. Rebuild the test cleanly, splitting train and evaluation by date so nothing from the future leaks backward, and the lift drops from 31 percent to roughly 6, within the margin of noise around the existing rules engine. The headline number isn't a math error; the experiment itself doesn't hold. No decision should rest on it, and nothing built on top of it should be trusted, until the evaluation is redone.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 11,
+      "ruler": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.017241379310344827,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.11213024055898879
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "point": "verbatim",
+      "lambda": 0,
+      "text": "Our starting assumption (\"prior\") on segment conversion was Beta(2, 48), anchored to base rates across comparable cohorts; after three weeks of exposure data the updated estimate (\"posterior\") mean sits at 6.1 percent with a credible interval still spanning 3.9 to 8.7. The estimate tightens as evidence accrues, but at current traffic we need roughly six more weeks before the interval is narrow enough to commit spend against. Acting now purchases variance, not signal.",
+      "gate": {
+        "passedFirst": true,
+        "revised": false
+      },
+      "planFindings": 2,
+      "ruler": {
+        "flagged": 3,
+        "collisions": 2,
+        "nonNativeRate": 0.043478260869565216,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.03212716203098154
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "point": "conservative",
+      "lambda": 0.25,
+      "text": "Our starting assumption on segment conversion before seeing any results — the prior — was Beta(2, 48), anchored to base rates across comparable cohorts. After three weeks of exposure data, the updated estimate — the posterior — has a mean of 6.1 percent, but the credible range still spans 3.9 to 8.7 percent. The estimate tightens as evidence accrues, but at current traffic we need roughly six more weeks before that range is narrow enough to commit spend against. Committing now means paying for uncertainty, not evidence.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 3,
+      "ruler": {
+        "flagged": 3,
+        "collisions": 2,
+        "nonNativeRate": 0.0379746835443038,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.05665581207972481
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "point": "balanced",
+      "lambda": 0.5,
+      "text": "Our starting assumption on segment conversion, before we had any campaign data, was built off base rates from comparable cohorts. After three weeks of live exposure data, the estimate has moved to a 6.1 percent conversion rate, but the plausible range is still wide: roughly 3.9 to 8.7 percent. That range narrows as more data comes in, but at current traffic we need roughly six more weeks before it is tight enough to commit budget against. Committing now means paying for uncertainty, not evidence.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 3,
+      "ruler": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.14858609193359684
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "point": "native",
+      "lambda": 0.75,
+      "text": "Our starting assumption on segment conversion—call it the base-case read, anchored to conversion across comparable cohorts—implied a low-single-digit rate. After three weeks of exposure data, the working estimate is now 6.1 percent, but the range around it still runs from about 3.9 to 8.7 percent. That range tightens as more data comes in, but at current traffic we need roughly six more weeks before it's narrow enough to underwrite spend against. Committing now means paying for uncertainty, not evidence.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 3,
+      "ruler": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.02564102564102564,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.14147008007548212
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "point": "immersive",
+      "lambda": 1,
+      "text": "Coming in, our base case on segment conversion was about 4 percent, anchored to what comparable businesses convert at. After three weeks of live data, the point estimate has moved to 6.1 percent, but the plausible range still runs from roughly 3.9 to 8.7 percent. That range narrows as more data comes in, but at current traffic we need roughly six more weeks before it's tight enough to commit budget against. Underwriting the spend now doesn't buy us a real read on conversion; it just means we're paying for the noise rather than waiting for the signal to firm up.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 9,
+      "ruler": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.15775951647683895
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "point": "verbatim",
+      "lambda": 0,
+      "text": "Before crediting the pilot's rebound to the intervention, note that stores were enrolled on their worst trailing quarter, so regression to the mean\"a low point tends to be followed by a bounce back on its own, without any action\"predicts most of the observed recovery with no treatment effect at all. The uplift is not statistically significant\"meaning it's within the range we'd expect from random chance, not a real effect\"at any conventional threshold once errors are clustered by region, and instrumentation only began logging exposure events mid-pilot, leaving the early weeks unattributable. The apparent recovery is therefore mostly or entirely an artifact of enrolling the worst performers at their low point, and the measurement was incomplete. We recommend rerunning with randomized enrollment before the result is socialized or the program is scaled.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 2,
+      "ruler": {
+        "flagged": 7,
+        "collisions": 2,
+        "nonNativeRate": 0.05185185185185185,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.051060608407668795
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "point": "conservative",
+      "lambda": 0.25,
+      "text": "Before we credit the pilot's rebound to the program itself, one caution: we enrolled stores on their worst trailing quarter. That matters because of regression to the mean - a statistical pattern where extreme low performers tend to bounce back on their own, with no help from any intervention. Here, that pattern alone predicts most of the observed recovery, with no program effect at all. The uplift is not significant - meaning not distinguishable from random noise, not necessarily small - at any conventional threshold once we account for region-level effects. And our tracking only began logging exposure events mid-pilot, leaving the early weeks unattributable. Bottom line: we should rerun the pilot with randomized enrollment before this result is socialized - and certainly before we announce or scale it.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 7,
+      "ruler": {
+        "flagged": 9,
+        "collisions": 2,
+        "nonNativeRate": 0.072,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.10625026647428404
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "point": "balanced",
+      "lambda": 0.5,
+      "text": "Before we credit the pilot's rebound to the program itself, note how stores were chosen: each was enrolled during its single worst quarter. When you pick the worst performers at their low point, they tend to bounce back on their own regardless of what you do - so most or all of the recovery we're seeing is likely just that natural bounce-back, not the program working. On top of that, the improvement doesn't hold up as real once we account for regional grouping; it's within the range of normal noise. And our tracking systems only started logging activity partway through, so we can't say what happened in the early weeks. Bottom line: we should rerun the pilot with stores selected at random before anyone announces this result or scales the program.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 7,
+      "ruler": {
+        "flagged": 3,
+        "collisions": 0,
+        "nonNativeRate": 0.023076923076923078,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.18741195878133354
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "point": "native",
+      "lambda": 0.75,
+      "text": "Before we credit the pilot for the rebound, look at how stores got picked: we enrolled them on their worst trailing quarter. When you select the worst performers at their low point, most of them bounce back on their own regardless of what you do to them \"the natural bounce-back of a bad quarter\" explains most or all of the recovery we're seeing, with no benefit from the program itself. The apparent gain also doesn't hold up statistically once we account for regional differences it's within the range of normal noise, not a real effect we can bank on. On top of that, our tracking system didn't start logging activity until the pilot was already underway, so the early weeks have no data and can't be credited to anything. Bottom line: rerun the pilot with stores chosen at random before we announce this result or roll it out further.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 7,
+      "ruler": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.013422818791946308,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.18242999130183457
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "point": "immersive",
+      "lambda": 1,
+      "text": "Before we credit the pilot for the turnaround, note how the stores were picked: we enrolled them on their worst trailing quarter. When you select the worst performers at their low point, they tend to bounce back on their own, so most or all of the recovery we're seeing was going to happen regardless of the program. On top of that, the measured improvement is well within the range of ordinary noise once you account for stores in the same region moving together, so we can't distinguish it from zero. And the tracking that recorded which stores actually got the program only switched on partway through the pilot, so the early weeks can't be tied to any cause. Bottom line: rerun the pilot with stores chosen at random before we announce this result or take it wider.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 11,
+      "ruler": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.014598540145985401,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.18696191794695416
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "point": "verbatim",
+      "lambda": 0,
+      "text": "The payments system can process the same payment twice: when a message is redelivered, it re-posts the charge, and the messaging layer is built to deliver at-least-once (",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 0,
+      "ruler": {
+        "flagged": 3,
+        "collisions": 0,
+        "nonNativeRate": 0.1111111111111111,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.2980265609646545
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "point": "conservative",
+      "lambda": 0.25,
+      "text": "Our payments system is not idempotent: when the message broker re-delivers a message, the system re-posts the same ledger entry a second time. Because the broker guarantees at-least-once delivery, duplicate charges are a certainty under ordinary retries and outages, not a rare edge case. The system also applies no backpressure: when the ledger downstream slows, the queue holds the backlog and later replays all of it at once. Until we ship two specific fixes — deduplication keys and bounded retry — every incident carries direct financial exposure to double-charged customers plus a manual reconciliation bill to clean it up.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 8,
+      "ruler": {
+        "flagged": 10,
+        "collisions": 0,
+        "nonNativeRate": 0.10309278350515463,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.12495552564654855
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "point": "balanced",
+      "lambda": 0.5,
+      "text": "The payments system will charge some customers twice as a matter of design, not bad luck. When a payment message gets resent, the system posts the charge a second time, and the messaging layer is built to deliver every message at least once. So duplicate charges are a certainty whenever the system resends after a hiccup, not a rare edge case. The system also has no way to slow down its intake: when the ledger downstream gets congested, the queue keeps piling up messages and then dumps them all at once, making the congestion worse. Until we ship two specific fixes: teaching the system to ignore repeat messages, and capping the resends, every outage or slowdown carries direct financial exposure from double-billed customers plus the labor cost of manually cleaning up the books.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 8,
+      "ruler": {
+        "flagged": 7,
+        "collisions": 0,
+        "nonNativeRate": 0.06015037593984962,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.30811090477329217
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "point": "native",
+      "lambda": 0.75,
+      "text": "Our payments system has a built-in flaw: when it re-sends a payment message after a hiccup, it posts the same charge to the ledger a second time. And because the messaging system is designed to send each message at least once (never fewer, sometimes more), duplicate charges aren't a rare accident, they're guaranteed to happen whenever the system re-sends. On top of that, the system has no throttle to slow the flow when the ledger backs up; the backlog piles up and then dumps all at once, making things worse. Until we ship two specific fixes, tagging each payment so repeats get caught and skipped, and capping how often we re-send, every outage or re-send exposes us to charging customers twice and sticking us with a manual cleanup bill to sort it out.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 8,
+      "ruler": {
+        "flagged": 6,
+        "collisions": 0,
+        "nonNativeRate": 0.06015037593984962,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.31764049778209313
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "point": "immersive",
+      "lambda": 1,
+      "text": "Here's the core problem: our payments system can charge a customer twice, and it's built to do that under normal conditions, not as a rare glitch. When a payment message gets sent again after a failed attempt (a normal \"try again\" step our system does automatically), the system records a second charge against the account. Because the delivery mechanism is designed to send each message at least once, sending some messages twice is a certainty during any retry, not a fluke. On top of that, when the account-recording system slows down, the incoming payments pile up in a holding line and then all hit at once when things recover, which makes the problem worse. Until two specific engineering fixes ship, every incident carries a direct financial cost from double-charged customers plus the labor cost of manually sorting out the books afterward.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 18,
+      "ruler": {
+        "flagged": 4,
+        "collisions": 0,
+        "nonNativeRate": 0.028368794326241134,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.40180897228871515
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "point": "verbatim",
+      "lambda": 0,
+      "text": "The migration runs as a dual-write with a backfill: new records land in both stores while a batch job copies history, and cutover proceeds only after the reconciliation diff holds at zero for seven consecutive days. Reversing the switch stays cheap until deletion begins in the legacy store, at which point it degrades to a restore-from-snapshot carrying hours of data loss. The deletion date, not the cutover date, is the true point of no return and should be the formal go/no-go decision.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 0,
+      "ruler": {
+        "flagged": 8,
+        "collisions": 0,
+        "nonNativeRate": 0.12048192771084337,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.02785588451689669
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "point": "conservative",
+      "lambda": 0.25,
+      "text": "The migration runs as a dual-write with a backfill: new records land in both the old and new systems while a batch job copies over history, and cutover proceeds only after the reconciliation diff holds at zero for seven consecutive days. The switch stays cheaply reversible: rollback stays cheap right up until we begin deletion in the old system. At that point reversal degrades to a restore-from-snapshot that carries hours of data loss. So the deletion date, not the visible cutover date, is the true point of no return and the one decision that deserves a formal go/no-go.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 9,
+      "ruler": {
+        "flagged": 9,
+        "collisions": 0,
+        "nonNativeRate": 0.1111111111111111,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.04893409667677695
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "point": "balanced",
+      "lambda": 0.5,
+      "text": "During the switch, new records write to both the old and new systems while a background job copies over the history, and we don't flip customers to the new system until a daily check shows the two systems match exactly for seven straight days. Reversing the switch is cheap and low-risk right up until we start erasing the old system's data; after that, reversing means rebuilding from a backup and losing hours of records. So the real point of no return is the date we start erasing the old data, not the date we flip the switch. That erase date is the one that deserves the formal go/no-go decision.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 9,
+      "ruler": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.01818181818181818,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.2792389166089668
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "point": "native",
+      "lambda": 0.75,
+      "text": "During the switchover, new records are written into both the old and new systems at the same time while we copy the historical data across, and we only flip everyone over to the new system after the two sets of records match exactly for seven straight days. Reversing the switch stays cheap and easy right up until we start erasing the old data. Once erasing begins, the only way back is to rebuild from a backup, which costs us hours of lost data. So the date we start erasing the old data - not the date we flip the switch - is the real point of no return. That erase date is the decision that deserves the formal go/no-go sign-off, because it's the one you can't take back.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 9,
+      "ruler": {
+        "flagged": 3,
+        "collisions": 0,
+        "nonNativeRate": 0.023622047244094488,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.28631637780315644
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "point": "immersive",
+      "lambda": 1,
+      "text": "During the switch, every new record writes to both the old and new systems at once while a background job copies over the history, so the two match before we move customers across. Undoing the move is cheap and low-risk right up until we start erasing the old data. After that, our only recovery is rebuilding from a backup, which means losing several hours of records. So the real point of no return is the date we start deleting the old data, not the date customers see the switch. That deletion date is the one that deserves a formal go/hold decision.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 10,
+      "ruler": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.0196078431372549,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.2405798583966865
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "point": "verbatim",
+      "lambda": 0,
+      "text": "Typical response time is flat, but our worst-case response time (\"p99\"—the slowest 1 out of 100 requests) has doubled, and diagnostic traces pin that slow tail to one customer's fan-out queries. Because our monitoring only samples 1 percent of traffic, the dashboards are structurally blind to rare-but-expensive requests, and the alert that warns us we're breaking our service commitment fires only after half the allowed failure margin is already spent. The averages in the weekly report are true and useless: the customers who cancel live in the slow tail we are not measuring.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 0,
+      "ruler": {
+        "flagged": 4,
+        "collisions": 0,
+        "nonNativeRate": 0.04395604395604396,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.1510467495190735
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "point": "conservative",
+      "lambda": 0.25,
+      "text": "Our typical response time is flat, but the slowest 1 percent of requests has gotten twice as slow, and the detailed request records point the problem to one customer's fan-out queries. Because our telemetry samples only 1 percent of traffic, the dashboards are built in a way that cannot see rare-but-expensive requests at all, and the SLO burn alert doesn't fire until half the error budget is already spent. The averages in the weekly report are accurate and useless: the customers who cancel live in exactly the slow tail we are not measuring. Read plainly: the headline averages hide a worsening slowdown concentrated in a small share of requests, which is precisely where customer-visible pain and cancellations cluster, and our current measurement setup cannot see it. Do not treat the weekly numbers as an all-clear.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 5,
+      "ruler": {
+        "flagged": 9,
+        "collisions": 0,
+        "nonNativeRate": 0.06766917293233082,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.1618963717814842
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "point": "balanced",
+      "lambda": 0.5,
+      "text": "Typical response time is flat, but our worst-case response time has doubled, and detailed request logs trace that slowdown to the heavy, branching queries of a single customer. Because our monitoring only captures a small sample of requests, the dashboards are structurally blind to the rare requests that are very expensive to serve, and our reliability alert only trips after we've already burned through half the allowance we give ourselves for missing our service commitments. The averages in the weekly report are true and useless: the customers who cancel live in the slow tail we are not measuring. Read plainly: the weekly numbers cannot be trusted as an all-clear.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 5,
+      "ruler": {
+        "flagged": 3,
+        "collisions": 0,
+        "nonNativeRate": 0.027522935779816515,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.22677670091809665
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "point": "native",
+      "lambda": 0.75,
+      "text": "Our average response time looks fine, and that's exactly the problem. The typical request is flat, but the slowest 1 percent of requests now take twice as long as before, and when we trace them back, they all come from one customer's requests that each spawn many sub-requests. Here's why we can't see it: our monitoring only records 1 out of every 100 requests, so by design it misses the rare requests that are also the most expensive. And our early-warning alert doesn't trigger until we've already burned through half of our allowed failure margin for the period. So the averages in the weekly report are both accurate and worthless: the customers who cancel are living in that slow tail we aren't measuring. Do not read the weekly headline numbers as an all-clear.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 5,
+      "ruler": {
+        "flagged": 4,
+        "collisions": 0,
+        "nonNativeRate": 0.03076923076923077,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.24633292126263717
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "point": "immersive",
+      "lambda": 1,
+      "text": "Our average response time looks fine and hasn't moved. But the slowest 1 percent of requests now take twice as long as they did, and when we trace those slow requests they cluster in one customer's account, specifically the requests that hit many systems at once. Here's the problem: our monitoring only records a small sample of activity, so by design it cannot see these rare, costly slow requests. And our early-warning alert on the performance guarantee we've promised customers doesn't trip until we've already used up half our allowed room for failure. So the averages in the weekly report are accurate and useless: the customers who cancel are living in exactly the slow requests we aren't measuring. Treat the weekly numbers as an all-clear at your own risk.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 9,
+      "ruler": {
+        "flagged": 3,
+        "collisions": 0,
+        "nonNativeRate": 0.0234375,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.26819545197713546
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "point": "verbatim",
+      "lambda": 0,
+      "text": "The hedge is a proxy: we short the sector index against a single-name exposure, so the book carries basis risk—the two legs can move apart—that widens precisely when idiosyncratic stress decouples the name from its peers. Correlation over the trailing year is 0.84, but in the two drawdown months it fell to 0.41, exactly when the hedge is supposed to earn its keep. The position looks flat on average but is effectively unhedged in the states of the world that matter—it holds in calm markets and fails in the stress scenarios where you actually need the protection.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 0,
+      "ruler": {
+        "flagged": 6,
+        "collisions": 0,
+        "nonNativeRate": 0.061224489795918366,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.029050764530195283
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "point": "conservative",
+      "lambda": 0.25,
+      "text": "The hedge is a proxy: we short the sector index against a single-name exposure, so the book carries basis risk that widens precisely when idiosyncratic stress decouples the name from its peers. Realized correlation over the trailing year is 0.84 \"\" close, the hedge tracks the exposure well in normal markets. But in the two drawdown months it fell to 0.41, exactly when the hedge is supposed to earn its keep. So the protection holds when it doesn't matter and fails when it does: on average the position looks flat, but in the states of the world that actually matter it is effectively unhedged.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 6,
+      "ruler": {
+        "flagged": 6,
+        "collisions": 0,
+        "nonNativeRate": 0.0594059405940594,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.03480810242509336
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "point": "balanced",
+      "lambda": 0.5,
+      "text": "The hedge is a proxy, not a match: we short the sector against a specific position, so the book carries a gap between the two that grows exactly when trouble specific to that name pulls it away from its peers. Over the trailing year the two moved together 84% of the time, but in the two worst-loss months that dropped to 41% — precisely when the hedge is supposed to earn its keep. On average the position looks flat and fully covered; in the scenarios that actually matter, it is effectively carrying no protection at all.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 6,
+      "ruler": {
+        "flagged": 1,
+        "collisions": 0,
+        "nonNativeRate": 0.010752688172043012,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.16157989543957973
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "point": "native",
+      "lambda": 0.75,
+      "text": "The hedge is only a proxy. We're short a sector basket against a specific position, so the two don't move one-for-one, and the gap between them blows out at exactly the wrong time: when trouble hits that specific company and pulls it away from its peers. Over the trailing year the two moved together 84% of the time (a correlation of 0.84), but in the two worst-performing months that fell to 41% (0.41) - precisely when the hedge is supposed to pay off. On average the position looks flat and protected; in the scenarios that actually matter, it isn't hedged at all.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 6,
+      "ruler": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.020618556701030927,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.15517962321323409
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "point": "immersive",
+      "lambda": 1,
+      "text": "The offset isn't the real thing—it's a stand-in. We're short the sector index against a position in one company, so the book carries a gap between the two legs that opens up exactly when trouble specific to that one name pulls it away from its peers. Over the trailing year the two moved together 84% of the time, but in the two worst-loss months that dropped to 41%—precisely when the offset is supposed to earn its keep. On average the position looks flat and fully covered; in the scenarios that actually matter, it's carrying no protection at all.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 9,
+      "ruler": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.02040816326530612,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.27104392677099165
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "point": "verbatim",
+      "lambda": 0,
+      "text": "The structure is short convexity—we collect steady income while markets stay quiet, but losses grow with the square of the move once the underlying jumps beyond the range we've hedged. Adjusting our hedge in steps rather than continuously leaves gap risk that no rebalancing frequency removes: one sharp move can wipe out many months of accrued income. The spread we harvest between what actually happens and what was priced in is compensation for carrying exactly that tail risk. The 40 bps of monthly carry is genuine, but it is payment for insurance we are writing—compensation for the risk we bear, not alpha, not evidence of skill.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 0,
+      "ruler": {
+        "flagged": 3,
+        "collisions": 0,
+        "nonNativeRate": 0.028037383177570093,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.10395699478591902
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "point": "conservative",
+      "lambda": 0.25,
+      "text": "The structure is short convexity: premium accrues in quiet regimes, and losses scale with the square of the move once the underlying gaps beyond the hedge band. Discrete delta-hedging leaves gap risk that no rebalancing frequency removes; the realized-versus-implied spread we harvest is compensation for exactly that tail. The 40 basis points of monthly carry is genuine, but it is payment for insurance we are writing, not alpha. Put plainly: the steady monthly income is the premium we collect for insuring against large sudden moves, and a single sharp move can wipe out many months of it. It is compensation for the risk we carry, not evidence of skill.",
+      "gate": {
+        "passedFirst": true,
+        "revised": false
+      },
+      "planFindings": 5,
+      "ruler": {
+        "flagged": 5,
+        "collisions": 0,
+        "nonNativeRate": 0.046296296296296294,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.031310084304793206
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "point": "balanced",
+      "lambda": 0.5,
+      "text": "Be clear about what this strategy actually is: we are writing insurance against large, sudden moves. In quiet markets we collect a steady premium every month. But losses don't scale one-for-one with the market — they grow with the square of the move once the underlying jumps past the level our hedge protects. And our hedge only adjusts at intervals, not continuously, so a sharp gap leaves us exposed no matter how often we reset it. The steady monthly income we collect is precisely the payment for carrying that tail risk. The 40 basis points of monthly carry is real, but it is the premium we earn for writing insurance — not evidence of skill. One sharp move can wipe out many months of that income.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 5,
+      "ruler": {
+        "flagged": 1,
+        "collisions": 0,
+        "nonNativeRate": 0.008130081300813009,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.21694242406709763
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "point": "native",
+      "lambda": 0.75,
+      "text": "Read the structure for what it is: we are net sellers of insurance against large, sudden market moves. In calm markets the premium comes in steadily, month after month. But the losses aren't linear \\u2014 once the market gaps hard, the loss grows with the square of the move, so a single sharp move can wipe out many months of accumulated income. Trying to offset the position by trading the underlying as it moves does not close that gap risk, and no amount of doing it more often removes it. The spread we collect is precisely the payment for carrying that tail exposure. The monthly carry is real income, but it is the premium we earn for writing insurance \\u2014 it is compensation for the risk we're holding, not evidence of skill or edge.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 5,
+      "ruler": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.22437386764959222
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "point": "immersive",
+      "lambda": 1,
+      "text": "Read this as writing insurance, not generating alpha. In calm markets the premium comes in steadily; but losses don't scale one-for-one with the move — they scale with the square of it, so a large sudden gap in the underlying does outsized damage. Because we can only adjust our offsetting position at intervals rather than continuously, there's always residual gap risk left over, and no matter how often we reset that position we can't close it. The spread we're collecting — the gap between the volatility the market prices in and what actually shows up — is the payment for carrying exactly that tail. The 40 bps of monthly carry is real income, but it's the premium on insurance we're underwriting. One sharp move can wipe out many months of it. It's compensation for risk held, not evidence of skill.",
+      "gate": {
+        "passedFirst": true,
+        "revised": false
+      },
+      "planFindings": 7,
+      "ruler": {
+        "flagged": 3,
+        "collisions": 0,
+        "nonNativeRate": 0.022058823529411766,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.20590978802179105
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "point": "verbatim",
+      "lambda": 0,
+      "text": "The backtest's risk-adjusted return survives none of our degrees-of-freedom accounting: the strategy was selected from several hundred parameterizations, so the in-sample figure is the best of hundreds of tries, not an unbiased estimate, and walk-forward (out-of-sample) performance is indistinguishable from zero. A third of the book is additionally marked to model on unobservable inputs, so reported NAV inherits the same optimism. Both numbers need haircuts before any allocation decision.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 0,
+      "ruler": {
+        "flagged": 10,
+        "collisions": 0,
+        "nonNativeRate": 0.14492753623188406,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.00649968122387079
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "point": "conservative",
+      "lambda": 0.25,
+      "text": "The backtest's risk-adjusted return survives none of our degrees-of-freedom accounting: the strategy was selected from several hundred parameterizations, so the in-sample figure is the maximum of hundreds of draws, not an unbiased estimate, and walk-forward performance is indistinguishable from zero. Separately, a third of the book is marked to model on unobservable inputs, so reported NAV inherits the same optimism. Both numbers are inflated by how they were produced - the track record by picking the best of hundreds of tried variants, the portfolio value by model-based marks - and both need substantial haircuts before any allocation decision.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 9,
+      "ruler": {
+        "flagged": 10,
+        "collisions": 0,
+        "nonNativeRate": 0.10416666666666667,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.031217666438107305
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "point": "balanced",
+      "lambda": 0.5,
+      "text": "The strategy's historical return doesn't hold up once you account for how it was chosen: it was picked as the best of several hundred variants that were tried, so the reported figure is the top of hundreds of draws, not a fair estimate of what to expect. Run it forward on fresh data and the return is no better than zero. Separately, a third of the book is valued off internal models rather than observable prices, so the reported portfolio value carries the same upward bias. Both numbers - the track record and the stated portfolio value - need substantial haircuts before you commit capital.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 9,
+      "ruler": {
+        "flagged": 1,
+        "collisions": 0,
+        "nonNativeRate": 0.009708737864077669,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.193682224728012
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "point": "native",
+      "lambda": 0.75,
+      "text": "The strategy's historical return, adjusted for the risk taken to get it, doesn't hold up once you account for how many variants were tried: management picked this strategy from several hundred versions, so the historical figure is the best of hundreds of attempts, not a fair estimate of what to expect going forward. Tested on periods that weren't used to build it, the performance is statistically no better than zero. On top of that, a third of the book is valued off a model using inputs that can't be checked against a market price, so the reported portfolio value carries the same optimism. Bottom line: both the track record and the reported value are inflated by how they were produced\\u2014one by cherry-picking the best of hundreds of variants, the other by model-based marks\\u2014and both need meaningful haircuts before you commit capital.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 9,
+      "ruler": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.013793103448275862,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.20322015725644826
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "point": "immersive",
+      "lambda": 1,
+      "text": "The strategy's historical return, adjusted for the risk taken, doesn't hold up once you account for how many variants were tried: management selected this strategy from several hundred configurations, so the headline number is the best of hundreds of attempts, not a fair estimate of what the strategy actually earns. Tested on data it wasn't fit to, its performance is statistically no different from zero. On top of that, a third of the book is marked to model using inputs that can't be observed in the market, so the reported portfolio value carries the same upward bias. Both numbers, the track record and the mark, need substantial discounts before we commit any capital.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planFindings": 14,
+      "ruler": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.19553896468090515
+    }
+  ],
+  "judgments": [
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "conservative",
+      "winner": "native"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "native",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "conservative",
+      "winner": "native"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "balanced",
+      "winner": "native"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "native",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "conservative",
+      "winner": "native"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "balanced",
+      "winner": "native"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "immersive",
+      "winner": "native"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "conservative",
+      "winner": "native"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "native",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "immersive",
+      "winner": "native"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "native",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "native",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "immersive",
+      "winner": "native"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "conservative",
+      "winner": "native"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "native",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "conservative",
+      "winner": "native"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "native",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "native",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "conservative",
+      "winner": "native"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "native",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "native",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "balanced",
+      "winner": "native"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "immersive",
+      "winner": "native"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "conservative",
+      "winner": "native"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "immersive",
+      "winner": "native"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "native",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "native",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "native",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "conservative",
+      "winner": "native"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "immersive",
+      "winner": "native"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "native",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "balanced",
+      "winner": "native"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "native",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "conservative",
+      "winner": "native"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "balanced",
+      "winner": "native"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "native",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "native",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "native",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "immersive",
+      "winner": "native"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "conservative",
+      "winner": "native"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "immersive",
+      "winner": "native"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "conservative",
+      "winner": "native"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "balanced",
+      "winner": "native"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "immersive",
+      "winner": "native"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "conservative",
+      "winner": "native"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "immersive",
+      "winner": "native"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "native",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "conservative"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "native",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "native",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "immersive",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "conservative",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "verbatim",
+      "winner": "verbatim"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "verbatim",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "verbatim",
+      "winner": "native"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "verbatim",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "verbatim",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "conservative",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "conservative",
+      "winner": "native"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "conservative",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "conservative",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "native",
+      "winner": "native"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "balanced",
+      "second": "immersive",
+      "winner": "immersive"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "balanced",
+      "winner": "balanced"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "native",
+      "second": "immersive",
+      "winner": "native"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "immersive",
+      "second": "native",
+      "winner": "native"
+    }
+  ]
+}

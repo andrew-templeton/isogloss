@@ -1,0 +1,293 @@
+/**
+ * The isogloss tech tree.
+ *
+ * Terminal goal: make communication easier across domains where the CONCEPTS
+ * are portable even when the WORDS are not. Every node is a capability with
+ * a measurable unlock gate (what evidence advances it) and a falsifier (what
+ * evidence kills it). A node without a falsifier is a roadmap bullet, not a
+ * tech-tree node; none of those are allowed here.
+ *
+ * Status semantics:
+ * - `measured`  built, tested, AND carries bench evidence in bench/results/
+ * - `shipped`   built and unit-tested; no bench evidence yet
+ * - `building`  in progress this cycle
+ * - `planned`   design known, prerequisites not all satisfied or not started
+ *
+ * Honesty constraint (enforced by validateTree): a node may not outrank its
+ * prerequisites - nothing is `measured` on top of a `planned` foundation.
+ *
+ * Model pinning: every `measured` status is pinned to the provider model ids
+ * recorded in its evidence files (producer, judge, embedder). When a pinned
+ * model is deprecated or revised, the measurement describes an instrument
+ * that no longer exists: the node demotes to `shipped` until the bench is
+ * re-run. (Adversary review 2026-08-05, finding A10.)
+ */
+
+import { z } from 'zod'
+
+export const NodeStatusSchema = z.enum(['measured', 'shipped', 'building', 'planned'])
+export type NodeStatus = z.infer<typeof NodeStatusSchema>
+
+export const TechNodeSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string(),
+  /** What the capability is, in one sentence. */
+  summary: z.string(),
+  status: NodeStatusSchema,
+  /** Node ids that must exist before this one can work. */
+  requires: z.array(z.string()),
+  /** Tier for layout: 0 = foundations, higher = closer to the terminal goal. */
+  tier: z.number().int().min(0),
+  /** The measured criterion that advances this node's status. */
+  unlockGate: z.string(),
+  /** The evidence that would kill or demote this node. */
+  falsifier: z.string(),
+  /** Repo pointers backing the current status (code, tests, bench results). */
+  evidence: z.array(z.string()),
+})
+export type TechNode = z.infer<typeof TechNodeSchema>
+
+export const TechTreeSchema = z.object({
+  goal: z.string(),
+  nodes: z.array(TechNodeSchema),
+})
+export type TechTree = z.infer<typeof TechTreeSchema>
+
+/**
+ * Collapsed rank for the honesty constraint: shipped and measured are both
+ * "built" - a node may carry bench evidence on top of a merely unit-tested
+ * foundation, but nothing built may rest on a planned or in-progress one.
+ */
+const STATUS_RANK: Record<NodeStatus, number> = {
+  planned: 0,
+  building: 1,
+  shipped: 2,
+  measured: 2,
+}
+
+/**
+ * Structural validation beyond the schema: ids unique, edges resolve, DAG is
+ * acyclic, tiers respect edges, and no node outranks a prerequisite.
+ * Returns human-readable violations; empty array = valid.
+ */
+export const validateTree = (tree: TechTree): string[] => {
+  const problems: string[] = []
+  const byId = new Map(tree.nodes.map((n) => [n.id, n]))
+  if (byId.size !== tree.nodes.length) problems.push('duplicate node ids')
+
+  for (const n of tree.nodes) {
+    for (const r of n.requires) {
+      const dep = byId.get(r)
+      if (dep === undefined) {
+        problems.push(`${n.id} requires unknown node "${r}"`)
+        continue
+      }
+      if (dep.tier >= n.tier) {
+        problems.push(`${n.id} (tier ${n.tier}) requires ${r} (tier ${dep.tier}); edges must go up-tier`)
+      }
+      if (STATUS_RANK[n.status] > STATUS_RANK[dep.status]) {
+        problems.push(
+          `${n.id} is "${n.status}" but its prerequisite ${r} is only "${dep.status}"; a node may not outrank its foundations`,
+        )
+      }
+    }
+  }
+
+  // Acyclicity via DFS (up-tier edge rule already implies it, but check anyway
+  // so the rule can be relaxed later without silently admitting cycles).
+  const seen = new Set<string>()
+  const inStack = new Set<string>()
+  const visit = (id: string): boolean => {
+    if (inStack.has(id)) return false
+    if (seen.has(id)) return true
+    seen.add(id)
+    inStack.add(id)
+    for (const r of byId.get(id)?.requires ?? []) {
+      if (byId.has(r) && !visit(r)) return false
+    }
+    inStack.delete(id)
+    return true
+  }
+  for (const n of tree.nodes) {
+    if (!visit(n.id)) {
+      problems.push(`cycle detected through ${n.id}`)
+      break
+    }
+  }
+  return problems
+}
+
+export const techTree: TechTree = TechTreeSchema.parse({
+  goal: 'Concepts port; words do not. Minimal semantic loss with maximal legibility between readers.',
+  nodes: [
+    // ---- Tier 0: foundations ----
+    {
+      id: 'ambient-baseline',
+      title: 'Ambient English baseline',
+      summary: 'A frozen human-English frequency table (wordfreq 2021 blend; Norvig fallback) as the shared prior every register is measured against.',
+      status: 'shipped',
+      requires: [],
+      tier: 0,
+      unlockGate: 'Baseline loads, caches, and Zipf-scores a spot-check vocabulary within known bands (unit tests).',
+      falsifier: 'Post-2021 usage drift misclassifies common words at a measurable rate (populace-divergence spot checks disagree with contemporary corpora on words the pipeline flags).',
+      evidence: ['src/node.ts', 'test/distribution.test.ts'],
+    },
+    {
+      id: 'standings',
+      title: 'Term standings',
+      summary: 'Tokenize, Zipf-score against audience and ambient tables, and classify every term: native / plain / jargon / collision.',
+      status: 'shipped',
+      requires: ['ambient-baseline'],
+      tier: 1,
+      unlockGate: 'Canonical register-offender sentence yields the expected standings with correct source spans (unit tests).',
+      falsifier: 'Frequency alone mislabels register: words common in BOTH registers but meaning different things pass as native (this is exactly the collision class; if collisions cannot be caught by the collision list + geometry, standings are blind to them).',
+      evidence: ['src/distribution/residual.ts', 'test/plan.test.ts'],
+    },
+    {
+      id: 'audience-model',
+      title: 'Typed audience models',
+      summary: 'An audience as data: native vocabulary tiers, collision list, reading channels, per-fold novelty budget, banned phrases.',
+      status: 'shipped',
+      requires: [],
+      tier: 0,
+      unlockGate: 'Presets parse against the Zod schema; merge is vocabulary-additive and capacity-conservative (unit tests).',
+      falsifier: 'Hand-built models disagree with measured lexicons of real members of the audience (corpus-audience node) on the vocabulary that matters.',
+      evidence: ['src/audience/schema.ts', 'src/audience/presets/'],
+    },
+    // ---- Tier 1-2: measurement instruments ----
+    {
+      id: 'corpus-audience',
+      title: 'Audience from corpus',
+      summary: 'Scan someone\'s actual writing (blog, work docs) into a measured lexicon + described audience model instead of a synthetic one.',
+      status: 'shipped',
+      requires: ['ambient-baseline', 'audience-model'],
+      tier: 1,
+      unlockGate: 'Distinctive-vocabulary extraction achieves recall >= 0.7 against a pre-committed, geometry-blind list of >= 25 register-distinctive terms for a held-out register (list frozen before extraction runs; a spot-audit with no denominator cannot fail and is not a gate).',
+      falsifier: 'Extracted audiences produce plans no better than the hand-built preset for the same register (paired plan-quality comparison shows no difference).',
+      evidence: ['src/audience/fromCorpus.ts', 'README.md#audiences-from-a-real-corpus'],
+    },
+    {
+      id: 'collision-geometry',
+      title: 'Collision geometry',
+      summary: 'Embedding subtraction: a register\'s pull on a term, measured against register-stable anchors. A collision is an untrue analogy, measured. Cross-register distance and first-order bend carry the class; DiD was demoted to a diagnostic when it failed the n=64 gate.',
+      status: 'measured',
+      requires: ['standings'],
+      tier: 2,
+      unlockGate: 'Matched-block calibration at n >= 64: each signal evaluated separately against pooled within-block AUC with bootstrap CI excluding 0.5; a failing signal takes the pre-registered demotion branch (diagnostic only) and does NOT block the node - the node needs at least one surviving signal. MET 2026-08-05: cross-register (0.875-0.898) and first-order max (0.797-0.863) survive; DiD (0.398-0.500, CI spans 0.5) and asymmetry took the demotion branch.',
+      falsifier: 'Cross-register AUC collapses toward 0.5 on fresh register pairs or larger n - then the geometry does not understand register collisions and the standings pipeline loses its measured channel. (The DiD sub-claim already died by this gate at n=64; the demotion is the recorded outcome, not a hedge.)',
+      evidence: ['src/embeddings/collision.ts', 'bench/run-calibration-blocks.ts', 'bench/results/calibration-blocks.json', 'bench/results/calibration.json'],
+    },
+    {
+      id: 'boundary-mapping',
+      title: 'Boundary mapping',
+      summary: 'Map a term across an isogloss boundary: find the register-B terms whose residuals best match a register-A term\'s residual - candidate translations, by geometry.',
+      status: 'shipped',
+      requires: ['collision-geometry'],
+      tier: 3,
+      unlockGate: 'Top-k retrieval accuracy on a labeled cross-register term-pair set (does the geometry rank the true equivalent in the top 3?). Label provenance: pair set frozen and committed before scoring, generated by a cross-provider battery with adversarial refuters (the calibration-blocks protocol), geometry-blind.',
+      falsifier: 'Residual matching retrieves synonyms-in-general rather than register equivalents - no better than raw embedding nearest-neighbor without the register prefix (ablation ties or wins for the baseline).',
+      evidence: ['src/embeddings/collision.ts#mapAcrossBoundary'],
+    },
+    {
+      id: 'residual-lexicon',
+      title: 'Shared residual lexicon',
+      summary: 'Pre-embed each register\'s distinctive vocabulary (rare ambient, common in-register) and retain the residuals - a standing index that turns boundary mapping from per-query calls into direct distance lookups.',
+      status: 'planned',
+      requires: ['boundary-mapping', 'corpus-audience'],
+      tier: 4,
+      unlockGate: 'Indexed lookup reproduces >= 90% of live mapAcrossBoundary top-3 results on a held-out term set, at less than 1% of the embedding calls. Version rule: index entries are keyed by embedder id; cross-version lookups are refused; an embedder change invalidates the index and this gate must be re-passed under the new model.',
+      falsifier: 'Residuals are too anisotropic to cache: index hit rate collapses as the term set grows (precision at top-3 degrades below the live baseline). Separately killed by silent staleness: if the index serves distances across an embedder rotation, every lookup is confidently meaningless - the version rule above is load-bearing, not hygiene.',
+      evidence: ['README.md#the-retained-lexicon-direct-distances-no-re-embedding (cost math: whole-vocabulary embedding ~ $0.05)'],
+    },
+    // ---- Tier 2-3: the rewrite engine ----
+    {
+      id: 'plan-routing',
+      title: 'Deterministic plan + routing',
+      summary: 'Pure measurement pass: flag terms, route each to a treatment (substitute / introduce-then-use / hover-gloss / inline-gloss) under channel and fold-budget constraints. No LLM.',
+      status: 'shipped',
+      requires: ['standings', 'audience-model'],
+      tier: 2,
+      unlockGate: 'Canonical example routes offenders correctly with spans intact; collisions are never hover-only (unit tests).',
+      falsifier: 'Greedy per-term routing measurably underperforms joint optimization over edits under fold constraints (the open minimum-energy formulation beats it on plan quality).',
+      evidence: ['src/plan/plan.ts', 'src/channels/routing.ts', 'test/plan.test.ts'],
+    },
+    {
+      id: 'gated-rephrase',
+      title: 'Gated rephrase',
+      summary: 'Plan-conditioned rewrite with the audience\'s native lexicon injected, verified by blinded cross-provider judges that the intended takeaway survived. Fidelity is a constraint, not a preference.',
+      status: 'measured',
+      requires: ['plan-routing'],
+      tier: 3,
+      unlockGate: 'Pre-stated criterion: non-native rate and flagged-term count <= 1/2 of the strongest ungated baseline, with judged fidelity and legibility not worse than that baseline beyond BT-CI overlap, at n >= 10 passages. Tournament evidence: measured legibility met decisively (1.4 flagged / 1.3% non-native vs 4.1 / 3.9% for direct-advanced); judged dimensions inconclusive at n=10. Ablation evidence 2026-08-05: component attribution is now measured - the PLAN carries measured legibility (ungated plan-in-context arm ties: 1.2 vs 1.4 flagged), the GATE carries judged fidelity (gated beats its own ungated ablation 16-4, sign test p~0.01).',
+      falsifier: 'The pre-registered kill test RAN 2026-08-05 and did not fire: plan-direct (same prompt, no gate/revise) matched measured legibility within 20% but WAS judged worse on fidelity (4-16), so the gate-and-revise loop is not dead weight and the node stands. The kill condition remains live for re-runs at larger n or behind a calibrated gate. Standing weakness the ruler shares: measured legibility is the pipeline\'s own objective - it must be shown to correlate with blinded persona-judged legibility before it can carry a falsifier rider alone.',
+      evidence: ['src/rephrase/rephrase.ts', 'src/verify/equivalence.ts', 'bench/results/tournament.json', 'bench/run-ablation.ts', 'bench/results/ablation.json'],
+    },
+    {
+      id: 'frontier-control',
+      title: 'Frontier control',
+      summary: 'One dial (lambda in [0,1], five presets) that picks the operating point on the fidelity-legibility trade: which standings enter the plan, whether the author\'s words are preserved or moved, how strong the movement directive is. Never touches the gate.',
+      status: 'measured',
+      requires: ['plan-routing', 'gated-rephrase'],
+      tier: 4,
+      unlockGate: 'Sweep across the five presets shows movement rising with lambda (semantic loss, fixed-ruler flagged terms). MET 2026-08-05 in regime terms: preserve-bias points (loss ~0.07, flagged ~6-7, judged legibility CI below zero) vs move points (loss ~0.20-0.23, flagged ~2, CI above zero). Within-regime monotonicity not established at n=10/point. NOT YET ESTABLISHED: gate leak-freedom across lambda - the gate ran saturated (~0-10% first-pass at every preset), and a saturated gate satisfies "lambda-independent" vacuously; that clause is only admissible as evidence once gate-tuning puts first-pass rate in a non-degenerate band.',
+      falsifier: 'The dial is decorative: no measurable difference in movement or legibility across lambda (did NOT fire - the regimes separate decisively). Or judged fidelity degrades with lambda behind a CALIBRATED gate - the leak test is committed to a re-run after gate-tuning lands; drawing the leak-freedom conclusion from the saturated-gate sweep is inadmissible. Standing surprise to re-test: judged fidelity PEAKS at conservative, not verbatim - verbatim is the worst fidelity point (CI excludes zero); if that inverts on a larger corpus the movement directives need rework.',
+      evidence: ['src/frontier/frontier.ts', 'test/frontier.test.ts', 'bench/run-frontier.ts', 'bench/results/frontier.json'],
+    },
+    {
+      id: 'gate-tuning',
+      title: 'Gate calibration',
+      summary: 'The fidelity gate ran hot in the v0.2 tournament (10/10 first passes sent to revision). Calibrate judge strictness against human-labeled drift so the gate rejects real drift and passes faithful rewrites.',
+      status: 'planned',
+      requires: ['gated-rephrase'],
+      tier: 4,
+      unlockGate: 'On a labeled set (real drift vs faithful rewrite), gate agreement with labels >= 0.8 kappa; first-pass rate lands in a calibrated band rather than 0%. Label provenance: drift/faithful pairs frozen and committed before any threshold is chosen, authored blind to the judge\'s scores.',
+      falsifier: 'Strictness and accuracy cannot be separated: every threshold that raises first-pass rate also passes labeled drift. Then hot-running is the price of the constraint and revision cost is structural.',
+      evidence: ['bench/results/tournament.json#gate'],
+    },
+    // ---- Tier 4-5: cross-domain portability, the goal line ----
+    {
+      id: 'concept-manifold',
+      title: 'Concept manifold',
+      summary: 'Concepts as regions in embedding space rather than word lists: map which concepts the audience already owns under OTHER words, so the rewrite reuses their concept inventory instead of teaching.',
+      status: 'shipped',
+      requires: ['collision-geometry', 'audience-model'],
+      tier: 3,
+      unlockGate: 'Concept-equivalence calls reach accuracy >= 0.8 on >= 20 labeled concept pairs across register boundaries. Label provenance: pairs frozen pre-scoring, labeled by a cross-provider battery with reported agreement (geometry-blind), not by the instrument\'s author against known scores.',
+      falsifier: 'Concept regions do not transfer: the manifold "equivalents" are surface synonymy, and rewrites using them fail the fidelity gate more often than lexicon-only rewrites.',
+      evidence: ['src/manifold/manifold.ts', 'README.md#conceptual-manifold'],
+    },
+    {
+      id: 'portability-index',
+      title: 'Portability index',
+      summary: 'The thesis, made measurable: for a (concept, register-pair), score concept-level closeness against word-level distance. High concept match + high word distance = portable concept trapped behind vocabulary - exactly where translation pays.',
+      status: 'planned',
+      requires: ['concept-manifold', 'boundary-mapping'],
+      tier: 5,
+      unlockGate: 'Index separates labeled portable from non-portable concept pairs at AUC >= 0.8 with a bootstrap CI excluding 0.5. Label provenance rule: labels frozen and committed BEFORE any geometry scores are computed, sourced from external domain glossaries or a cross-provider adversarial battery with reported agreement - never authored with reference to residual scores. A gate passed on self-authored, geometry-aware labels is not passed.',
+      falsifier: 'The index cannot separate the labeled classes - then "concepts port, words don\'t" is unfalsifiable as operationalized and the operationalization (not the program) must be rebuilt before anything downstream proceeds.',
+      evidence: ['README.md#collisions-are-untrue-analogies (the residual algebra this builds on)'],
+    },
+    {
+      id: 'two-way-bridge',
+      title: 'Two-way bridge',
+      summary: 'Bidirectional rewrite A <-> B with round-trip verification: translate into the other register, translate back, gate on takeaway survival both ways. Communication, not broadcast.',
+      status: 'planned',
+      requires: ['frontier-control', 'gate-tuning'],
+      tier: 5,
+      unlockGate: 'Round-trip fidelity gate pass rate >= one-way pass rate minus 10 points on the bench corpus (the return trip costs little once the outbound trip is honest).',
+      falsifier: 'Round trips compound drift: A->B->A systematically loses hedges/quantities even when each leg passes its gate - the gate measures legs, not journeys, and needs an end-to-end criterion.',
+      evidence: [],
+    },
+    {
+      id: 'minimal-loss-frontier',
+      title: 'Minimal-loss frontier',
+      summary: 'The terminal capability: for any source, audience pair, and task, sit ON the measured Pareto frontier of semantic loss vs legibility - no rewrite exists that moves less AND lands better.',
+      status: 'planned',
+      requires: ['frontier-control', 'portability-index', 'residual-lexicon', 'two-way-bridge'],
+      tier: 6,
+      unlockGate: 'The terminal sweep must exercise its whole dependency closure, not re-run the fixed bench: >= 4 register pairs SELECTED by portability-index scores (high concept-match, high word-distance), executed via residual-lexicon lookups, run in BOTH directions per pair (two-way-bridge), and in each pair-direction a chosen operating point is undominated - no baseline beats it on both semantic loss and judged legibility simultaneously.',
+      falsifier: 'A baseline dominates some operating point on both dimensions in any pair-direction - the "frontier" has an interior point and the dial is mis-calibrated (or the trade does not exist at this granularity). Also killed if the gate is only passable on hand-picked pairs: the pair-selection must come from the index, not the author.',
+      evidence: ['bench/run-frontier.ts'],
+    },
+  ],
+})

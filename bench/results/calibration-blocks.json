@@ -1,0 +1,1766 @@
+{
+  "embedder": "openai:text-embedding-3-large",
+  "design": "matched-block: both classes scored under the same register pair within each block",
+  "blocks": [
+    {
+      "id": "lawyer-scientist",
+      "registerA": "a lawyer",
+      "registerB": "a research scientist",
+      "nCollisions": 8,
+      "nStable": 8
+    },
+    {
+      "id": "exec-mleng",
+      "registerA": "a business executive",
+      "registerB": "a machine-learning engineer",
+      "nCollisions": 8,
+      "nStable": 8
+    },
+    {
+      "id": "structeng-swarch",
+      "registerA": "a structural engineer",
+      "registerB": "a software architect",
+      "nCollisions": 8,
+      "nStable": 8
+    },
+    {
+      "id": "clinician-statistician",
+      "registerA": "a practicing clinician",
+      "registerB": "a statistician",
+      "nCollisions": 8,
+      "nStable": 8
+    }
+  ],
+  "n": 64,
+  "anchors": [
+    "bottleneck",
+    "blueprint",
+    "foundation",
+    "audit",
+    "inventory"
+  ],
+  "bootstrap": {
+    "reps": 2000,
+    "method": "stratified within-block, deterministic LCG",
+    "ci": 0.95
+  },
+  "styles": {
+    "minimal": {
+      "rows": [
+        {
+          "term": "control",
+          "crossRegister": 0.39024821973710444,
+          "didDistance": 0.38493762450790103,
+          "firstOrderA": 0.5067345704699513,
+          "firstOrderB": 0.5076243802697851,
+          "firstOrderAsymmetry": 0.000889809799833774,
+          "zCrossRegister": 0.8347334839264964,
+          "zDid": -0.719165533468966,
+          "label": "collision",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "trial",
+          "crossRegister": 0.3328363067275186,
+          "didDistance": 0.37031224751683645,
+          "firstOrderA": 0.4048758265124083,
+          "firstOrderB": 0.48748130978684234,
+          "firstOrderAsymmetry": 0.08260548327443407,
+          "zCrossRegister": -0.9582818378868604,
+          "zDid": -0.9464243710219359,
+          "label": "collision",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "power",
+          "crossRegister": 0.422479199454322,
+          "didDistance": 0.4224590610378426,
+          "firstOrderA": 0.48493494526979475,
+          "firstOrderB": 0.5147946066271306,
+          "firstOrderAsymmetry": 0.029859661357335865,
+          "zCrossRegister": 1.8413301542095013,
+          "zDid": -0.13613249067480743,
+          "label": "collision",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "significant",
+          "crossRegister": 0.40112227031289127,
+          "didDistance": 0.432846648124658,
+          "firstOrderA": 0.4554078163871922,
+          "firstOrderB": 0.4710228719642685,
+          "firstOrderAsymmetry": 0.01561505557707632,
+          "zCrossRegister": 1.1743379017291875,
+          "zDid": 0.025276748059494765,
+          "label": "collision",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "bias",
+          "crossRegister": 0.3170546763038409,
+          "didDistance": 0.3254592897584686,
+          "firstOrderA": 0.5053236972215858,
+          "firstOrderB": 0.46726133714446094,
+          "firstOrderAsymmetry": 0.038062360077124824,
+          "zCrossRegister": -1.4511535028342633,
+          "zDid": -1.6433794681251916,
+          "label": "collision",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "material",
+          "crossRegister": 0.4351812173805639,
+          "didDistance": 0.4256713914701781,
+          "firstOrderA": 0.482015337373753,
+          "firstOrderB": 0.5382605674453691,
+          "firstOrderAsymmetry": 0.05624523007161608,
+          "zCrossRegister": 2.2380233066550064,
+          "zDid": -0.08621716334105006,
+          "label": "collision",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "deposition",
+          "crossRegister": 0.3381786409002602,
+          "didDistance": 0.482448425910341,
+          "firstOrderA": 0.3616639048706255,
+          "firstOrderB": 0.3388255806141135,
+          "firstOrderAsymmetry": 0.022838324256512,
+          "zCrossRegister": -0.7914369005935614,
+          "zDid": 0.7960221700080689,
+          "label": "collision",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "error",
+          "crossRegister": 0.4001757459899753,
+          "didDistance": 0.3797689906028969,
+          "firstOrderA": 0.5041363874407446,
+          "firstOrderB": 0.548099612269091,
+          "firstOrderAsymmetry": 0.04396322482834636,
+          "zCrossRegister": 1.144777266584109,
+          "zDid": -0.7994792056365781,
+          "label": "collision",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "threshold",
+          "crossRegister": 0.3542350595560839,
+          "didDistance": 0.382401131196237,
+          "firstOrderA": 0.4745744855905901,
+          "firstOrderB": 0.45127628097829875,
+          "firstOrderAsymmetry": 0.023298204612291373,
+          "zCrossRegister": -0.2899834015865703,
+          "zDid": -0.7585792540056628,
+          "label": "stable",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "corroborate",
+          "crossRegister": 0.2784336380289002,
+          "didDistance": 0.45312462073683935,
+          "firstOrderA": 0.2956849985244836,
+          "firstOrderB": 0.3179883068723274,
+          "firstOrderAsymmetry": 0.022303308347843775,
+          "zCrossRegister": -2.6573162962556682,
+          "zDid": 0.3403693768916114,
+          "label": "stable",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "outlier",
+          "crossRegister": 0.30733254777335783,
+          "didDistance": 0.4431783757104977,
+          "firstOrderA": 0.35412230785550947,
+          "firstOrderB": 0.33930916980282044,
+          "firstOrderAsymmetry": 0.014813138052689023,
+          "zCrossRegister": -1.754782566943037,
+          "zDid": 0.1858180047058279,
+          "label": "stable",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "misconduct",
+          "crossRegister": 0.3542709323461788,
+          "didDistance": 0.48633469984246247,
+          "firstOrderA": 0.2949443468171311,
+          "firstOrderB": 0.42178534864641026,
+          "firstOrderAsymmetry": 0.12684100182927915,
+          "zCrossRegister": -0.28886306855977223,
+          "zDid": 0.8564096797977944,
+          "label": "stable",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "disclosure",
+          "crossRegister": 0.35119786783685636,
+          "didDistance": 0.4673780295650247,
+          "firstOrderA": 0.3086217342082681,
+          "firstOrderB": 0.4311954278874415,
+          "firstOrderAsymmetry": 0.12257369367917337,
+          "zCrossRegister": -0.3848370826849587,
+          "zDid": 0.5618483256694552,
+          "label": "stable",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "rebuttal",
+          "crossRegister": 0.31239299628596096,
+          "didDistance": 0.4513712675847621,
+          "firstOrderA": 0.2836321630438051,
+          "firstOrderB": 0.3971062977908393,
+          "firstOrderAsymmetry": 0.11347413474703416,
+          "zCrossRegister": -1.5967411214885012,
+          "zDid": 0.3131246091564374,
+          "label": "stable",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "smoking gun",
+          "crossRegister": 0.29160086312614364,
+          "didDistance": 0.5382006394905311,
+          "firstOrderA": 0.23535363396072173,
+          "firstOrderB": 0.30288670742179924,
+          "firstOrderAsymmetry": 0.06753307346107751,
+          "zCrossRegister": -2.2460943893810277,
+          "zDid": 1.6623371550494659,
+          "label": "stable",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "framework",
+          "crossRegister": 0.3602573423865134,
+          "didDistance": 0.38023141827523754,
+          "firstOrderA": 0.4344354336251457,
+          "firstOrderB": 0.5085308295624875,
+          "firstOrderAsymmetry": 0.07409539593734182,
+          "zCrossRegister": -0.10190317883818902,
+          "zDid": -0.7922936968231876,
+          "label": "stable",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "pipeline",
+          "crossRegister": 0.4558579675620298,
+          "didDistance": 0.46260163075774174,
+          "firstOrderA": 0.4415618517863339,
+          "firstOrderB": 0.5381418349297672,
+          "firstOrderAsymmetry": 0.0965799831434333,
+          "zCrossRegister": 0.30913420044158263,
+          "zDid": -0.1231264346485675,
+          "label": "collision",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "model",
+          "crossRegister": 0.5197782506679409,
+          "didDistance": 0.5181586377879148,
+          "firstOrderA": 0.46820806724195463,
+          "firstOrderB": 0.5329183052195806,
+          "firstOrderAsymmetry": 0.06471023797762598,
+          "zCrossRegister": 2.795146802450082,
+          "zDid": 0.938683721352719,
+          "label": "collision",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "feature",
+          "crossRegister": 0.530152305286909,
+          "didDistance": 0.4894581111174017,
+          "firstOrderA": 0.5504209936272415,
+          "firstOrderB": 0.5330833207480651,
+          "firstOrderAsymmetry": 0.017337672879176425,
+          "zCrossRegister": 3.1986185842309456,
+          "zDid": 0.3901568598393566,
+          "label": "collision",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "distribution",
+          "crossRegister": 0.4727025701698667,
+          "didDistance": 0.45690341956450853,
+          "firstOrderA": 0.47002973753085553,
+          "firstOrderB": 0.5595128556437727,
+          "firstOrderAsymmetry": 0.0894831181129172,
+          "zCrossRegister": 0.9642610604012392,
+          "zDid": -0.23203112263381567,
+          "label": "collision",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "production",
+          "crossRegister": 0.4603700611731817,
+          "didDistance": 0.43833642189043465,
+          "firstOrderA": 0.46693587030696926,
+          "firstOrderB": 0.5759037659257276,
+          "firstOrderAsymmetry": 0.1089678956187583,
+          "zCrossRegister": 0.4846203064743067,
+          "zDid": -0.5868851320673489,
+          "label": "collision",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "precision",
+          "crossRegister": 0.43746102364378125,
+          "didDistance": 0.49105120107716627,
+          "firstOrderA": 0.4592807794537228,
+          "firstOrderB": 0.4311125312646612,
+          "firstOrderAsymmetry": 0.028168248189061607,
+          "zCrossRegister": -0.40636692372318256,
+          "zDid": 0.42060412813411985,
+          "label": "collision",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "target",
+          "crossRegister": 0.4712043974383191,
+          "didDistance": 0.43502058381455855,
+          "firstOrderA": 0.4784450442704137,
+          "firstOrderB": 0.5967164183297903,
+          "firstOrderAsymmetry": 0.1182713740593766,
+          "zCrossRegister": 0.9059935417101579,
+          "zDid": -0.6502577061642376,
+          "label": "collision",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "recall",
+          "crossRegister": 0.4729112781833259,
+          "didDistance": 0.4429653535341225,
+          "firstOrderA": 0.48168013931291165,
+          "firstOrderB": 0.5802267096355567,
+          "firstOrderAsymmetry": 0.09854657032264502,
+          "zCrossRegister": 0.9723782139304247,
+          "zDid": -0.49841660409149713,
+          "label": "collision",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "benchmark",
+          "crossRegister": 0.43796336690754545,
+          "didDistance": 0.4395343743822392,
+          "firstOrderA": 0.4292177208432403,
+          "firstOrderB": 0.556797182725173,
+          "firstOrderAsymmetry": 0.1275794618819327,
+          "zCrossRegister": -0.3868295934178295,
+          "zDid": -0.5639897640444768,
+          "label": "stable",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "baseline",
+          "crossRegister": 0.43327636439377526,
+          "didDistance": 0.40750543374157033,
+          "firstOrderA": 0.491427773291945,
+          "firstOrderB": 0.5679263291928918,
+          "firstOrderAsymmetry": 0.07649855590094679,
+          "zCrossRegister": -0.5691183247673418,
+          "zDid": -1.1761295511959768,
+          "label": "stable",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "throughput",
+          "crossRegister": 0.3844234271952879,
+          "didDistance": 0.5245549643969508,
+          "firstOrderA": 0.3173338508172593,
+          "firstOrderB": 0.4099269530987544,
+          "firstOrderAsymmetry": 0.09259310228149509,
+          "zCrossRegister": -2.469125828165558,
+          "zDid": 1.0609308494402188,
+          "label": "stable",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "overhead",
+          "crossRegister": 0.45866954472719135,
+          "didDistance": 0.5597535557764917,
+          "firstOrderA": 0.2952617611985714,
+          "firstOrderB": 0.5025101492561399,
+          "firstOrderAsymmetry": 0.2072483880575685,
+          "zCrossRegister": 0.41848315705570927,
+          "zDid": 1.7336492661007459,
+          "label": "stable",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "deployment",
+          "crossRegister": 0.4006396861597813,
+          "didDistance": 0.39508990714411607,
+          "firstOrderA": 0.40926321706897195,
+          "firstOrderB": 0.5815711771471745,
+          "firstOrderAsymmetry": 0.1723079600782026,
+          "zCrossRegister": -1.8384367544584388,
+          "zDid": -1.4134161319169536,
+          "label": "stable",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "black box",
+          "crossRegister": 0.367059416093225,
+          "didDistance": 0.5057008531605924,
+          "firstOrderA": 0.3210682523722369,
+          "firstOrderB": 0.40017941409445723,
+          "firstOrderAsymmetry": 0.07911116172222032,
+          "zCrossRegister": -3.144453726035144,
+          "zDid": 0.700589501637399,
+          "label": "stable",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "feedback loop",
+          "crossRegister": 0.3405665765936208,
+          "didDistance": 0.4712979026286247,
+          "firstOrderA": 0.30788958047998227,
+          "firstOrderB": 0.4068785625546516,
+          "firstOrderAsymmetry": 0.09898898207466933,
+          "zCrossRegister": -4.17482358140448,
+          "zDid": 0.043077439272087514,
+          "label": "stable",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "utilization",
+          "crossRegister": 0.388916157675561,
+          "didDistance": 0.5348526903154094,
+          "firstOrderA": 0.3093193943806257,
+          "firstOrderB": 0.4114419723145084,
+          "firstOrderAsymmetry": 0.10212257793388269,
+          "zCrossRegister": -2.2943928005774223,
+          "zDid": 1.2577418468000765,
+          "label": "stable",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "code",
+          "crossRegister": 0.3798372348952511,
+          "didDistance": 0.37120743973583425,
+          "firstOrderA": 0.5101082045126192,
+          "firstOrderB": 0.5128227372228891,
+          "firstOrderAsymmetry": 0.00271453271026989,
+          "zCrossRegister": 1.9197510538898013,
+          "zDid": 0.6231692592260029,
+          "label": "collision",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "concrete",
+          "crossRegister": 0.3614056948438811,
+          "didDistance": 0.40923485298343554,
+          "firstOrderA": 0.40214259434481303,
+          "firstOrderB": 0.47663731394604547,
+          "firstOrderAsymmetry": 0.07449471960123244,
+          "zCrossRegister": 1.3939982002301685,
+          "zDid": 1.3899385333441903,
+          "label": "collision",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "member",
+          "crossRegister": 0.35538531705986565,
+          "didDistance": 0.3517351179354743,
+          "firstOrderA": 0.4720513361490142,
+          "firstOrderB": 0.5346481629643696,
+          "firstOrderAsymmetry": 0.06259682681535539,
+          "zCrossRegister": 1.2222691536484156,
+          "zDid": 0.2305372925171031,
+          "label": "collision",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "column",
+          "crossRegister": 0.3493273132768243,
+          "didDistance": 0.35421879181398797,
+          "firstOrderA": 0.4549897879378333,
+          "firstOrderB": 0.5265091663714485,
+          "firstOrderAsymmetry": 0.07151937843361522,
+          "zCrossRegister": 1.049466839379615,
+          "zDid": 0.28061708113102773,
+          "label": "collision",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "service",
+          "crossRegister": 0.3685439311687314,
+          "didDistance": 0.33682019144435094,
+          "firstOrderA": 0.5558420246516602,
+          "firstOrderB": 0.538126053841459,
+          "firstOrderAsymmetry": 0.017715970810201265,
+          "zCrossRegister": 1.597613747679116,
+          "zDid": -0.07020121116868651,
+          "label": "collision",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "drift",
+          "crossRegister": 0.301931156612246,
+          "didDistance": 0.35595839957050857,
+          "firstOrderA": 0.4078117267221363,
+          "firstOrderB": 0.4396383671239962,
+          "firstOrderAsymmetry": 0.031826640401859896,
+          "zCrossRegister": -0.30249097583555096,
+          "zDid": 0.31569382348088526,
+          "label": "collision",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "partition",
+          "crossRegister": 0.3090555317324343,
+          "didDistance": 0.2891711325740892,
+          "firstOrderA": 0.5735197755230467,
+          "firstOrderB": 0.4868144196958345,
+          "firstOrderAsymmetry": 0.08670535582721217,
+          "zCrossRegister": -0.09927081411595282,
+          "zDid": -1.030977429221593,
+          "label": "collision",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "compression",
+          "crossRegister": 0.39428182609382956,
+          "didDistance": 0.37620183942280194,
+          "firstOrderA": 0.518404594572737,
+          "firstOrderB": 0.5296857859419368,
+          "firstOrderAsymmetry": 0.011281191369199806,
+          "zCrossRegister": 2.3317776681300444,
+          "zDid": 0.7238743005523118,
+          "label": "collision",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "load-bearing",
+          "crossRegister": 0.26784041636205547,
+          "didDistance": 0.3842268809676561,
+          "firstOrderA": 0.2965071734476026,
+          "firstOrderB": 0.3903327591984014,
+          "firstOrderAsymmetry": 0.0938255857507988,
+          "zCrossRegister": -1.2749167156247077,
+          "zDid": 0.8856879700767378,
+          "label": "stable",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "failure mode",
+          "crossRegister": 0.30805928536142424,
+          "didDistance": 0.4377290199157754,
+          "firstOrderA": 0.3479868052596553,
+          "firstOrderB": 0.3555418469403243,
+          "firstOrderAsymmetry": 0.007555041680669006,
+          "zCrossRegister": -0.12768837287917975,
+          "zDid": 1.9644833111615683,
+          "label": "stable",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "capacity",
+          "crossRegister": 0.3159500763943265,
+          "didDistance": 0.31279418605787024,
+          "firstOrderA": 0.4999083939757565,
+          "firstOrderB": 0.5104690654894039,
+          "firstOrderAsymmetry": 0.010560671513647368,
+          "zCrossRegister": 0.09739351890076543,
+          "zDid": -0.554651799227382,
+          "label": "stable",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "resilience",
+          "crossRegister": 0.27325611873437416,
+          "didDistance": 0.3300741833772347,
+          "firstOrderA": 0.3774970858811776,
+          "firstOrderB": 0.4448029088154978,
+          "firstOrderAsymmetry": 0.06730582293432019,
+          "zCrossRegister": -1.1204358112140014,
+          "zDid": -0.20622497053245098,
+          "label": "stable",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "robustness",
+          "crossRegister": 0.25600291589669366,
+          "didDistance": 0.36416886272723914,
+          "firstOrderA": 0.34355246813486806,
+          "firstOrderB": 0.35945845499847817,
+          "firstOrderAsymmetry": 0.01590598686361011,
+          "zCrossRegister": -1.6125770322621442,
+          "zDid": 0.4812462588745164,
+          "label": "stable",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "brittle",
+          "crossRegister": 0.3103626752414532,
+          "didDistance": 0.3855671984690193,
+          "firstOrderA": 0.3139274922295099,
+          "firstOrderB": 0.4669245458321639,
+          "firstOrderAsymmetry": 0.15299705360265403,
+          "zCrossRegister": -0.061985029634894474,
+          "zDid": 0.9127135863319533,
+          "label": "stable",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "spec",
+          "crossRegister": 0.32863602448698537,
+          "didDistance": 0.31965424900899186,
+          "firstOrderA": 0.5107430454051086,
+          "firstOrderB": 0.5175304812038133,
+          "firstOrderAsymmetry": 0.006787435798704666,
+          "zCrossRegister": 0.4592554898757637,
+          "zDid": -0.4163282836312113,
+          "label": "stable",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "modular",
+          "crossRegister": 0.31427791918490244,
+          "didDistance": 0.46862965195879136,
+          "firstOrderA": 0.31990166103920925,
+          "firstOrderB": 0.35002547750954216,
+          "firstOrderAsymmetry": 0.03012381647033291,
+          "zCrossRegister": 0.04969585380213629,
+          "zDid": 2.587551071441348,
+          "label": "stable",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "sample",
+          "crossRegister": 0.4437690457452781,
+          "didDistance": 0.4095652365839768,
+          "firstOrderA": 0.5826567301521562,
+          "firstOrderB": 0.49587590524206615,
+          "firstOrderAsymmetry": 0.08678082491009009,
+          "zCrossRegister": 1.1742918730637988,
+          "zDid": -0.34915706260097334,
+          "label": "collision",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "significant",
+          "crossRegister": 0.41771713921859155,
+          "didDistance": 0.41965711157889896,
+          "firstOrderA": 0.5353221626554641,
+          "firstOrderB": 0.4553848524121161,
+          "firstOrderAsymmetry": 0.07993731024334794,
+          "zCrossRegister": 0.43256808360978694,
+          "zDid": -0.1445419201001718,
+          "label": "collision",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "normal",
+          "crossRegister": 0.3951865985468642,
+          "didDistance": 0.4073031381844765,
+          "firstOrderA": 0.45333066663450683,
+          "firstOrderB": 0.5140946125490824,
+          "firstOrderAsymmetry": 0.06076394591457557,
+          "zCrossRegister": -0.20889890416566811,
+          "zDid": -0.3950216404517181,
+          "label": "collision",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "error",
+          "crossRegister": 0.35574347849502186,
+          "didDistance": 0.3252179969835257,
+          "firstOrderA": 0.561525947518651,
+          "firstOrderB": 0.5314253192181366,
+          "firstOrderAsymmetry": 0.03010062830051441,
+          "zCrossRegister": -1.331883912682164,
+          "zDid": -2.0593172121350785,
+          "label": "collision",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "random",
+          "crossRegister": 0.3560554826491018,
+          "didDistance": 0.3933572207614465,
+          "firstOrderA": 0.48480415356050544,
+          "firstOrderB": 0.41609823496560616,
+          "firstOrderAsymmetry": 0.06870591859489927,
+          "zCrossRegister": -1.323000842905581,
+          "zDid": -0.67777840094008,
+          "label": "collision",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "robust",
+          "crossRegister": 0.36514652345658327,
+          "didDistance": 0.45760389623683984,
+          "firstOrderA": 0.43000605351581045,
+          "firstOrderB": 0.3644171621857366,
+          "firstOrderAsymmetry": 0.06558889133007384,
+          "zCrossRegister": -1.064169834476355,
+          "zDid": 0.6248380765940601,
+          "label": "collision",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "posterior",
+          "crossRegister": 0.4380902434975239,
+          "didDistance": 0.5456674061636635,
+          "firstOrderA": 0.29560760472328973,
+          "firstOrderB": 0.48727428091021563,
+          "firstOrderAsymmetry": 0.1916666761869259,
+          "zCrossRegister": 1.0126107032634433,
+          "zDid": 2.410346482303041,
+          "label": "collision",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "regression",
+          "crossRegister": 0.35983311087821435,
+          "didDistance": 0.5063037875021328,
+          "firstOrderA": 0.3523649104058977,
+          "firstOrderB": 0.35830795881688204,
+          "firstOrderAsymmetry": 0.005943048410984364,
+          "zCrossRegister": -1.2154479955784347,
+          "zDid": 1.612239842473576,
+          "label": "collision",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "false positive",
+          "crossRegister": 0.3037756075887924,
+          "didDistance": 0.4564956772509906,
+          "firstOrderA": 0.3000721063360269,
+          "firstOrderB": 0.3620201710408526,
+          "firstOrderAsymmetry": 0.06194806470482572,
+          "zCrossRegister": -2.8114610829341995,
+          "zDid": 0.6023686756328185,
+          "label": "stable",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "threshold",
+          "crossRegister": 0.3434470446375649,
+          "didDistance": 0.39384566863912673,
+          "firstOrderA": 0.4410000856505212,
+          "firstOrderB": 0.430887725538997,
+          "firstOrderAsymmetry": 0.010112360111524166,
+          "zCrossRegister": -1.6819756615597685,
+          "zDid": -0.6678750051740763,
+          "label": "stable",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "screening",
+          "crossRegister": 0.32751832125668756,
+          "didDistance": 0.4287849914764298,
+          "firstOrderA": 0.3593962407215786,
+          "firstOrderB": 0.4027706751684019,
+          "firstOrderAsymmetry": 0.04337443444682332,
+          "zCrossRegister": -2.1354823197049817,
+          "zDid": 0.04052799474748843,
+          "label": "stable",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "diagnostic",
+          "crossRegister": 0.3365155698159279,
+          "didDistance": 0.4426047781978517,
+          "firstOrderA": 0.3638737137415242,
+          "firstOrderB": 0.39578151333934974,
+          "firstOrderAsymmetry": 0.031907799597825526,
+          "zCrossRegister": -1.879321670226858,
+          "zDid": 0.32072742555269,
+          "label": "stable",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "noise",
+          "crossRegister": 0.32203256492726406,
+          "didDistance": 0.33724465209183174,
+          "firstOrderA": 0.49681141255438543,
+          "firstOrderB": 0.4563744773835998,
+          "firstOrderAsymmetry": 0.040436935170785615,
+          "zCrossRegister": -2.2916672794703365,
+          "zDid": -1.8154739471290977,
+          "label": "stable",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "stratify",
+          "crossRegister": 0.3428840460464172,
+          "didDistance": 0.41835822446692406,
+          "firstOrderA": 0.4464654876238512,
+          "firstOrderB": 0.3674870217563718,
+          "firstOrderAsymmetry": 0.07897846586747936,
+          "zCrossRegister": -1.6980047935565226,
+          "zDid": -0.17087716222742025,
+          "label": "stable",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "protocol",
+          "crossRegister": 0.3662380029427327,
+          "didDistance": 0.3526951113742979,
+          "firstOrderA": 0.5077734641628211,
+          "firstOrderB": 0.5301369656075021,
+          "firstOrderAsymmetry": 0.022363501444681022,
+          "zCrossRegister": -1.0330943237551433,
+          "zDid": -1.502212246070044,
+          "label": "stable",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "follow-up",
+          "crossRegister": 0.36664932868258693,
+          "didDistance": 0.44094443914015347,
+          "firstOrderA": 0.36787403962657217,
+          "firstOrderB": 0.457502023437073,
+          "firstOrderAsymmetry": 0.08962798381050086,
+          "zCrossRegister": -1.0213834692673096,
+          "zDid": 0.28706366009171147,
+          "label": "stable",
+          "blockId": "clinician-statistician"
+        }
+      ],
+      "perBlock": {
+        "lawyer-scientist": {
+          "crossRegister": 0.8125,
+          "zCrossRegister": 0.8125,
+          "didDistance": 0.21875,
+          "zDid": 0.21875,
+          "firstOrderAsymmetry": 0.3125,
+          "firstOrderMax": 0.84375
+        },
+        "exec-mleng": {
+          "crossRegister": 0.953125,
+          "zCrossRegister": 0.953125,
+          "didDistance": 0.40625,
+          "zDid": 0.40625,
+          "firstOrderAsymmetry": 0.28125,
+          "firstOrderMax": 0.734375
+        },
+        "structeng-swarch": {
+          "crossRegister": 0.859375,
+          "zCrossRegister": 0.859375,
+          "didDistance": 0.40625,
+          "zDid": 0.40625,
+          "firstOrderAsymmetry": 0.546875,
+          "firstOrderMax": 0.890625
+        },
+        "clinician-statistician": {
+          "crossRegister": 0.875,
+          "zCrossRegister": 0.875,
+          "didDistance": 0.5625,
+          "zDid": 0.5625,
+          "firstOrderAsymmetry": 0.640625,
+          "firstOrderMax": 0.71875
+        }
+      },
+      "pooled": {
+        "crossRegister": {
+          "auc": 0.875,
+          "ci": {
+            "lo": 0.7734375,
+            "hi": 0.953125
+          },
+          "excludesChance": true
+        },
+        "zCrossRegister": {
+          "auc": 0.875,
+          "ci": {
+            "lo": 0.77734375,
+            "hi": 0.953125
+          },
+          "excludesChance": true
+        },
+        "didDistance": {
+          "auc": 0.3984375,
+          "ci": {
+            "lo": 0.26953125,
+            "hi": 0.5390625
+          },
+          "excludesChance": false
+        },
+        "zDid": {
+          "auc": 0.3984375,
+          "ci": {
+            "lo": 0.25390625,
+            "hi": 0.546875
+          },
+          "excludesChance": false
+        },
+        "firstOrderAsymmetry": {
+          "auc": 0.4453125,
+          "ci": {
+            "lo": 0.30859375,
+            "hi": 0.58984375
+          },
+          "excludesChance": false
+        },
+        "firstOrderMax": {
+          "auc": 0.796875,
+          "ci": {
+            "lo": 0.671875,
+            "hi": 0.8984375
+          },
+          "excludesChance": true
+        }
+      }
+    },
+    "described": {
+      "rows": [
+        {
+          "term": "control",
+          "crossRegister": 0.2740974560508157,
+          "didDistance": 0.22475877346380657,
+          "firstOrderA": 0.6255335145883343,
+          "firstOrderB": 0.5927033107043551,
+          "firstOrderAsymmetry": 0.03283020388397917,
+          "zCrossRegister": 3.5589976587656817,
+          "zDid": -0.6157304769536176,
+          "label": "collision",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "trial",
+          "crossRegister": 0.2146188791880288,
+          "didDistance": 0.20398414760703498,
+          "firstOrderA": 0.5403174150979528,
+          "firstOrderB": 0.5101101824254944,
+          "firstOrderAsymmetry": 0.030207232672458395,
+          "zCrossRegister": -1.1433181462936812,
+          "zDid": -1.0837808068012627,
+          "label": "collision",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "power",
+          "crossRegister": 0.25250321288889754,
+          "didDistance": 0.21863783443087692,
+          "firstOrderA": 0.583667055602461,
+          "firstOrderB": 0.570921887088921,
+          "firstOrderAsymmetry": 0.012745168513540017,
+          "zCrossRegister": 1.8517787528252183,
+          "zDid": -0.753634646833347,
+          "label": "collision",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "significant",
+          "crossRegister": 0.24940493756996862,
+          "didDistance": 0.22239812499687506,
+          "firstOrderA": 0.5577994461103093,
+          "firstOrderB": 0.5633885237475644,
+          "firstOrderAsymmetry": 0.005589077637255135,
+          "zCrossRegister": 1.6068322566399669,
+          "zDid": -0.6689156607070705,
+          "label": "collision",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "bias",
+          "crossRegister": 0.2158298935532108,
+          "didDistance": 0.19141374509415376,
+          "firstOrderA": 0.5854993160313806,
+          "firstOrderB": 0.5379070151666876,
+          "firstOrderAsymmetry": 0.047592300864693016,
+          "zCrossRegister": -1.0475765820211151,
+          "zDid": -1.3669907708716353,
+          "label": "collision",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "material",
+          "crossRegister": 0.27258558719745596,
+          "didDistance": 0.2506576320913795,
+          "firstOrderA": 0.5489251069702403,
+          "firstOrderB": 0.5378424379442619,
+          "firstOrderAsymmetry": 0.011082669025978431,
+          "zCrossRegister": 3.439470844586332,
+          "zDid": -0.03223167380372542,
+          "label": "collision",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "deposition",
+          "crossRegister": 0.20805116269449464,
+          "didDistance": 0.2590227060836269,
+          "firstOrderA": 0.44591828925666943,
+          "firstOrderB": 0.3345286332840217,
+          "firstOrderAsymmetry": 0.11138965597264772,
+          "zCrossRegister": -1.6625551337882014,
+          "zDid": 0.15623264166769604,
+          "label": "collision",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "error",
+          "crossRegister": 0.24462048610773823,
+          "didDistance": 0.18021752538525804,
+          "firstOrderA": 0.6890445568799329,
+          "firstOrderB": 0.667344900015975,
+          "firstOrderAsymmetry": 0.021699656863957917,
+          "zCrossRegister": 1.2285783891796422,
+          "zDid": -1.619240528047754,
+          "label": "collision",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "threshold",
+          "crossRegister": 0.23754923244584958,
+          "didDistance": 0.22140457987341033,
+          "firstOrderA": 0.5619644226119479,
+          "firstOrderB": 0.5059157366157976,
+          "firstOrderAsymmetry": 0.056048685996150316,
+          "zCrossRegister": 0.6695322651845881,
+          "zDid": -0.6913001371333742,
+          "label": "stable",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "corroborate",
+          "crossRegister": 0.1854546521506899,
+          "didDistance": 0.23034423982079044,
+          "firstOrderA": 0.4181502659045867,
+          "firstOrderB": 0.3844115312671694,
+          "firstOrderAsymmetry": 0.03373873463741728,
+          "zCrossRegister": -3.4490122797694993,
+          "zDid": -0.48989045515187296,
+          "label": "stable",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "outlier",
+          "crossRegister": 0.21200276409830265,
+          "didDistance": 0.25631987377416243,
+          "firstOrderA": 0.4082483188624325,
+          "firstOrderB": 0.4186030770491024,
+          "firstOrderAsymmetry": 0.010354758186669866,
+          "zCrossRegister": -1.3501455450502617,
+          "zDid": 0.09533808873136235,
+          "label": "stable",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "misconduct",
+          "crossRegister": 0.20754180828498092,
+          "didDistance": 0.2468489422554906,
+          "firstOrderA": 0.4102515532275166,
+          "firstOrderB": 0.4299243893298039,
+          "firstOrderAsymmetry": 0.019672836102287317,
+          "zCrossRegister": -1.7028241754594315,
+          "zDid": -0.11804109084283429,
+          "label": "stable",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "disclosure",
+          "crossRegister": 0.1945011997799504,
+          "didDistance": 0.24464542386740484,
+          "firstOrderA": 0.40792456659518295,
+          "firstOrderB": 0.38587576009397007,
+          "firstOrderAsymmetry": 0.02204880650121288,
+          "zCrossRegister": -2.733801423322308,
+          "zDid": -0.16768614897670717,
+          "label": "stable",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "rebuttal",
+          "crossRegister": 0.15004666206522455,
+          "didDistance": 0.2035692134030328,
+          "firstOrderA": 0.3770180338865178,
+          "firstOrderB": 0.35890566738815655,
+          "firstOrderAsymmetry": 0.018112366498361232,
+          "zCrossRegister": -6.248331970762986,
+          "zDid": -1.093129234656823,
+          "label": "stable",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "smoking gun",
+          "crossRegister": 0.16763501456691532,
+          "didDistance": 0.23326336699815586,
+          "firstOrderA": 0.37838073381319925,
+          "firstOrderB": 0.336487252172293,
+          "firstOrderAsymmetry": 0.04189348164090623,
+          "zCrossRegister": -4.857814706968106,
+          "zDid": -0.42412279956794535,
+          "label": "stable",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "framework",
+          "crossRegister": 0.21716478450539467,
+          "didDistance": 0.210949853361048,
+          "firstOrderA": 0.4975725618266923,
+          "firstOrderB": 0.5303052619503228,
+          "firstOrderAsymmetry": 0.0327327001236305,
+          "zCrossRegister": -0.942041460746009,
+          "zDid": -0.9268441236443568,
+          "label": "stable",
+          "blockId": "lawyer-scientist"
+        },
+        {
+          "term": "pipeline",
+          "crossRegister": 0.26030813516201756,
+          "didDistance": 0.2596771390214223,
+          "firstOrderA": 0.4762516822484034,
+          "firstOrderB": 0.5230200775628406,
+          "firstOrderAsymmetry": 0.04676839531443722,
+          "zCrossRegister": 1.0602304348837843,
+          "zDid": -0.04273758523575984,
+          "label": "collision",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "model",
+          "crossRegister": 0.2812126454772994,
+          "didDistance": 0.24227213113690016,
+          "firstOrderA": 0.5000581309445442,
+          "firstOrderB": 0.6355543673193742,
+          "firstOrderAsymmetry": 0.13549623637483,
+          "zCrossRegister": 2.474910894792921,
+          "zDid": -0.5716492059265499,
+          "label": "collision",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "feature",
+          "crossRegister": 0.27712621465092324,
+          "didDistance": 0.23985221469915274,
+          "firstOrderA": 0.5090111774117339,
+          "firstOrderB": 0.6272982252249757,
+          "firstOrderAsymmetry": 0.11828704781324184,
+          "zCrossRegister": 2.198367997893843,
+          "zDid": -0.6451867724428783,
+          "label": "collision",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "distribution",
+          "crossRegister": 0.3042904433832284,
+          "didDistance": 0.2938493003525978,
+          "firstOrderA": 0.48498050044869667,
+          "firstOrderB": 0.5460275357790897,
+          "firstOrderAsymmetry": 0.06104703533039302,
+          "zCrossRegister": 4.036665236935214,
+          "zDid": 0.9957022334702115,
+          "label": "collision",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "production",
+          "crossRegister": 0.2742279661788951,
+          "didDistance": 0.2588299382568737,
+          "firstOrderA": 0.5008167045296424,
+          "firstOrderB": 0.5550264651031128,
+          "firstOrderAsymmetry": 0.05420976057347038,
+          "zCrossRegister": 2.0022335073220923,
+          "zDid": -0.06848272320989124,
+          "label": "collision",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "precision",
+          "crossRegister": 0.2718845241438852,
+          "didDistance": 0.26370994623269717,
+          "firstOrderA": 0.5031526458199407,
+          "firstOrderB": 0.5270933751010863,
+          "firstOrderAsymmetry": 0.023940729281145656,
+          "zCrossRegister": 1.843644685777935,
+          "zDid": 0.07981326979405684,
+          "label": "collision",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "target",
+          "crossRegister": 0.2647171685023014,
+          "didDistance": 0.23540635930861786,
+          "firstOrderA": 0.5115949999686604,
+          "firstOrderB": 0.6014184964366622,
+          "firstOrderAsymmetry": 0.0898234964680018,
+          "zCrossRegister": 1.3586049588269633,
+          "zDid": -0.7802895311182012,
+          "label": "collision",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "recall",
+          "crossRegister": 0.2985001029812865,
+          "didDistance": 0.27234866800413915,
+          "firstOrderA": 0.4916519018194636,
+          "firstOrderB": 0.592137159822165,
+          "firstOrderAsymmetry": 0.10048525800270136,
+          "zCrossRegister": 3.64481289027386,
+          "zDid": 0.3423308373323858,
+          "label": "collision",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "benchmark",
+          "crossRegister": 0.24481141000316398,
+          "didDistance": 0.22951070848159683,
+          "firstOrderA": 0.5069073745020456,
+          "firstOrderB": 0.5561038257963494,
+          "firstOrderAsymmetry": 0.04919645129430383,
+          "zCrossRegister": 0.011513486044941948,
+          "zDid": -0.9594493599810023,
+          "label": "stable",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "baseline",
+          "crossRegister": 0.2266854823333232,
+          "didDistance": 0.22468078774556222,
+          "firstOrderA": 0.4868537609022895,
+          "firstOrderB": 0.5201185476072123,
+          "firstOrderAsymmetry": 0.03326478670492283,
+          "zCrossRegister": -1.2151306833477618,
+          "zDid": -1.1062232782264438,
+          "label": "stable",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "throughput",
+          "crossRegister": 0.21473706797079561,
+          "didDistance": 0.2866998500538046,
+          "firstOrderA": 0.36191220731562235,
+          "firstOrderB": 0.3859573035753845,
+          "firstOrderAsymmetry": 0.024045096259762144,
+          "zCrossRegister": -2.0237211774866606,
+          "zDid": 0.7784413525977757,
+          "label": "stable",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "overhead",
+          "crossRegister": 0.27484986917513565,
+          "didDistance": 0.34395079009219987,
+          "firstOrderA": 0.37841973050091227,
+          "firstOrderB": 0.4186761664613331,
+          "firstOrderAsymmetry": 0.04025643596042083,
+          "zCrossRegister": 2.044319832400814,
+          "zDid": 2.5182100262280103,
+          "label": "stable",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "deployment",
+          "crossRegister": 0.24545577621230819,
+          "didDistance": 0.23391255518449294,
+          "firstOrderA": 0.4604128520280344,
+          "firstOrderB": 0.569825373945409,
+          "firstOrderAsymmetry": 0.1094125219173746,
+          "zCrossRegister": 0.055119974374670935,
+          "zDid": -0.8256839581433165,
+          "label": "stable",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "black box",
+          "crossRegister": 0.2228035229225519,
+          "didDistance": 0.2550456436251315,
+          "firstOrderA": 0.38405532271572806,
+          "firstOrderB": 0.47553443649990035,
+          "firstOrderAsymmetry": 0.09147911378417228,
+          "zCrossRegister": -1.4778362928909765,
+          "zDid": -0.18348166030466717,
+          "label": "stable",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "feedback loop",
+          "crossRegister": 0.2202879521475526,
+          "didDistance": 0.2515155164773162,
+          "firstOrderA": 0.41658235889563633,
+          "firstOrderB": 0.45668388227802026,
+          "firstOrderAsymmetry": 0.04010152338238393,
+          "zCrossRegister": -1.64807366115444,
+          "zDid": -0.290756835552128,
+          "label": "stable",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "utilization",
+          "crossRegister": 0.20637451786104877,
+          "didDistance": 0.28368864844678243,
+          "firstOrderA": 0.3549530910398455,
+          "firstOrderB": 0.37222491095322896,
+          "firstOrderAsymmetry": 0.017271819913383446,
+          "zCrossRegister": -2.5896438447409866,
+          "zDid": 0.6869355323899536,
+          "label": "stable",
+          "blockId": "exec-mleng"
+        },
+        {
+          "term": "code",
+          "crossRegister": 0.23108717675162072,
+          "didDistance": 0.18722063698862867,
+          "firstOrderA": 0.6202199986371894,
+          "firstOrderB": 0.6131445687480886,
+          "firstOrderAsymmetry": 0.007075429889100704,
+          "zCrossRegister": 5.294797987963208,
+          "zDid": -0.1891737349748502,
+          "label": "collision",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "concrete",
+          "crossRegister": 0.20801900445419674,
+          "didDistance": 0.23548547641783846,
+          "firstOrderA": 0.45187890836985856,
+          "firstOrderB": 0.4309129102542345,
+          "firstOrderAsymmetry": 0.02096599811562405,
+          "zCrossRegister": 2.9802736606761107,
+          "zDid": 2.033267986808451,
+          "label": "collision",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "member",
+          "crossRegister": 0.2373734764353368,
+          "didDistance": 0.21090579942712961,
+          "firstOrderA": 0.5899458137443429,
+          "firstOrderB": 0.5292470440887302,
+          "firstOrderAsymmetry": 0.060698769655612606,
+          "zCrossRegister": 5.925528214830935,
+          "zDid": 0.901452356669873,
+          "label": "collision",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "column",
+          "crossRegister": 0.20474847670740992,
+          "didDistance": 0.19080377778075175,
+          "firstOrderA": 0.545598833414194,
+          "firstOrderB": 0.527114650775601,
+          "firstOrderAsymmetry": 0.018484182638592972,
+          "zCrossRegister": 2.652128199674379,
+          "zDid": -0.02418154427010708,
+          "label": "collision",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "service",
+          "crossRegister": 0.24189988836965914,
+          "didDistance": 0.19956559167683952,
+          "firstOrderA": 0.6019965735818241,
+          "firstOrderB": 0.610124025775689,
+          "firstOrderAsymmetry": 0.008127452193864904,
+          "zCrossRegister": 6.37968168664637,
+          "zDid": 0.3792720047617241,
+          "label": "collision",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "drift",
+          "crossRegister": 0.21958143774399075,
+          "didDistance": 0.2583433900642087,
+          "firstOrderA": 0.42728649032283594,
+          "firstOrderB": 0.422449562516774,
+          "firstOrderAsymmetry": 0.00483692780606193,
+          "zCrossRegister": 4.1403800092337235,
+          "zDid": 3.085801913397437,
+          "label": "collision",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "partition",
+          "crossRegister": 0.19642326237993846,
+          "didDistance": 0.17639646017296384,
+          "firstOrderA": 0.5857776705056492,
+          "firstOrderB": 0.518928179753229,
+          "firstOrderAsymmetry": 0.0668494907524202,
+          "zCrossRegister": 1.8168253051765972,
+          "zDid": -0.6875925102900817,
+          "label": "collision",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "compression",
+          "crossRegister": 0.27219270421142205,
+          "didDistance": 0.24476444454874158,
+          "firstOrderA": 0.5835539187861534,
+          "firstOrderB": 0.5236931902599196,
+          "firstOrderAsymmetry": 0.05986072852623381,
+          "zCrossRegister": 9.419084128408858,
+          "zDid": 2.4605348368196895,
+          "label": "collision",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "load-bearing",
+          "crossRegister": 0.15345716829441391,
+          "didDistance": 0.19633906588471073,
+          "firstOrderA": 0.40112815288540726,
+          "firstOrderB": 0.37902825727846223,
+          "firstOrderAsymmetry": 0.02209989560694503,
+          "zCrossRegister": -2.4941391148593146,
+          "zDid": 0.23070079595548085,
+          "label": "stable",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "failure mode",
+          "crossRegister": 0.14255941780339476,
+          "didDistance": 0.16258395554201488,
+          "firstOrderA": 0.4485272911170052,
+          "firstOrderB": 0.42712657509421026,
+          "firstOrderAsymmetry": 0.02140071602279492,
+          "zCrossRegister": -3.5875551124060907,
+          "zDid": -1.3236142382639238,
+          "label": "stable",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "capacity",
+          "crossRegister": 0.1907042416960827,
+          "didDistance": 0.18884130288758982,
+          "firstOrderA": 0.5123130527391531,
+          "firstOrderB": 0.4974144987386617,
+          "firstOrderAsymmetry": 0.014898554000491337,
+          "zCrossRegister": 1.2430125067296034,
+          "zDid": -0.11454724592984836,
+          "label": "stable",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "resilience",
+          "crossRegister": 0.17351819701882276,
+          "didDistance": 0.20295794608645945,
+          "firstOrderA": 0.4132244393933734,
+          "firstOrderB": 0.43999959454398796,
+          "firstOrderAsymmetry": 0.02677515515061457,
+          "zCrossRegister": -0.48133383430249443,
+          "zDid": 0.5354790918291708,
+          "label": "stable",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "robustness",
+          "crossRegister": 0.15526382945757133,
+          "didDistance": 0.20904601582014204,
+          "firstOrderA": 0.3625408760024287,
+          "firstOrderB": 0.3795232793665285,
+          "firstOrderAsymmetry": 0.01698240336409984,
+          "zCrossRegister": -2.312869391390169,
+          "zDid": 0.8158152607934825,
+          "label": "stable",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "brittle",
+          "crossRegister": 0.19882470190234802,
+          "didDistance": 0.22587469734179055,
+          "firstOrderA": 0.41767943805512153,
+          "firstOrderB": 0.45908414939577213,
+          "firstOrderAsymmetry": 0.0414047113406506,
+          "zCrossRegister": 2.0577715805668815,
+          "zDid": 1.5907223024126966,
+          "label": "stable",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "spec",
+          "crossRegister": 0.1769509776873438,
+          "didDistance": 0.17163971284750268,
+          "firstOrderA": 0.5112346229056512,
+          "firstOrderB": 0.519842679514926,
+          "firstOrderAsymmetry": 0.008608056609274772,
+          "zCrossRegister": -0.13690887227721682,
+          "zDid": -0.9066255339385166,
+          "label": "stable",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "modular",
+          "crossRegister": 0.17385440068745606,
+          "didDistance": 0.2263681507692652,
+          "firstOrderA": 0.36940811168347687,
+          "firstOrderB": 0.39687714146456754,
+          "firstOrderAsymmetry": 0.02746902978109067,
+          "zCrossRegister": -0.4476011414847879,
+          "zDid": 1.613444256902675,
+          "label": "stable",
+          "blockId": "structeng-swarch"
+        },
+        {
+          "term": "sample",
+          "crossRegister": 0.23926338995122165,
+          "didDistance": 0.21274040612748968,
+          "firstOrderA": 0.5349313375768363,
+          "firstOrderB": 0.5855673124645451,
+          "firstOrderAsymmetry": 0.05063597488770877,
+          "zCrossRegister": 0.30227663798045334,
+          "zDid": -1.1141245142857148,
+          "label": "collision",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "significant",
+          "crossRegister": 0.2229607608014802,
+          "didDistance": 0.20190135194836634,
+          "firstOrderA": 0.5425251069044068,
+          "firstOrderB": 0.5607649098084556,
+          "firstOrderAsymmetry": 0.018239802904048807,
+          "zCrossRegister": -0.4835942752840625,
+          "zDid": -1.3499379634417787,
+          "label": "collision",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "normal",
+          "crossRegister": 0.23120638419180084,
+          "didDistance": 0.1855508645961219,
+          "firstOrderA": 0.6039875202126663,
+          "firstOrderB": 0.6399389575815642,
+          "firstOrderAsymmetry": 0.03595143736889783,
+          "zCrossRegister": -0.08611264672789153,
+          "zDid": -1.7056576373356132,
+          "label": "collision",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "error",
+          "crossRegister": 0.23401891382185513,
+          "didDistance": 0.17395976069860253,
+          "firstOrderA": 0.670944105754473,
+          "firstOrderB": 0.673854823689825,
+          "firstOrderAsymmetry": 0.002910717935351914,
+          "zCrossRegister": 0.04946580559734785,
+          "zDid": -1.9578326098405863,
+          "label": "collision",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "random",
+          "crossRegister": 0.2029060674366655,
+          "didDistance": 0.1779306940011789,
+          "firstOrderA": 0.5511235382640192,
+          "firstOrderB": 0.586859075018179,
+          "firstOrderAsymmetry": 0.03573553675415986,
+          "zCrossRegister": -1.450334059713048,
+          "zDid": -1.871441356233535,
+          "label": "collision",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "robust",
+          "crossRegister": 0.22284567668023325,
+          "didDistance": 0.2905243238405387,
+          "firstOrderA": 0.37941918159402566,
+          "firstOrderB": 0.3874547537165812,
+          "firstOrderAsymmetry": 0.008035572122555568,
+          "zCrossRegister": -0.4891419242329448,
+          "zDid": 0.578135125869446,
+          "label": "collision",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "posterior",
+          "crossRegister": 0.2775338364586628,
+          "didDistance": 0.3014657375019082,
+          "firstOrderA": 0.40990256226297284,
+          "firstOrderB": 0.5003254834269513,
+          "firstOrderAsymmetry": 0.09042292116397843,
+          "zCrossRegister": 2.1471097916758226,
+          "zDid": 0.8161754983495745,
+          "label": "collision",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "regression",
+          "crossRegister": 0.2421721691199148,
+          "didDistance": 0.2829616919896164,
+          "firstOrderA": 0.4385876672299681,
+          "firstOrderB": 0.41698780894884246,
+          "firstOrderAsymmetry": 0.02159985828112565,
+          "zCrossRegister": 0.4424948151093818,
+          "zDid": 0.41360321450596405,
+          "label": "collision",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "false positive",
+          "crossRegister": 0.20390087515471045,
+          "didDistance": 0.219319898678198,
+          "firstOrderA": 0.4372143642288854,
+          "firstOrderB": 0.48772104731383814,
+          "firstOrderAsymmetry": 0.050506683084952764,
+          "zCrossRegister": -1.4023791904265215,
+          "zDid": -0.9709816896038799,
+          "label": "stable",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "threshold",
+          "crossRegister": 0.2256060065518508,
+          "didDistance": 0.22417383810763125,
+          "firstOrderA": 0.5140987465896383,
+          "firstOrderB": 0.4919128037910421,
+          "firstOrderAsymmetry": 0.022185942798596203,
+          "zCrossRegister": -0.3560797698286155,
+          "zDid": -0.8653798372712397,
+          "label": "stable",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "screening",
+          "crossRegister": 0.21192040438152426,
+          "didDistance": 0.260725652697141,
+          "firstOrderA": 0.40892241264268614,
+          "firstOrderB": 0.40433695499078914,
+          "firstOrderAsymmetry": 0.004585457651896996,
+          "zCrossRegister": -1.0157964681220275,
+          "zDid": -0.07016197703886595,
+          "label": "stable",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "diagnostic",
+          "crossRegister": 0.22636388232836968,
+          "didDistance": 0.24627134250318627,
+          "firstOrderA": 0.46634731449978406,
+          "firstOrderB": 0.4526891655587316,
+          "firstOrderAsymmetry": 0.01365814894105244,
+          "zCrossRegister": -0.31954624366155654,
+          "zDid": -0.3846285979893479,
+          "label": "stable",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "noise",
+          "crossRegister": 0.20547547841006386,
+          "didDistance": 0.18519715709549278,
+          "firstOrderA": 0.5536559975337805,
+          "firstOrderB": 0.5557686411545146,
+          "firstOrderAsymmetry": 0.002112643620734156,
+          "zCrossRegister": -1.3264751821252905,
+          "zDid": -1.7133528646439493,
+          "label": "stable",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "stratify",
+          "crossRegister": 0.21525754547119724,
+          "didDistance": 0.26100789014171744,
+          "firstOrderA": 0.39496050924732284,
+          "firstOrderB": 0.42756034741437676,
+          "firstOrderAsymmetry": 0.03259983816705392,
+          "zCrossRegister": -0.8549290343022845,
+          "zDid": -0.064021645586814,
+          "label": "stable",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "protocol",
+          "crossRegister": 0.2254849081064877,
+          "didDistance": 0.22507582298049733,
+          "firstOrderA": 0.5082857930891587,
+          "firstOrderB": 0.4932028288772464,
+          "firstOrderAsymmetry": 0.015082964211912242,
+          "zCrossRegister": -0.36191734025840955,
+          "zDid": -0.8457563387221858,
+          "label": "stable",
+          "blockId": "clinician-statistician"
+        },
+        {
+          "term": "follow-up",
+          "crossRegister": 0.212811469325504,
+          "didDistance": 0.2806705389753714,
+          "firstOrderA": 0.38381294159141865,
+          "firstOrderB": 0.37459303987568016,
+          "firstOrderAsymmetry": 0.009219901715738499,
+          "zCrossRegister": -0.9728425362824845,
+          "zDid": 0.3637571037748227,
+          "label": "stable",
+          "blockId": "clinician-statistician"
+        }
+      ],
+      "perBlock": {
+        "lawyer-scientist": {
+          "crossRegister": 0.890625,
+          "zCrossRegister": 0.890625,
+          "didDistance": 0.375,
+          "zDid": 0.375,
+          "firstOrderAsymmetry": 0.453125,
+          "firstOrderMax": 0.9375
+        },
+        "exec-mleng": {
+          "crossRegister": 0.9375,
+          "zCrossRegister": 0.9375,
+          "didDistance": 0.5625,
+          "zDid": 0.5625,
+          "firstOrderAsymmetry": 0.734375,
+          "firstOrderMax": 0.875
+        },
+        "structeng-swarch": {
+          "crossRegister": 0.984375,
+          "zCrossRegister": 0.984375,
+          "didDistance": 0.640625,
+          "zDid": 0.640625,
+          "firstOrderAsymmetry": 0.46875,
+          "firstOrderMax": 0.875
+        },
+        "clinician-statistician": {
+          "crossRegister": 0.78125,
+          "zCrossRegister": 0.78125,
+          "didDistance": 0.421875,
+          "zDid": 0.421875,
+          "firstOrderAsymmetry": 0.671875,
+          "firstOrderMax": 0.765625
+        }
+      },
+      "pooled": {
+        "crossRegister": {
+          "auc": 0.8984375,
+          "ci": {
+            "lo": 0.8125,
+            "hi": 0.96875
+          },
+          "excludesChance": true
+        },
+        "zCrossRegister": {
+          "auc": 0.8984375,
+          "ci": {
+            "lo": 0.8125,
+            "hi": 0.97265625
+          },
+          "excludesChance": true
+        },
+        "didDistance": {
+          "auc": 0.5,
+          "ci": {
+            "lo": 0.359375,
+            "hi": 0.65234375
+          },
+          "excludesChance": false
+        },
+        "zDid": {
+          "auc": 0.5,
+          "ci": {
+            "lo": 0.3515625,
+            "hi": 0.64453125
+          },
+          "excludesChance": false
+        },
+        "firstOrderAsymmetry": {
+          "auc": 0.58203125,
+          "ci": {
+            "lo": 0.4375,
+            "hi": 0.71875
+          },
+          "excludesChance": false
+        },
+        "firstOrderMax": {
+          "auc": 0.86328125,
+          "ci": {
+            "lo": 0.76171875,
+            "hi": 0.9453125
+          },
+          "excludesChance": true
+        }
+      }
+    }
+  },
+  "usage": {
+    "inputTokens": 4810,
+    "outputTokens": 0,
+    "calls": 8
+  }
+}

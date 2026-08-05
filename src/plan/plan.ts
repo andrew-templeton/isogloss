@@ -16,6 +16,7 @@ import { routeTerm, type RoutedTerm } from '../channels/routing.js'
 import { foldReport, type Fold } from '../folds/quanta.js'
 import type { AudienceModel } from '../audience/schema.js'
 import { nativeTermSet, collisionMap } from '../audience/schema.js'
+import { frontierPolicy, type FrontierPoint } from '../frontier/frontier.js'
 
 export type PlannedTerm = RoutedTerm & {
   readonly spans: readonly { readonly start: number; readonly end: number }[]
@@ -23,10 +24,16 @@ export type PlannedTerm = RoutedTerm & {
 
 export type RewritePlan = {
   readonly audienceId: string
+  /** Frontier position this plan was built at (0 = verbatim, 1 = immersive). */
+  readonly frontier: number
   readonly findings: readonly PlannedTerm[]
   readonly folds: readonly Fold[]
   readonly overloadedFolds: number
-  /** Share of source tokens that are non-native for this audience. */
+  /**
+   * Share of source tokens that are non-native for this audience. Computed
+   * from jargon + collision findings only (never `plain`), so the metric is
+   * comparable across frontier points that include different standings.
+   */
   readonly nonNativeRate: number
 }
 
@@ -43,12 +50,15 @@ export const buildPlan = (
      * by native tiers and collision lists.
      */
     readonly audienceTable?: FrequencyTable
+    /** Operating point on the fidelity-legibility frontier. Default 'balanced'. */
+    readonly frontier?: FrontierPoint
   } = {},
 ): RewritePlan => {
   const source = fromText(text)
+  const policy = frontierPolicy(opts.frontier ?? 'balanced')
   const nativeTerms = nativeTermSet(audience)
   const collisions = collisionMap(audience)
-  const thresholds = { rareBelow: audience.zipfThreshold }
+  const thresholds = { rareBelow: audience.zipfThreshold + policy.thresholdLift }
 
   const audienceTable = opts.audienceTable ?? ambient
 
@@ -75,7 +85,7 @@ export const buildPlan = (
     )
     if (isBigram && standing !== 'collision') continue
     if (STOP_STANDINGS.has(standing)) continue
-    if (standing === 'plain') continue // parseable; keep the plan high-signal
+    if (!policy.includeStandings.has(standing)) continue
     const finding: TermFinding = {
       term,
       occurrences: spans.length,
@@ -84,7 +94,8 @@ export const buildPlan = (
       standing,
       ...(misreadAs !== undefined ? { misreadAs } : {}),
     }
-    const routed = routeTerm(finding, audience)
+    const routed = routeTerm(finding, audience, { movementBias: policy.movementBias })
+    if (routed.treatment === 'keep') continue // routed to no-op; keep the plan high-signal
     findings.push({
       ...routed,
       spans: spans.map((s) => ({ start: s.start, end: s.end })),
@@ -92,7 +103,7 @@ export const buildPlan = (
   }
   findings.sort((a, b) => b.occurrences - a.occurrences)
 
-  const nonNative = new Set(findings.map((f) => f.term))
+  const nonNative = new Set(findings.filter((f) => f.standing !== 'plain').map((f) => f.term))
   const folds = foldReport(text, nonNative, {
     foldWords: audience.foldWords,
     cap: audience.quantaPerFold,
@@ -100,10 +111,13 @@ export const buildPlan = (
 
   const totalTokens = tokens.length
   let nonNativeTokens = 0
-  for (const f of findings) nonNativeTokens += f.spans.length
+  for (const f of findings) {
+    if (f.standing !== 'plain') nonNativeTokens += f.spans.length
+  }
 
   return {
     audienceId: audience.id,
+    frontier: policy.lambda,
     findings,
     folds,
     overloadedFolds: folds.filter((f) => f.overloaded).length,

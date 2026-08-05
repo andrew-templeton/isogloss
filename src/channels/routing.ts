@@ -19,6 +19,7 @@
 
 import type { TermFinding } from '../distribution/residual.js'
 import type { AudienceModel } from '../audience/schema.js'
+import type { MovementBias } from '../frontier/frontier.js'
 
 export type Treatment =
   | 'keep'
@@ -36,20 +37,25 @@ export type RoutedTerm = TermFinding & {
 export const routeTerm = (
   finding: TermFinding,
   audience: AudienceModel,
-  opts: { readonly loadBearing?: boolean } = {},
+  opts: { readonly loadBearing?: boolean; readonly movementBias?: MovementBias } = {},
 ): RoutedTerm => {
   const hover = audience.channels.includes('hovertext')
   const loadBearing = opts.loadBearing ?? false
+  const bias = opts.movementBias ?? 'standard'
 
   if (finding.standing === 'native') {
     return { ...finding, treatment: 'keep', rationale: 'audience-native vocabulary' }
   }
   if (finding.standing === 'collision') {
-    if (loadBearing) {
+    // Collisions are treated at EVERY frontier point and never hover-only:
+    // the reader who confidently misreads has no reason to hover. What the
+    // frontier changes is whether the author's term survives (disambiguated)
+    // or gets replaced.
+    if (loadBearing || bias === 'preserve') {
       return {
         ...finding,
         treatment: 'introduce-then-use',
-        rationale: `audience reads this as "${finding.misreadAs ?? 'something else'}"; load-bearing, so introduce with an explicit disambiguation at first use`,
+        rationale: `audience reads this as "${finding.misreadAs ?? 'something else'}"; ${loadBearing ? 'load-bearing, so' : 'preserving the author\'s term:'} introduce with an explicit disambiguation at first use`,
       }
     }
     return {
@@ -59,6 +65,15 @@ export const routeTerm = (
     }
   }
   if (finding.standing === 'plain') {
+    if (bias === 'move') {
+      // High-frontier: ordinary English the audience doesn't write gets moved
+      // into the vocabulary they do write.
+      return {
+        ...finding,
+        treatment: 'substitute',
+        rationale: 'audience-rare plain English: move it into vocabulary the audience actually writes',
+      }
+    }
     // Ordinary language the audience can parse; only flag heavy repetition.
     return {
       ...finding,
@@ -72,6 +87,20 @@ export const routeTerm = (
       ...finding,
       treatment: 'introduce-then-use',
       rationale: 'term of art that must survive: gentle first-use introduction, then the bare term is free in this unit',
+    }
+  }
+  if (bias === 'preserve') {
+    return {
+      ...finding,
+      treatment: hover ? 'hover-gloss' : 'inline-gloss',
+      rationale: 'preserving the author\'s term: gloss it rather than replace it',
+    }
+  }
+  if (bias === 'move') {
+    return {
+      ...finding,
+      treatment: 'substitute',
+      rationale: 'term of art the audience does not own: replace it with their vocabulary',
     }
   }
   if (hover) {

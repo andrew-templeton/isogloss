@@ -29,6 +29,7 @@ import { openAiEmbedder } from './embeddings/embedder.js'
 import { sweepCollisions } from './embeddings/collision.js'
 import { directRephrase, type DirectMode } from './baselines/direct.js'
 import { audienceFromCorpus } from './audience/fromCorpus.js'
+import { frontierPresets, type FrontierPoint, type FrontierPreset } from './frontier/frontier.js'
 import { loadAmbientBaseline, loadPreset, loadAudienceFile, presetIds, type PresetId, type BaselineSource } from './node.js'
 
 const arg = (flag: string): string | undefined => {
@@ -41,14 +42,15 @@ const usage: () => never = () => {
   console.error(
     [
       'usage:',
-      '  isogloss plan <file> --audience <preset|path> [--json]',
-      '  isogloss shift <file> --audience <preset|path> --takeaway "<intended takeaway>"',
+      '  isogloss plan <file> --audience <preset|path> [--frontier <point>] [--json]',
+      '  isogloss shift <file> --audience <preset|path> --takeaway "<intended takeaway>" [--frontier <point>]',
       '  isogloss direct <file> --audience <preset|path> --mode basic|advanced [--takeaway "..."]',
       '  isogloss audience-from-corpus <file> [<file>...] --id <id> --out <audience.json> [--hint "..."]',
       '  isogloss collide <term> [<term>...] --registers "<register A>,<register B>" [--style minimal|described]',
       '',
       `presets: ${presetIds.join(', ')}`,
       'flags: --baseline wordfreq|norvig (default wordfreq: 2021-frozen human-English blend)',
+      `       --frontier ${Object.keys(frontierPresets).join('|')} or a number in [0,1] (default balanced)`,
       'env: ISOGLOSS_PRODUCER / ISOGLOSS_JUDGES (provider:model), ISOGLOSS_EMBEDDER (openai:<model>)',
     ].join('\n'),
   )
@@ -124,10 +126,13 @@ const main = async (): Promise<void> => {
     console.log(
       `registers: "${registerA}" vs "${registerB}"  (anchors: cross d=${sweep.anchorMeans.crossRegister.toFixed(4)}±${sweep.anchorStds.crossRegister.toFixed(4)}, DiD d=${sweep.anchorMeans.didDistance.toFixed(4)}±${sweep.anchorStds.didDistance.toFixed(4)})`,
     )
-    for (const s of [...sweep.scores].sort((a, b) => b.zDid - a.zDid)) {
-      const verdict = s.zDid >= 2 || s.zCrossRegister >= 2 ? 'COLLISION?' : s.zDid <= 0.5 ? 'stable' : 'ambiguous'
+    // Verdict keys on cross-register distance - the statistic that survived
+    // the n=64 matched-block calibration. DiD is printed as a diagnostic only
+    // (it failed the same gate; see bench/results/calibration-blocks.json).
+    for (const s of [...sweep.scores].sort((a, b) => b.zCrossRegister - a.zCrossRegister)) {
+      const verdict = s.zCrossRegister >= 2 ? 'COLLISION?' : s.zCrossRegister <= 0.5 ? 'stable' : 'ambiguous'
       console.log(
-        `  ${s.term.padEnd(28)} cross=${s.crossRegister.toFixed(4)} (z=${s.zCrossRegister.toFixed(2)})  DiD=${s.didDistance.toFixed(4)} (z=${s.zDid.toFixed(2)})  1st-order A/B=${s.firstOrderA.toFixed(3)}/${s.firstOrderB.toFixed(3)}  ${verdict}`,
+        `  ${s.term.padEnd(28)} cross=${s.crossRegister.toFixed(4)} (z=${s.zCrossRegister.toFixed(2)})  1st-order A/B=${s.firstOrderA.toFixed(3)}/${s.firstOrderB.toFixed(3)}  DiD(diagnostic)=${s.didDistance.toFixed(4)} (z=${s.zDid.toFixed(2)})  ${verdict}`,
       )
     }
     return
@@ -161,6 +166,16 @@ const main = async (): Promise<void> => {
   const ambient = await loadAmbientBaseline(baselineFromArgs())
   const text = await readFile(file, 'utf8')
 
+  // --frontier <preset|0..1>: operating point on the fidelity-legibility
+  // frontier (verbatim/conservative/balanced/native/immersive).
+  const frontierArg = arg('--frontier')
+  const frontier: FrontierPoint =
+    frontierArg === undefined
+      ? 'balanced'
+      : frontierArg in frontierPresets
+        ? (frontierArg as FrontierPreset)
+        : Number(frontierArg)
+
   if (command === 'direct') {
     const modeArg = arg('--mode')
     if (modeArg !== 'basic' && modeArg !== 'advanced') usage()
@@ -179,12 +194,12 @@ const main = async (): Promise<void> => {
   }
 
   if (command === 'plan') {
-    const plan = buildPlan(text, audience, ambient)
+    const plan = buildPlan(text, audience, ambient, { frontier })
     if (process.argv.includes('--json')) {
       console.log(JSON.stringify(plan, null, 2))
       return
     }
-    console.log(`audience: ${audience.name}`)
+    console.log(`audience: ${audience.name}  frontier: ${plan.frontier}`)
     console.log(`flagged terms: ${plan.findings.length}  non-native token rate: ${(plan.nonNativeRate * 100).toFixed(2)}%`)
     console.log(`folds: ${plan.folds.length}  overloaded: ${plan.overloadedFolds}`)
     for (const f of plan.findings.slice(0, 40)) {
@@ -209,8 +224,8 @@ const main = async (): Promise<void> => {
       console.warn('WARNING: no judge differs in provider from the producer; same-family judges share the producer blind spots.')
     }
 
-    const plan = buildPlan(text, audience, ambient)
-    console.log(`plan: ${plan.findings.length} findings, ${plan.overloadedFolds} overloaded folds`)
+    const plan = buildPlan(text, audience, ambient, { frontier })
+    console.log(`plan: ${plan.findings.length} findings, ${plan.overloadedFolds} overloaded folds, frontier ${plan.frontier}`)
     const result = await rephrase(producer, text, plan, audience, { intendedTakeaway: takeaway })
     const banned = scanBanned(result.rephrased, audience.bannedPhrases)
     const equivalence = await verifyEquivalence({

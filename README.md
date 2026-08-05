@@ -94,6 +94,59 @@ The result is honest, not flattering, and each row teaches something:
 
 Caveats stated plainly: n=10 passages, one judge model, one producer model, and BT abilities rank *judge preference* - a proxy for real readers, anchored to a frozen human takeaway on the fidelity side. Intervals above are bootstrap 95% on 60 comparisons per dimension.
 
+### The gate ablation (which component earns what)
+
+An adversarial review of the program correctly noted the tournament cannot separate the pipeline's two components: is the win the *plan*, or the *gate*? The decisive arm is `plan-direct` - the exact isogloss rephrase prompt (plan in context, native lexicon, frozen takeaway), one forward pass, **no gate, no revise** - judged blind, both orders, against the tournament's post-gate candidates. Pre-registered kill condition: if plan-direct ties measured legibility and is not judged worse on fidelity, the gate is dead weight. Full data in [`bench/results/ablation.json`](./bench/results/ablation.json); reproduce with `bench/run-ablation.ts`.
+
+| | plan-direct (ungated) | gated pipeline | verdict |
+|---|---|---|---|
+| flagged terms (ruler) | 1.2 | 1.4 | tie - **the plan carries measured legibility** |
+| non-native rate | 1.29% | 1.32% | tie |
+| judged fidelity (head-to-head) | 4 | **16** | **the gate carries judged fidelity** (sign test p ~ 0.01) |
+| judged legibility (head-to-head) | 12 | 8 | slight ungated edge, within noise |
+
+The kill condition half-fired and half-held, which is the informative outcome: the measurement-and-plan layer alone gets you the audited vocabulary shift, and the gate-and-revise loop is what makes the takeaway *land* - it beats its own ungated twin 16-4 on the dimension it exists for. This also resolves the tournament's puzzle (isogloss's judged fidelity sitting at zero): against arms that move differently the fidelity read was confounded by movement itself; against its identical-movement twin, the gate's contribution is unambiguous.
+
+## The frontier dial
+
+The tournament made the fidelity-legibility trade visible; the dial picks your point on it. `lambda` in `[0,1]` (five named presets) sets how much semantic movement the rewrite spends buying legibility:
+
+| preset | lambda | which terms enter the plan | what happens to the author's words |
+|---|---|---|---|
+| `verbatim` | 0 | collisions only | preserved; collisions disambiguated in place |
+| `conservative` | 0.25 | + jargon | preserved; jargon glossed, not replaced |
+| `balanced` (default) | 0.5 | + jargon | standard routing: recurring terms glossed, incidental ones replaced |
+| `native` | 0.75 | + audience-rare plain English | moved into the audience's own vocabulary |
+| `immersive` | 1 | everything non-native | written as a fluent member of the audience would have written it |
+
+One invariant is worth stating in bold: **lambda never touches the fidelity gate.** The dial adjusts how far the rewrite travels - which standings are treated, whether routing preserves or substitutes, how strong the movement directive is, how much native lexicon is injected - and the blinded verifier applies the same standard at every point. Fidelity is a constraint, not a preference, at every lambda.
+
+```bash
+npx isogloss shift doc.md --audience pe-partner --takeaway "..." --frontier native
+npx isogloss plan  doc.md --audience pe-partner --frontier 0.85     # any number in [0,1]
+```
+
+### The sweep, measured
+
+Same protocol as the tournament (same producer, cross-provider gate, blind pairwise BT in both orders, two dimensions never averaged), 10 passages x 5 presets, all outputs re-measured with the *same* balanced-frontier ruler so the deterministic columns are comparable. Provenance run 2026-08; full data in [`bench/results/frontier.json`](./bench/results/frontier.json); reproduce with `bench/run-frontier.ts`.
+
+![Frontier sweep](./assets/frontier.svg)
+
+| point | fidelity ability [95% CI] | legibility ability [95% CI] | flagged (ruler) | non-native | semantic loss | gate 1st-pass |
+|---|---|---|---|---|---|---|
+| verbatim | -0.69 [-1.09, -0.34] | -1.67 [-2.19, -1.17] | 5.7 | 7.7% | 0.076 | 1/10 |
+| conservative | **+0.36** [+0.01, +0.73] | -1.60 [-2.20, -1.20] | 7.2 | 7.4% | 0.072 | 1/10 |
+| balanced | +0.08 [-0.27, +0.44] | +1.24 [+0.81, +1.64] | **1.9** | **1.7%** | 0.200 | 0/10 |
+| native | +0.16 [-0.20, +0.52] | **+1.29** [+0.90, +1.76] | 2.5 | 2.3% | 0.203 | 0/10 |
+| immersive | +0.08 [-0.28, +0.47] | +0.74 [+0.30, +1.27] | 2.0 | 1.6% | 0.226 | 1/10 |
+
+What the sweep actually shows:
+
+- **The dial is real, and it moves in regimes, not degrees.** The five presets collapse into two measured regimes split exactly where the routing bias flips from *preserve* (gloss the author's words) to *move* (substitute the audience's): semantic loss steps 0.07 -> 0.20, flagged terms step ~6-7 -> ~2, and judged legibility jumps from decisively negative to decisively positive (non-overlapping CIs). Within a regime, adjacent presets are statistically indistinguishable at n=10 per point.
+- **Fidelity-to-words is not fidelity-to-meaning.** The naive expectation - verbatim maximizes fidelity - is *inverted*: verbatim is the **worst** judged-fidelity point (CI excludes zero) and conservative is the best. A takeaway wrapped in vocabulary the reader cannot parse does not land, so takeaway-carriage peaks at small-but-nonzero movement. Wrong if this inverts on a larger corpus; the tree records it as a standing re-test.
+- **Legibility peaks before the end of the dial.** Immersive buys the most movement (loss 0.226) yet judges it below balanced/native - past the point where the audience's vocabulary is fully adopted, further movement is churn, not legibility. The frontier has an interior optimum, which is why it is a dial and not a boolean.
+- **The gate is lambda-independent, as designed.** First-pass rates are uniformly hot (the same tuning surface the tournament found); no lambda point relaxes or tightens the verifier.
+
 ## Usage
 
 ### CLI
@@ -109,6 +162,9 @@ export ISOGLOSS_PRODUCER=anthropic:<model>
 export ISOGLOSS_JUDGES=openai:<model>                     # differ in provider from the producer
 npx isogloss shift doc.md --audience pe-partner \
   --takeaway "What the reader must walk away believing."
+
+# Pick the operating point on the fidelity-legibility frontier (see "The frontier dial")
+npx isogloss shift doc.md --audience pe-partner --takeaway "..." --frontier native
 
 # One-pass baselines (no gate - see "Three modes")
 npx isogloss direct doc.md --audience pe-partner --mode basic|advanced
@@ -130,6 +186,7 @@ import {
   fromText, unionTables, zipfOfMax,          // distribution algebra
   parseAudienceModel, mergeAudiences,        // audience models (composable)
   buildPlan,                                 // measure + route + fold accounting
+  frontierPolicy, frontierPresets,           // the fidelity-legibility dial
   rephrase, scanBanned, scanFrozen,          // audience-grounded rewriting
   verifyEquivalence, legibilityDelta,        // the two-sided gate
   openAiLlm, anthropicLlm, usageLedger,      // structured-output adapters + token accounting
@@ -207,11 +264,11 @@ A **collision** is a term whose pulls diverge - the two registers are not using 
 
 `sweepCollisions` computes three statistics per term, each z-scored against register-stable anchor terms embedded under the same register pair (which cancels prefix artifacts):
 
-| statistic | order | question it answers |
-|---|---|---|
-| `crossRegister` | zeroth | do the two register readings land far apart? |
-| `didDistance` | diff-in-diffs | do the residual pulls point different directions? |
-| `firstOrderA/B` + asymmetry | first | how far does each register bend the term from ambient - and is the bend one-sided? |
+| statistic | order | question it answers | calibration verdict (n=64, below) |
+|---|---|---|---|
+| `crossRegister` | zeroth | do the two register readings land far apart? | **confirmed** - carries the class |
+| `didDistance` | diff-in-diffs | do the residual pulls point different directions? | dead at chance - diagnostic only |
+| `firstOrderA/B` + asymmetry | first | how far does each register bend the term from ambient - and is the bend one-sided? | max bend confirmed; asymmetry dead |
 
 ```ts
 const { scores } = await sweepCollisions(embedder, ['falsified', 'holdout', 'prior'], {
@@ -222,21 +279,22 @@ const { scores } = await sweepCollisions(embedder, ['falsified', 'holdout', 'pri
 
 ### Does the geometry actually understand analogies? (calibration)
 
-Measured, not asserted - 6 curated collision terms vs 6 curated stable terms, `text-embedding-3-large`, two probe styles, full results in [`bench/results/calibration.json`](./bench/results/calibration.json). AUC = probability a random collision outscores a random stable term (1.0 perfect, 0.5 chance):
+Measured, not asserted - and measured twice, because the first pass had a confound worth respecting. The v0.2 corpus (6 collisions vs 6 stable terms) let each collision carry its own natural register pair while the stable terms shared one, so a statistic could "win" partly by measuring **pair distance**, not term behavior. A matched-pair re-score kept cross-register alive (0.833/0.722) but left DiD unresolved at n=12 ([`bench/results/calibration.json`](./bench/results/calibration.json)).
 
-| statistic | per-item register pairs | matched register pair (confound-controlled) |
-|---|---|---|
-| crossRegister (minimal probes) | 1.000 | **0.833** |
-| crossRegister (described probes) | 1.000 | 0.722 |
-| didDistance (minimal) | 0.750 | 0.361 |
-| didDistance (described) | 1.000 | 0.667 |
+The n=64 experiment settles it. Four register-pair blocks (lawyer/scientist, exec/ML-engineer, structural-engineer/software-architect, clinician/statistician), each with 8 collision + 8 stable terms generated and then attacked by three adversarial refuter passes (usage, divergence, confusability lenses; majority vote to keep). Every comparison is **within-block** - both classes scored under the same register pair, same anchors - so the confound is removed by construction. Pooled within-block AUC, stratified bootstrap 95% CI, `text-embedding-3-large`; full data in [`bench/results/calibration-blocks.json`](./bench/results/calibration-blocks.json); reproduce with `bench/run-calibration-blocks.ts`.
 
-The two columns are the honest part. In the curated corpus, each collision term carries its own natural register pair (lawyer/scientist, negotiator/ML-engineer, ...) while the stable terms share one pair - so a statistic can "win" the left column partly by measuring **pair distance**, not term behavior. The right column re-scores every term under the *same* register pair. Under that control:
+![Calibration results](./assets/calibration.svg)
 
-- **Cross-register distance survives** (0.833/0.722): the zeroth-order signal is real. Embedding `"X: t"` for two registers and measuring the distance is a usable collision screen.
-- **The subtraction-based DiD does not reliably survive at this n** (0.361-0.667): with 12 terms and one embedding model, the residual-pull geometry is suggestive under described probes and noise under minimal ones. The signature is implemented, testable, and honestly labeled *not yet confirmed* - a larger matched-pair corpus is the experiment worth running.
+| statistic | minimal probes | described probes | verdict |
+|---|---|---|---|
+| cross-register distance | **0.875** [0.773, 0.953] | **0.898** [0.813, 0.969] | confirmed |
+| first-order max bend | **0.797** [0.672, 0.898] | **0.863** [0.762, 0.945] | confirmed |
+| diff-in-diff (DiD) | 0.398 [0.270, 0.539] | 0.500 [0.359, 0.652] | **dead** |
+| first-order asymmetry | 0.445 [0.309, 0.590] | 0.582 [0.438, 0.719] | dead |
 
-Sample-size caveat on all of it: 6-vs-6 gives AUC a standard error around 0.17; treat single digits after the decimal as illustrative.
+- **Cross-register distance is the collision signal.** `dist(embed("X: t"), embed("Y: t"))` separates collisions from stable terms at 0.875-0.898 AUC with the confound designed out. This is the statistic the `collide` CLI and the treatment pipeline should trust.
+- **The register's raw bend on the term is a second live signal** (0.797-0.863): how far *either* register pulls the term from its ambient position discriminates on its own.
+- **The elegant hypothesis died in the data.** The residual-subtraction DiD - the "untrue analogy" signature this layer was designed around - lands at chance (its minimal-probe point estimate is *below* chance) with CIs spanning 0.5. The geometry does understand that registers bend terms; it does not reliably encode the *direction* of the bend the way the analogy algebra assumed. DiD stays implemented as a diagnostic; it no longer carries the classification, and the tech tree records the demotion as a fired falsifier, not a hedge.
 
 ### Translation across the boundary
 
@@ -299,9 +357,25 @@ The choice is measurable, not cosmetic: `populace` sits at zipf 3.35 on wordfreq
 
 Swap in any custom table via `tableFromTsv` (term<TAB>count columns).
 
+## The tech tree
+
+Where this program is going, as a typed artifact rather than a roadmap paragraph. Terminal goal: **concepts port, words don't** - make communication easier across domains where the ideas are shared but the vocabulary is not.
+
+![Tech tree](./assets/tech-tree.svg)
+
+The tree lives at [`tree/tech-tree.ts`](./tree/tech-tree.ts) as data with rules, not prose with vibes:
+
+- Every node carries a **measurable unlock gate** (what evidence advances it) and a **falsifier** (what evidence kills it). A node without a falsifier is not admitted.
+- Statuses are evidence-backed: `measured` requires bench results in-repo, `shipped` requires unit tests, and a structural validator enforces the honesty constraint - nothing built may rest on a planned foundation ([`test/tree.test.ts`](./test/tree.test.ts)).
+- Falsifiers here actually run. Three have fired or been exercised and are recorded in the nodes rather than erased: the DiD sub-claim of collision geometry died at the n=64 gate (demoted to a diagnostic); the frontier sweep inverted the naive expectation that verbatim maximizes fidelity (a standing re-test); and the gate-ablation kill test ran and *did not* fire (the gate survives on judged fidelity - see the ablation section above).
+- Measured statuses are pinned to the provider model ids in their evidence files; a deprecated or revised model demotes the node to `shipped` until the bench is re-run.
+- The tree has survived one adversarial review (2026-08-05: twelve attack classes, self-refutation protocol, verdict admissible) and the seven surviving findings - trophy-gates, apex edges the done-criterion never exercised, a vacuously-passable clause behind a saturated gate, label provenance, evidence staleness, embedder-version decay, dangling anchors - were fixed in the artifact rather than argued with.
+
+The diagram is rendered from the data by [`tree/render.ts`](./tree/render.ts); edit the tree, re-run, and the picture cannot drift from the claims.
+
 ## Design notes and limits
 
-- Collision terms are the highest-severity class and are invisible to frequency math by construction. The shipped presets carry hand-curated lists; the embedding sweep is the scalable screen (zeroth-order statistic confirmed; DiD experimental), and a persona-model sweep remains the highest-precision source.
+- Collision terms are the highest-severity class and are invisible to frequency math by construction. The shipped presets carry hand-curated lists; the embedding sweep is the scalable screen (cross-register and first-order-bend statistics confirmed at n=64; DiD demoted to a diagnostic by the same experiment), and a persona-model sweep remains the highest-precision source.
 - v0 plans greedily per finding. The global minimum-energy formulation (joint edit selection under fold constraints) is an open problem, deliberately documented rather than hand-waved.
 - Fold caps (~4 novel quanta) are calibrated priors, not laws: ship them advisory, then re-fit from persona-battery overload evidence on your own corpus.
 - One judge is a demo; production use wants two judges from two providers (AND-gate) plus a calibration battery of known-equivalent and known-divergent pairs before the gate is trusted.

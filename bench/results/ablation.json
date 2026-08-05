@@ -1,0 +1,339 @@
+{
+  "producer": "anthropic:claude-opus-4-8",
+  "judge": "openai:gpt-5.6-sol",
+  "design": "plan-direct (isogloss rephrase prompt, one pass, no gate/revise) vs the tournament post-gate isogloss candidates, blind pairwise, both orders, both dimensions",
+  "demotionCriterion": "plan-direct within 20% of gated measured legibility AND not judged worse on fidelity -> gated-rephrase demotes to shipped",
+  "passages": 10,
+  "summary": {
+    "judgedWins": {
+      "fidelity": {
+        "planDirect": 4,
+        "gated": 16
+      },
+      "legibility": {
+        "planDirect": 12,
+        "gated": 8
+      }
+    },
+    "measured": {
+      "planDirect": {
+        "flagged": 1.2,
+        "collisions": 0,
+        "nonNativeRate": 0.012940906958764103,
+        "semanticLoss": 0.17611237440965452
+      },
+      "gated": {
+        "flagged": 1.4,
+        "collisions": 0,
+        "nonNativeRate": 0.013223432100135898,
+        "semanticLoss": 0.19085291900662896
+      }
+    }
+  },
+  "rows": [
+    {
+      "passageId": "classifier-drift-half-life",
+      "planDirect": {
+        "flagged": 1,
+        "collisions": 0,
+        "nonNativeRate": 0.01020408163265306,
+        "semanticLoss": 0.130502945957101
+      },
+      "gated": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "semanticLoss": 0.12200200741087353
+      },
+      "wins": {
+        "fidelity": {
+          "planDirect": 0,
+          "gated": 2
+        },
+        "legibility": {
+          "planDirect": 0,
+          "gated": 2
+        }
+      }
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "planDirect": {
+        "flagged": 1,
+        "collisions": 0,
+        "nonNativeRate": 0.008547008547008548,
+        "semanticLoss": 0.15081746385033634
+      },
+      "gated": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.020618556701030927,
+        "semanticLoss": 0.15546332792127415
+      },
+      "wins": {
+        "fidelity": {
+          "planDirect": 0,
+          "gated": 2
+        },
+        "legibility": {
+          "planDirect": 1,
+          "gated": 1
+        }
+      }
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "planDirect": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "semanticLoss": 0.12699886729289578
+      },
+      "gated": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "semanticLoss": 0.14264200508697833
+      },
+      "wins": {
+        "fidelity": {
+          "planDirect": 0,
+          "gated": 2
+        },
+        "legibility": {
+          "planDirect": 2,
+          "gated": 0
+        }
+      }
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "planDirect": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "semanticLoss": 0.1687031122812691
+      },
+      "gated": {
+        "flagged": 1,
+        "collisions": 0,
+        "nonNativeRate": 0.006711409395973154,
+        "semanticLoss": 0.1693713239734823
+      },
+      "wins": {
+        "fidelity": {
+          "planDirect": 0,
+          "gated": 2
+        },
+        "legibility": {
+          "planDirect": 2,
+          "gated": 0
+        }
+      }
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "planDirect": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.03125,
+        "semanticLoss": 0.2999828319486073
+      },
+      "gated": {
+        "flagged": 3,
+        "collisions": 0,
+        "nonNativeRate": 0.027777777777777776,
+        "semanticLoss": 0.2652318221962261
+      },
+      "wins": {
+        "fidelity": {
+          "planDirect": 0,
+          "gated": 2
+        },
+        "legibility": {
+          "planDirect": 2,
+          "gated": 0
+        }
+      }
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "planDirect": {
+        "flagged": 3,
+        "collisions": 0,
+        "nonNativeRate": 0.02702702702702703,
+        "semanticLoss": 0.23522639532850975
+      },
+      "gated": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.018518518518518517,
+        "semanticLoss": 0.21072599270218761
+      },
+      "wins": {
+        "fidelity": {
+          "planDirect": 2,
+          "gated": 0
+        },
+        "legibility": {
+          "planDirect": 1,
+          "gated": 1
+        }
+      }
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "planDirect": {
+        "flagged": 3,
+        "collisions": 0,
+        "nonNativeRate": 0.02857142857142857,
+        "semanticLoss": 0.2291101606675764
+      },
+      "gated": {
+        "flagged": 5,
+        "collisions": 0,
+        "nonNativeRate": 0.047619047619047616,
+        "semanticLoss": 0.23825844036409793
+      },
+      "wins": {
+        "fidelity": {
+          "planDirect": 2,
+          "gated": 0
+        },
+        "legibility": {
+          "planDirect": 1,
+          "gated": 1
+        }
+      }
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "planDirect": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.023809523809523808,
+        "semanticLoss": 0.10744299933195423
+      },
+      "gated": {
+        "flagged": 1,
+        "collisions": 0,
+        "nonNativeRate": 0.01098901098901099,
+        "semanticLoss": 0.23590526761045783
+      },
+      "wins": {
+        "fidelity": {
+          "planDirect": 0,
+          "gated": 2
+        },
+        "legibility": {
+          "planDirect": 2,
+          "gated": 0
+        }
+      }
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "planDirect": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "semanticLoss": 0.118349530759424
+      },
+      "gated": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "semanticLoss": 0.16697333569993522
+      },
+      "wins": {
+        "fidelity": {
+          "planDirect": 0,
+          "gated": 2
+        },
+        "legibility": {
+          "planDirect": 0,
+          "gated": 2
+        }
+      }
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "planDirect": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "semanticLoss": 0.19398943667887136
+      },
+      "gated": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "semanticLoss": 0.20195566710077661
+      },
+      "wins": {
+        "fidelity": {
+          "planDirect": 0,
+          "gated": 2
+        },
+        "legibility": {
+          "planDirect": 1,
+          "gated": 1
+        }
+      }
+    }
+  ],
+  "texts": [
+    {
+      "passageId": "classifier-drift-half-life",
+      "planDirect": "The model's precision has decayed eleven points since it went live, consistent with a shift in the mix of incoming data rather than noise in how examples were labeled. Rebuilding the model on a fresh window of recent data restores the original performance, but the monitoring shows the input mix migrating every quarter, so that fix doesn't hold. Any accuracy figure quoted in diligence is a snapshot that decays over time, not a fixed property of the asset; holding it at the quoted level means paying for a standing schedule of model rebuilds and ongoing data-labeling spend, indefinitely."
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "planDirect": "We traced the reported 31 percent lift to a broken test. The sample used to score the model was supposed to be kept separate from the data used to build it, but some accounts showed up in both, so the model was partly graded on material it had already seen and effectively knew the answers to. When we scored it on a clean sample, properly separated in time so no overlap could occur, the lift drops from 31 percent to roughly 6 percent, which is within the noise of the existing rules engine. The headline number is not an arithmetic error; the test itself was invalid. Nothing that rests on that number should be trusted until the evaluation is redone."
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "planDirect": "Before running the test, our starting assumption for segment conversion was anchored to base rates across comparable cohorts, centered around 4 percent. Three weeks of exposure data now put the estimate at 6.1 percent, but the plausible range still runs from 3.9 to 8.7 percent. That range narrows as more data comes in; at current traffic we need roughly six more weeks before it's tight enough to commit spend against. Acting now buys uncertainty, not evidence."
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "planDirect": "Before we credit the pilot's rebound to the program itself, remember that we enrolled stores during their worst quarter. Stores at a low point tend to bounce back on their own, so we'd expect most of this recovery even if the program did nothing. Once you account for the fact that stores in the same region move together, the extra gain is small enough that it could easily be noise rather than a real effect. On top of that, our tracking didn't start recording until the pilot was already underway, so we can't tell what drove the results in the early weeks. Our recommendation: run the pilot again with stores chosen at random before we share this result more widely."
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "planDirect": "The payments system has no safeguard against processing the same charge twice. When the message system re-sends a payment message—which it is built to do whenever delivery isn't confirmed the first time—the charge gets posted to the ledger a second time. So duplicate charges aren't a rare mishap; they're guaranteed to happen whenever the system re-sends. The system also has no way to slow the flow of incoming charges: when the ledger downstream slows down, the queue holds the backlog and then dumps it all at once in a flood. Until we ship two fixes—a way to recognize and drop duplicate charges, and a cap on re-sends—every incident exposes us to charging customers twice and to a manual cleanup bill to sort it out."
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "planDirect": "During the move, every new record is written to both the old and new systems at once while a background job copies the history over. We only flip customers to the new system after the two systems match exactly for seven straight days. Reversing the switch stays cheap and low-risk right up until we start erasing the data in the old system. Once that erasing begins, the only way back is rebuilding from a saved copy, which means losing hours of data. So the real point of no return is the erase date, not the visible switch date. That erase date is the decision that deserves a formal go/no-go sign-off."
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "planDirect": "Typical response time hasn't moved, but the slowest 1 percent of requests now take twice as long, and the detailed request records trace that slowdown to the query pattern of a single customer account. Because our monitoring records only 1 in 100 requests, the dashboards are built in a way that cannot see the requests that are infrequent but very costly to serve. And our reliability alert only trips after we've already burned through half of the allowance we set for acceptable failures. The averages in the weekly report are accurate and useless: the customers who cancel are the ones stuck in that slow tail we aren't measuring."
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "planDirect": "The hedge is a proxy: we're short the sector index against a position in one company, so the book carries basis risk that grows precisely when company-specific stress pulls that name away from its peers. Over the trailing year the two moved together about 84% of the time, but in the two worst-loss months that dropped to 41% — exactly when the hedge is supposed to earn its keep. On average the position looks flat, but in the scenarios that actually matter it carries no real protection."
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "planDirect": "The structure is short volatility: the position earns premium in calm markets, but losses grow with the square of the move once the underlying jumps past the level we're hedged to. Because we adjust the hedge only at intervals, not continuously, gap risk remains no matter how often we reset it. The spread we're collecting is payment for carrying exactly that tail risk. The 40 bps of monthly carry is real, but it's premium for insurance we are writing, not alpha."
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "planDirect": "The strategy's track record doesn't hold up once you account for how it was built: it was picked as the best of several hundred variants tested, so the historical return is the top result out of hundreds of tries, not a fair estimate of what to expect. Run the strategy forward on data it wasn't tuned on and the performance is no better than zero. On top of that, a third of the book is valued by the manager's own model using inputs you can't verify against a market price, so the reported portfolio value carries the same optimism. Both numbers need meaningful haircuts before any allocation decision."
+    }
+  ],
+  "usage": {
+    "producer": {
+      "inputTokens": 18930,
+      "outputTokens": 8993,
+      "calls": 10
+    },
+    "judge": {
+      "inputTokens": 17588,
+      "outputTokens": 7385,
+      "calls": 40
+    }
+  }
+}
