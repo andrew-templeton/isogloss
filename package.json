@@ -1,6 +1,6 @@
 {
   "name": "isogloss",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Audience-legibility engine: measure the distance between a document's linguistic distribution and a target audience's, then plan and verify the lowest-energy rewrite that closes it.",
   "keywords": [
     "readability",
@@ -40,6 +40,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@msgpack/msgpack": "^3.1.3",
     "zod": "^4.0.0"
   },
   "devDependencies": {

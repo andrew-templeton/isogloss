@@ -25,7 +25,11 @@ import { rephrase, scanBanned } from './rephrase/rephrase.js'
 import { verifyEquivalence } from './verify/equivalence.js'
 import { legibilityDelta } from './verify/legibility.js'
 import { openAiLlm, anthropicLlm, type JsonLlm } from './llm/adapter.js'
-import { loadAmbientBaseline, loadPreset, loadAudienceFile, presetIds, type PresetId } from './node.js'
+import { openAiEmbedder } from './embeddings/embedder.js'
+import { sweepCollisions } from './embeddings/collision.js'
+import { directRephrase, type DirectMode } from './baselines/direct.js'
+import { audienceFromCorpus } from './audience/fromCorpus.js'
+import { loadAmbientBaseline, loadPreset, loadAudienceFile, presetIds, type PresetId, type BaselineSource } from './node.js'
 
 const arg = (flag: string): string | undefined => {
   const i = process.argv.indexOf(flag)
@@ -39,8 +43,13 @@ const usage: () => never = () => {
       'usage:',
       '  isogloss plan <file> --audience <preset|path> [--json]',
       '  isogloss shift <file> --audience <preset|path> --takeaway "<intended takeaway>"',
+      '  isogloss direct <file> --audience <preset|path> --mode basic|advanced [--takeaway "..."]',
+      '  isogloss audience-from-corpus <file> [<file>...] --id <id> --out <audience.json> [--hint "..."]',
+      '  isogloss collide <term> [<term>...] --registers "<register A>,<register B>" [--style minimal|described]',
       '',
       `presets: ${presetIds.join(', ')}`,
+      'flags: --baseline wordfreq|norvig (default wordfreq: 2021-frozen human-English blend)',
+      'env: ISOGLOSS_PRODUCER / ISOGLOSS_JUDGES (provider:model), ISOGLOSS_EMBEDDER (openai:<model>)',
     ].join('\n'),
   )
   process.exit(1)
@@ -67,15 +76,107 @@ const llmFromSpec = (spec: string): JsonLlm => {
   throw new Error(`unknown provider in "${spec}" (use openai:<model> or anthropic:<model>)`)
 }
 
+/** Positional args after the command, up to the first --flag. */
+const positionals = (): string[] => {
+  const out: string[] = []
+  for (const a of process.argv.slice(3)) {
+    if (a.startsWith('--')) break
+    out.push(a)
+  }
+  return out
+}
+
+const producerFromEnv = (): JsonLlm => {
+  const spec = process.env['ISOGLOSS_PRODUCER']
+  if (spec === undefined) throw new Error('set ISOGLOSS_PRODUCER (provider:model)')
+  return llmFromSpec(spec)
+}
+
+const embedderFromEnv = () => {
+  const spec = process.env['ISOGLOSS_EMBEDDER']
+  if (spec === undefined) throw new Error('set ISOGLOSS_EMBEDDER (openai:<model>)')
+  const [provider, ...rest] = spec.split(':')
+  if (provider !== 'openai') throw new Error(`unknown embedder provider in "${spec}"`)
+  const apiKey = process.env['OPENAI_API_KEY']
+  if (apiKey === undefined) throw new Error('OPENAI_API_KEY not set')
+  return openAiEmbedder({ apiKey, model: rest.join(':') })
+}
+
+const baselineFromArgs = (): { source: BaselineSource } => {
+  const b = arg('--baseline') ?? 'wordfreq'
+  if (b !== 'wordfreq' && b !== 'norvig') usage()
+  return { source: b }
+}
+
 const main = async (): Promise<void> => {
   const [, , command, file] = process.argv
-  if (command === undefined || file === undefined) usage()
+  if (command === undefined) usage()
 
+  if (command === 'collide') {
+    const terms = positionals()
+    const registers = arg('--registers')
+    if (terms.length === 0 || registers === undefined) usage()
+    const [registerA, registerB] = registers.split(',').map((s) => s.trim())
+    if (registerA === undefined || registerB === undefined || registerB === '') usage()
+    const styleArg = arg('--style') ?? 'minimal'
+    if (styleArg !== 'minimal' && styleArg !== 'described') usage()
+    const sweep = await sweepCollisions(embedderFromEnv(), terms, { registerA, registerB }, { style: styleArg })
+    console.log(
+      `registers: "${registerA}" vs "${registerB}"  (anchors: cross d=${sweep.anchorMeans.crossRegister.toFixed(4)}±${sweep.anchorStds.crossRegister.toFixed(4)}, DiD d=${sweep.anchorMeans.didDistance.toFixed(4)}±${sweep.anchorStds.didDistance.toFixed(4)})`,
+    )
+    for (const s of [...sweep.scores].sort((a, b) => b.zDid - a.zDid)) {
+      const verdict = s.zDid >= 2 || s.zCrossRegister >= 2 ? 'COLLISION?' : s.zDid <= 0.5 ? 'stable' : 'ambiguous'
+      console.log(
+        `  ${s.term.padEnd(28)} cross=${s.crossRegister.toFixed(4)} (z=${s.zCrossRegister.toFixed(2)})  DiD=${s.didDistance.toFixed(4)} (z=${s.zDid.toFixed(2)})  1st-order A/B=${s.firstOrderA.toFixed(3)}/${s.firstOrderB.toFixed(3)}  ${verdict}`,
+      )
+    }
+    return
+  }
+
+  if (command === 'audience-from-corpus') {
+    const files = positionals()
+    const id = arg('--id')
+    const out = arg('--out')
+    if (files.length === 0 || id === undefined || out === undefined) usage()
+    const hint = arg('--hint')
+    const texts = await Promise.all(files.map((f) => readFile(f, 'utf8')))
+    const ambient = await loadAmbientBaseline(baselineFromArgs())
+    const result = await audienceFromCorpus(producerFromEnv(), {
+      id,
+      texts,
+      ambient,
+      ...(hint === undefined ? {} : { hint }),
+    })
+    await writeFile(out, JSON.stringify(result.audience, null, 2), 'utf8')
+    await writeFile(`${out}.table.json`, JSON.stringify(result.table, null, 2), 'utf8')
+    console.log(`audience "${result.audience.name}" -> ${out} (+ .table.json lexicon)`)
+    console.log(`distinctive vocabulary (top 15): ${result.distinctive.slice(0, 15).map((d) => d.term).join(', ')}`)
+    return
+  }
+
+  if (file === undefined) usage()
   const audienceSpec = arg('--audience')
   if (audienceSpec === undefined) usage()
   const audience = await loadAudience(audienceSpec)
-  const ambient = await loadAmbientBaseline()
+  const ambient = await loadAmbientBaseline(baselineFromArgs())
   const text = await readFile(file, 'utf8')
+
+  if (command === 'direct') {
+    const modeArg = arg('--mode')
+    if (modeArg !== 'basic' && modeArg !== 'advanced') usage()
+    const mode: DirectMode = modeArg
+    const takeaway = arg('--takeaway')
+    const result = await directRephrase(producerFromEnv(), text, audience, {
+      mode,
+      ...(takeaway === undefined ? {} : { intendedTakeaway: takeaway }),
+    })
+    console.log(result.rephrased)
+    const delta = legibilityDelta(text, result.rephrased, audience, ambient)
+    console.log('')
+    console.log(`legibility improved: ${delta.improved ? 'YES' : 'NO'} (flagged ${delta.before.flaggedTerms} -> ${delta.after.flaggedTerms}, collisions ${delta.before.collisionTerms} -> ${delta.after.collisionTerms})`)
+    console.log('note: direct mode has no fidelity gate; nothing checked that the takeaway survived.')
+    return
+  }
 
   if (command === 'plan') {
     const plan = buildPlan(text, audience, ambient)

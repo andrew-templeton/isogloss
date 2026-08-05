@@ -52,9 +52,56 @@ export {
   openAiLlm,
   anthropicLlm,
   zodToStrictJsonSchema,
+  usageLedger,
   type JsonLlm,
   type LlmRequest,
+  type LlmUsage,
 } from './llm/adapter.js'
+export {
+  openAiEmbedder,
+  cosineSimilarity,
+  cosineDistance,
+  type Embedder,
+} from './embeddings/embedder.js'
+export {
+  registerProbes,
+  sweepCollisions,
+  mapAcrossBoundary,
+  defaultAnchors,
+  type RegisterPair,
+  type ProbeStyle,
+  type CollisionScore,
+  type CollisionSweep,
+  type BoundaryMapping,
+} from './embeddings/collision.js'
+export { semanticLoss, type SemanticLoss } from './verify/semantic.js'
+export {
+  audienceConceptCloud,
+  conceptManifoldReport,
+  manifoldPlanLines,
+  type ConceptMapping,
+  type ManifoldReport,
+} from './manifold/manifold.js'
+export {
+  buildDirectPrompt,
+  directRephrase,
+  audienceInAFewWords,
+  DirectResultSchema,
+  type DirectMode,
+  type DirectResult,
+} from './baselines/direct.js'
+export {
+  tableFromCorpus,
+  distinctiveTerms,
+  audienceFromCorpus,
+  type DistinctiveTerm,
+} from './audience/fromCorpus.js'
+export {
+  fitBradleyTerry,
+  bootstrapAbilities,
+  type PairwiseOutcome,
+  type BtFit,
+} from './eval/bt.js'
 export {
   extractConcepts,
   extractTakeaway,

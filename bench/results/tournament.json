@@ -1,0 +1,1349 @@
+{
+  "producer": "anthropic:claude-opus-4-8",
+  "judge": "openai:gpt-5.6-sol",
+  "passages": 10,
+  "methods": [
+    "isogloss",
+    "direct-advanced",
+    "direct-basic"
+  ],
+  "bt": {
+    "fidelity": {
+      "abilities": {
+        "direct-advanced": -0.3278695465820815,
+        "direct-basic": 0.39349694983651173,
+        "isogloss": -0.0656274032544302
+      },
+      "ci": {
+        "direct-advanced": {
+          "lo": -0.7839583779134491,
+          "hi": 0.07273859632108172
+        },
+        "direct-basic": {
+          "lo": 0.027132689524497412,
+          "hi": 0.8529083406038227
+        },
+        "isogloss": {
+          "lo": -0.5110020562041561,
+          "hi": 0.3636684091794469
+        }
+      },
+      "comparisons": 60
+    },
+    "legibility": {
+      "abilities": {
+        "direct-advanced": 0.6542142361509519,
+        "direct-basic": -0.8751295317754674,
+        "isogloss": 0.22091529562451528
+      },
+      "ci": {
+        "direct-advanced": {
+          "lo": 0.2297348420432399,
+          "hi": 1.2035625802666938
+        },
+        "direct-basic": {
+          "lo": -1.4835543581612187,
+          "hi": -0.47662147312648034
+        },
+        "isogloss": {
+          "lo": -0.18724698418083488,
+          "hi": 0.7170184704592879
+        }
+      },
+      "comparisons": 60
+    }
+  },
+  "deterministicLegibility": {
+    "isogloss": {
+      "flagged": 1.4,
+      "collisions": 0,
+      "nonNativeRate": 0.013223432100135898,
+      "overloadedFolds": 0.2,
+      "semanticLoss": 0.19074145281028806
+    },
+    "direct-advanced": {
+      "flagged": 4.1,
+      "collisions": 0,
+      "nonNativeRate": 0.03881860824405699,
+      "overloadedFolds": 0.7,
+      "semanticLoss": 0.19896620935579284
+    },
+    "direct-basic": {
+      "flagged": 5.4,
+      "collisions": 0.3,
+      "nonNativeRate": 0.04776670554598694,
+      "overloadedFolds": 0.8,
+      "semanticLoss": 0.15696081345418994
+    }
+  },
+  "gate": {
+    "passedFirst": 0,
+    "revised": 10
+  },
+  "usage": {
+    "isogloss": {
+      "inputTokens": 43533,
+      "outputTokens": 20204,
+      "calls": 40
+    },
+    "direct-advanced": {
+      "inputTokens": 22119,
+      "outputTokens": 2186,
+      "calls": 10
+    },
+    "direct-basic": {
+      "inputTokens": 5005,
+      "outputTokens": 2422,
+      "calls": 10
+    },
+    "judge": {
+      "inputTokens": 56620,
+      "outputTokens": 22819,
+      "calls": 120
+    }
+  },
+  "candidates": [
+    {
+      "passageId": "classifier-drift-half-life",
+      "method": "isogloss",
+      "text": "The model's precision has decayed eleven points since deployment, consistent with a shift in the mix of incoming data rather than errors in how it was labeled. Rebuilding the model on a fresh window of recent data restores the original performance level, but the monitoring shows the input mix migrating every quarter, so that restoration doesn't hold. Any accuracy figure quoted in diligence is a decaying snapshot, not a fixed property of the asset: holding performance at the quoted level requires ongoing model rebuilds and continued labeling spend, budgeted indefinitely.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planAfter": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.1219743423451104
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "method": "direct-advanced",
+      "text": "The AI model that sorts cases used to get 11 percentage points more of its calls right than it does now. The reason isn't sloppy data labeling; it's that the mix of what's coming in the door has shifted since launch. You can retrain it on a fresh window of recent data and get it back to where it started, but the drift monitor shows that input mix moving again every quarter. So the fix doesn't hold. Any accuracy number they put in the dataroom is a snapshot with a half-life, not a permanent feature of the asset. Holding that number at the quoted level means paying for retraining on a standing cadence plus ongoing labeling spend, budgeted indefinitely.",
+      "planAfter": {
+        "flagged": 4,
+        "collisions": 0,
+        "nonNativeRate": 0.03389830508474576,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.24199612526281766
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "method": "direct-basic",
+      "text": "Since going live, the model's precision has fallen eleven points. The cause is a shift in the profile of incoming data, not bad labels. Retraining on fresh data restores the original performance level, but our monitoring shows the input mix keeps changing every quarter, so any fix is temporary. Bottom line for diligence: the accuracy number you're quoted is a decaying snapshot, not a permanent property of the asset. Holding performance at that level requires a standing retraining program and continuous labeling costs, budgeted indefinitely.",
+      "planAfter": {
+        "flagged": 1,
+        "collisions": 0,
+        "nonNativeRate": 0.023529411764705882,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.14560561782716586
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "method": "isogloss",
+      "text": "We traced the reported 31 percent lift to a broken test. The sample used to score the model included accounts that also sat in the data the model was trained on, so it was partly graded on material it had already seen and effectively knew the answers to. On a clean test set, split cleanly by time so no already-seen accounts leak in, the lift drops from 31 percent to roughly 6 percent. This is not an arithmetic error; the experiment itself is invalid. Do not rest any decision on the 31 percent figure until the evaluation is redone from scratch.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planAfter": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.020618556701030927,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.15546332792127415
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "method": "direct-advanced",
+      "text": "We traced the advertised 31 percent lift to contamination in the test. The held-back control group included accounts that also showed up, in reworked form, in the data the model trained on. So the model was partly graded on material it had already memorized. When we rebuild the control group cleanly, splitting strictly by time so no future data leaks backward, the lift drops from 31 percent to roughly 6, close enough to the existing rules engine to sit within the noise. The 31 percent is not a math mistake; it is an invalid experiment. Nothing built on that number should be trusted until the evaluation is rerun.",
+      "planAfter": {
+        "flagged": 4,
+        "collisions": 0,
+        "nonNativeRate": 0.038461538461538464,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.1556770238099744
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "method": "direct-basic",
+      "text": "The reported 31 percent lift is not real. Our diligence found that the test was compromised: accounts in the holdout set also appeared, after transformation, in the training data. In effect, the model was graded partly on material it had already memorized, which inflates any measure of performance. When we rebuild the evaluation properly, using a clean holdout separated in time from the training data, the lift drops from 31 percent to roughly 6 percent, statistically indistinguishable from the existing rules engine already in place. To be precise, the 31 percent figure is not a calculation error. It is the output of an invalid experiment. Until the evaluation is rerun correctly, the headline number cannot be trusted, and no decision or projection built on top of it should be relied upon.",
+      "planAfter": {
+        "flagged": 5,
+        "collisions": 1,
+        "nonNativeRate": 0.047244094488188976,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.14527518962699704
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "method": "isogloss",
+      "text": "Before we saw any of our own data, our starting assumption for segment conversion was a range of possibilities centered low, roughly 2 to 4 percent, based on base rates from comparable cohorts. After three weeks of live exposure data, our updated central estimate is 6.1 percent, but the plausible range around it is still wide: anywhere from about 3.9 to 8.7 percent. That range narrows as more data comes in, but at current traffic we need roughly six more weeks before it's tight enough to commit spend against. Acting now means paying for uncertainty, not evidence.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planAfter": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.1425780072652969
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "method": "direct-advanced",
+      "text": "Going in, our estimate for how this segment would convert sat around 4 percent, anchored to base rates from comparable cohorts. After three weeks of live exposure data, the updated estimate is 6.1 percent conversion, but the plausible range is still wide: realistically anywhere from about 3.9 to 8.7 percent. The number tightens as more data comes in, but at current traffic we need roughly six more weeks before the range is tight enough to underwrite spend against. Committing budget now means we're paying for uncertainty, not real evidence.",
+      "planAfter": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.16006489194579687
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "method": "direct-basic",
+      "text": "We started with a conservative conversion assumption for this segment, calibrated to observed base rates in comparable cohorts. Three weeks of live data now put our best estimate at 6.1 percent conversion—but the realistic range still runs from roughly 4 to 9 percent. That estimate keeps sharpening as data comes in, yet at current traffic levels we need about six more weeks before the range narrows enough to justify committing budget. Deploying spend now would mean paying for uncertainty rather than acting on real evidence.",
+      "planAfter": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.024096385542168676,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.14907124239926917
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "method": "isogloss",
+      "text": "Before we credit the pilot's rebound to the program itself, note that we enrolled stores during their worst trailing quarter. When you pick the lowest performers at their bottom, they tend to bounce back on their own regardless of any action taken - so most of the recovery we're seeing was likely coming anyway, with no real effect from the program. The gain also fails to hold up statistically once you account for regional patterns: it could easily be noise rather than a real improvement. On top of that, our tracking system only started logging activity partway through the pilot, so we have no reliable data for the early weeks. Bottom line: the apparent recovery is mostly or entirely an artifact of how we picked the stores and when we measured. We recommend running the pilot again with stores chosen at random before anyone announces the result or scales it.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planAfter": {
+        "flagged": 1,
+        "collisions": 0,
+        "nonNativeRate": 0.006711409395973154,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.1693713239734823
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "method": "direct-advanced",
+      "text": "Before we credit the pilot for the rebound, look at how stores got in: we enrolled each one during its worst trailing quarter. When you sign up your weakest performers at their low point, they tend to bounce back on their own regardless of what you do. So most, if not all, of the recovery we're seeing is likely that natural bounce, not the program. Two more problems. Once we account for the fact that stores in the same region move together, the improvement is too small to be statistically detectable, meaning we can't rule out that it's just noise. And the tracking system didn't start logging until mid-pilot, so the early weeks are a blind spot we can't tie to anything. Bottom line: before this result gets shared around or scaled, we should rerun it with stores picked at random rather than cherry-picked at their low point. Until then, treat the rebound as unproven.",
+      "planAfter": {
+        "flagged": 5,
+        "collisions": 0,
+        "nonNativeRate": 0.03225806451612903,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.19007210986414824
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "method": "direct-basic",
+      "text": "Before we attribute the pilot's rebound to the program itself, consider a critical flaw: stores were enrolled during their worst trailing quarter. When you start from a low point, performance tends to bounce back on its own—a statistical effect called regression to the mean—which predicts most of the recovery we saw even if the program did nothing. Two further problems reinforce this concern. First, once we account for regional patterns in the data, the apparent uplift is not statistically significant by any standard benchmark. Second, our tracking systems only began logging participation partway through the pilot, so the early weeks cannot be reliably attributed to anything. Bottom line: the recovery is likely mostly or entirely a statistical artifact of picking the worst performers at their lowest point, and our measurement was incomplete. We recommend rerunning the pilot with randomized store selection before we announce these results or move to scale.",
+      "planAfter": {
+        "flagged": 5,
+        "collisions": 2,
+        "nonNativeRate": 0.03289473684210526,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.16283428262270672
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "method": "isogloss",
+      "text": "When our payments system re-processes the same message, it posts the charge to the ledger a second time. Because the message system is built to deliver each message one or more times, duplicate charges are a certainty when a message is re-sent, not a rare accident. The system also has no way to slow the incoming flow when the ledger backs up; the queue holds the surge and then dumps it all at once. Until we ship two specific fixes - a way to detect and drop duplicate messages, and a cap on re-sends - every incident carries direct financial exposure to charging customers twice, plus a manual cleanup bill.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planAfter": {
+        "flagged": 3,
+        "collisions": 0,
+        "nonNativeRate": 0.027777777777777776,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.26302474266205933
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "method": "direct-advanced",
+      "text": "Our payments system can charge a customer twice under normal conditions - this is by design, not a rare glitch. Here's why: when a payment message gets redelivered (which the system guarantees will happen on any retry), it re-posts the charge. So duplicates aren't an edge case; they're a certainty whenever we retry. On top of that, when the downstream ledger slows down, the queue stockpiles the backlog and then dumps it all at once when things recover - making the problem worse during exactly the moments we're already under stress. Until two specific fixes ship - a way to detect and drop duplicate charges, and a cap on retries - every outage or incident carries direct financial exposure: double-charged customers plus the manual cleanup bill to reconcile the mess. This stays open until those fixes land.",
+      "planAfter": {
+        "flagged": 7,
+        "collisions": 0,
+        "nonNativeRate": 0.06015037593984962,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.28893821808023834
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "method": "direct-basic",
+      "text": "Our payments system has two structural flaws that make double-charging customers a matter of when, not if. First, when a payment message is delivered more than once—which our messaging system guarantees will happen—the system posts the charge again rather than recognizing it as a repeat. Because retries are a normal part of operations, these duplicate charges are a certainty, not a rare fluke. Second, the system has no mechanism to slow down when the downstream ledger is overwhelmed; instead, backed-up messages pile up and then flood the ledger all at once, compounding the problem. Until we ship two specific engineering fixes—deduplication (so repeat messages are ignored) and bounded retry (so retries are capped)—every operational incident or outage exposes us to charging customers twice and absorbing the cost of manual cleanup and reconciliation.",
+      "planAfter": {
+        "flagged": 7,
+        "collisions": 0,
+        "nonNativeRate": 0.058823529411764705,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.31225193208607815
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "method": "isogloss",
+      "text": "During the migration, new records are saved to both the old and new systems while a background process copies over historical data; we only switch over to the new system after the two systems match exactly for seven consecutive days. Reversing the switch stays cheap and easy right up until we start erasing the old system's data — after that, our only fallback is recovering from a backup, which means losing hours of data. So the date we erase the old data, not the date we switch systems, is the real point of no return, and that erasure date is the one that deserves the formal go/stop decision.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planAfter": {
+        "flagged": 2,
+        "collisions": 0,
+        "nonNativeRate": 0.018518518518518517,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.21072599270218761
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "method": "direct-advanced",
+      "text": "During the switch, every new record is written into both the old and new systems while a background job copies over the history. We only flip to the new system after the two systems match exactly, with zero discrepancies, for seven straight days. Backing out stays cheap and easy right up until we start deleting data from the old system. Once deletion begins, backing out means restoring from a backup and eating several hours of lost data. So the deletion date, not the flip date, is the true point of no return. That deletion date is the one that should carry the formal go/no-go decision.",
+      "planAfter": {
+        "flagged": 3,
+        "collisions": 0,
+        "nonNativeRate": 0.04716981132075472,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.22311364965873715
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "method": "direct-basic",
+      "text": "We are executing the migration using a dual-write approach paired with a backfill: every new record is written to both the old and new systems simultaneously, while a batch process copies over historical data. We will only complete the switch (cutover) to the new system after our reconciliation check shows zero discrepancies for seven consecutive days. Critically, reversing course remains cheap and low-risk right up until we begin deleting data from the legacy system. Once deletion starts, our only fallback is restoring from a snapshot, which means losing hours of data. The bottom line: the system switch stays cheaply reversible until we start deleting the old data. That deletion date, not the visible switch date, is the true point of no return and is therefore the decision that warrants a formal go/no-go review.",
+      "planAfter": {
+        "flagged": 8,
+        "collisions": 0,
+        "nonNativeRate": 0.06716417910447761,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.1547677864931869
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "method": "isogloss",
+      "text": "Our typical response time is flat, but the slowest requests have gotten twice as slow, and the detailed request records trace that slowdown to one customer's high-volume query pattern. Because our monitoring only inspects 1 percent of requests, our dashboards are built in a way that cannot see these infrequent-but-costly requests at all, and our performance alert only trips after we've already burned through half of our allowed failure margin. The averages in the weekly report are accurate but useless: the customers who cancel live in exactly the slow segment we are not measuring. So treat those weekly numbers as an incomplete picture, not an all-clear.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planAfter": {
+        "flagged": 5,
+        "collisions": 0,
+        "nonNativeRate": 0.047619047619047616,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.23936765733858356
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "method": "direct-advanced",
+      "text": "Typical response time looks fine, but our worst-case response time for the slowest 1 percent of requests has doubled, and we've traced that slowdown to one customer's heavy queries. The problem: our monitoring only samples 1 in 100 requests, so it's built to miss the rare, expensive ones. And our early-warning alert doesn't fire until we've already burned through half the allowed error budget for the quarter. The averages in the weekly report are accurate but misleading: the customers who cancel are the ones hitting the slow requests we aren't measuring. Bottom line: the weekly numbers are not an all-clear, and we can't trust them to tell us things are fine.",
+      "planAfter": {
+        "flagged": 5,
+        "collisions": 0,
+        "nonNativeRate": 0.046296296296296294,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.250728305184428
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "method": "direct-basic",
+      "text": "Our typical (median) response time looks stable, but the worst 1% of requests has gotten twice as slow. When we trace that slowdown, it points to one customer's high-volume queries. The problem is that our monitoring only samples 1% of traffic, so it is essentially blind to these rare-but-expensive requests. As a result, our reliability alert doesn't trigger until we've already burned through half our allowable error budget. The averages in the weekly report are technically accurate but misleading: the customers most likely to cancel are experiencing exactly the slowdowns we aren't measuring. Bottom line: the headline averages mask a worsening slowdown that hits a small slice of requests, precisely where customer frustration and cancellations concentrate, and our current tools can't detect it. The weekly numbers should not be read as an all-clear.",
+      "planAfter": {
+        "flagged": 7,
+        "collisions": 0,
+        "nonNativeRate": 0.061068702290076333,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.24009873329489895
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "method": "isogloss",
+      "text": "The hedge is a proxy, not a direct offset: the two sides track each other closely in normal conditions but can move apart, and they come apart most in stressed markets, exactly when we need the protection to hold. Over the trailing year the two moved together tightly, but in the two worst-loss months that relationship broke down, precisely when the hedge is supposed to earn its keep. On average the position looks flat and fully offset; in the scenarios that actually matter it is effectively carrying no protection at all.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planAfter": {
+        "flagged": 1,
+        "collisions": 0,
+        "nonNativeRate": 0.01098901098901099,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.23590526761045783
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "method": "direct-advanced",
+      "text": "The hedge is a stand-in, not the real thing: we're short the sector index against a single-name position. So the book carries a mismatch that gets worse exactly when that one name breaks away from its peers under company-specific stress. Over the trailing year, the two moved together about 84% of the time. But in the two worst drawdown months, that dropped to 41% \\u2014 precisely when the hedge is supposed to earn its keep. On average the position looks flat and well-hedged. In the scenarios that actually matter, it's effectively unprotected.",
+      "planAfter": {
+        "flagged": 7,
+        "collisions": 0,
+        "nonNativeRate": 0.07777777777777778,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.13316699356478756
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "method": "direct-basic",
+      "text": "Our hedge is a proxy, not a direct offset: we short the sector index against a single-name position. That structure leaves us exposed to basis risk\ninherently, and that risk is worst exactly when it hurts\nmost\nnamely when idiosyncratic stress causes the single name to decouple from its peers. The numbers bear this out. Trailing twelve-month realized correlation between the name and the index is 0.84, which looks like a tight hedge. But in the two drawdown months\nprecisely when the hedge is supposed to pay off\ncorrelation collapsed to 0.41. The upshot: on average the position appears flat and fully hedged, but in the states of the world that actually matter, it is effectively unprotected.",
+      "planAfter": {
+        "flagged": 7,
+        "collisions": 0,
+        "nonNativeRate": 0.06086956521739131,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.08428867434881182
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "method": "isogloss",
+      "text": "The structure is short volatility: we collect a steady premium while markets stay calm, but losses grow disproportionately once the underlying moves sharply past the range we've hedged - a single large gap can wipe out many months of accumulated premium. There is no way to hedge often enough to eliminate that gap risk; the spread we earn is compensation for carrying exactly that tail exposure. The monthly carry is real income, but it is payment for the insurance we are writing against sudden moves, not evidence of skill.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planAfter": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.16697333569993522
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "method": "direct-advanced",
+      "text": "Think of this strategy the way you'd think about writing insurance. In calm markets, the premiums come in steadily. But when the market gaps hard, the losses don't grow in a straight line, they grow with the square of the move, so a big jump hurts far more than a small one. The hedges in place don't fix this: no matter how often you adjust them, that gap risk stays. The spread we're collecting is precisely the payment for carrying that tail exposure. The 40 bps of monthly carry is real cash, but it's the premium on insurance we're underwriting, not a sign of skill. Translation for the mark: the steady monthly income is compensation for insuring against large, sudden market moves, and one sharp move can wipe out many months of that income. It's payment for risk carried, not evidence of an edge.",
+      "planAfter": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.19072569304113407
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "method": "direct-basic",
+      "text": "This is fundamentally a short-convexity position: we collect premium in calm markets, but our losses grow with the square of the move once the underlying gaps beyond our hedge band. Discrete delta-hedging cannot eliminate this gap risk—no rebalancing frequency will remove it. The spread we capture between realized and implied volatility is precisely the compensation for bearing that tail exposure. The 40 basis points of monthly carry is real, but it is the premium we earn for writing insurance, not alpha. Put plainly: the steady monthly income is payment for insuring the portfolio against large, sudden market moves, and a single sharp move can wipe out many months of accumulated gains. That income reflects the risk we are carrying, not evidence of skill.",
+      "planAfter": {
+        "flagged": 3,
+        "collisions": 0,
+        "nonNativeRate": 0.024390243902439025,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.10262845677600552
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "method": "isogloss",
+      "text": "The strategy's historical return doesn't hold up once you account for how it was built: it was picked as the best of several hundred variants that were tried, so the reported figure is the top of hundreds of tries, not a fair estimate of what to expect. Tested on fresh data it performs no better than zero. Separately, a third of the book is valued by model using inputs that can't be observed in the market, so the reported portfolio value carries the same optimism. Both numbers—the track record and the mark—need substantial haircuts before you commit any capital.",
+      "gate": {
+        "passedFirst": false,
+        "revised": true
+      },
+      "planAfter": {
+        "flagged": 0,
+        "collisions": 0,
+        "nonNativeRate": 0,
+        "overloadedFolds": 0
+      },
+      "semanticLoss": 0.20203053058449327
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "method": "direct-advanced",
+      "text": "The backtest's returns don't hold up once we account for how the strategy was chosen. It was picked as the best of several hundred variants they tried, so the in-sample number is the winner of hundreds of attempts, not a fair estimate of what to expect. Run out-of-sample, going forward, the performance is indistinguishable from zero. On top of that, a third of the book is marked to model on inputs you can't observe in a market, so the reported NAV carries the same built-in optimism. Both figures, the track record and the stated portfolio value, are inflated by the way they were produced, and both need substantial haircuts before we put in a dollar.",
+      "planAfter": {
+        "flagged": 6,
+        "collisions": 0,
+        "nonNativeRate": 0.05217391304347826,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.15517908314586626
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "method": "direct-basic",
+      "text": "The backtest's risk-adjusted return does not hold up once we account for the degrees of freedom involved. The strategy was chosen from several hundred parameterizations, so its in-sample performance represents the best of hundreds of attempts rather than an unbiased estimate. On a walk-forward basis, performance is statistically indistinguishable from zero. Separately, a third of the book is marked to model using unobservable inputs, meaning the reported NAV carries the same upward bias. In short, both the historical performance and the reported portfolio value are inflated by how they were generated: one by selecting the best of hundreds of tested variants, the other by model-based valuation. Both figures require substantial haircuts before we commit any capital.",
+      "planAfter": {
+        "flagged": 9,
+        "collisions": 0,
+        "nonNativeRate": 0.07758620689655173,
+        "overloadedFolds": 1
+      },
+      "semanticLoss": 0.07278621906677973
+    }
+  ],
+  "judgments": [
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "classifier-drift-half-life",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "holdout-leakage-headline-lift",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "prior-posterior-spend-timing",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "regression-to-mean-pilot",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "idempotency-duplicate-charges",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "migration-rollback-point-of-no-return",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "tail-latency-sampling-blindspot",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "basis-risk-proxy-hedge",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "short-convexity-carry",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "fidelity",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-basic"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-advanced",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "isogloss",
+      "second": "direct-basic",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "isogloss",
+      "winner": "isogloss"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "direct-advanced",
+      "second": "direct-basic",
+      "winner": "direct-advanced"
+    },
+    {
+      "passageId": "backtest-overfit-mark-to-model",
+      "dimension": "legibility",
+      "first": "direct-basic",
+      "second": "direct-advanced",
+      "winner": "direct-advanced"
+    }
+  ]
+}

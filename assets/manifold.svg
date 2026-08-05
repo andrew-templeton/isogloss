@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <title>Conceptual Manifold Mapping Diagram</title>
+  <desc>A diagram mapping document concepts to an audience concept cloud, demonstrating near, bridge, and foreign concept relationships.</desc>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="#09090b" stroke="none" />
+
+  <!-- Title Group -->
+  <!-- role: Main title of the diagram -->
+  <g id="title-header">
+    <text x="400" y="45" fill="#f4f4f5" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="600" text-anchor="middle">Conceptual manifold: map each document concept to the nearest one the reader owns</text>
+  </g>
+
+  <!-- Audience Concept Cloud Group -->
+  <!-- role: Represents the reader's existing knowledge base (manifold) -->
+  <g id="audience-cloud">
+    <!-- Cloud Boundary -->
+    <ellipse cx="560" cy="330" rx="190" ry="170" fill="#a78bfa" fill-opacity="0.08" stroke="#a78bfa" stroke-width="1" stroke-dasharray="4 4" />
+    
+    <!-- Cloud Header Text -->
+    <text x="560" y="118" fill="#a78bfa" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="bold" text-anchor="middle">audience concept cloud</text>
+    <text x="560" y="138" fill="#a1a1aa" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">knownConcepts + native lexicon</text>
+
+    <!-- Concept Dots & Labels -->
+    <!-- 1. the customer mix changes -->
+    <circle cx="505" cy="250" r="5" fill="#a78bfa" stroke="none" />
+    <text x="515" y="254" fill="#f4f4f5" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12">the customer mix changes</text>
+
+    <!-- 2. budget -->
+    <circle cx="625" cy="300" r="5" fill="#a78bfa" stroke="none" />
+    <text x="635" y="304" fill="#f4f4f5" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12">budget</text>
+
+    <!-- 3. renewal risk -->
+    <circle cx="475" cy="340" r="5" fill="#a78bfa" stroke="none" />
+    <text x="485" y="344" fill="#f4f4f5" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12">renewal risk</text>
+
+    <!-- 4. due diligence -->
+    <circle cx="605" cy="390" r="5" fill="#a78bfa" stroke="none" />
+    <text x="615" y="394" fill="#f4f4f5" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12">due diligence</text>
+
+    <!-- 5. audit -->
+    <circle cx="555" cy="425" r="5" fill="#a78bfa" stroke="none" />
+    <text x="565" y="429" fill="#f4f4f5" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12">audit</text>
+
+    <!-- 6. pricing power -->
+    <circle cx="600" cy="235" r="5" fill="#a78bfa" stroke="none" />
+    <text x="610" y="239" fill="#f4f4f5" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12">pricing power</text>
+
+    <!-- 7. LTV (additional concept to complete the set of seven) -->
+    <circle cx="555" cy="360" r="5" fill="#a78bfa" stroke="none" />
+    <text x="565" y="364" fill="#f4f4f5" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12">LTV</text>
+  </g>
+
+  <!-- Document Concepts Group -->
+  <!-- role: Concepts present in the incoming document -->
+  <g id="document-concepts">
+    <!-- Concept A: distributional shift -->
+    <rect x="174" y="254" width="12" height="12" fill="#34d399" stroke="none" />
+    <text x="162" y="263" fill="#f4f4f5" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="end">distributional shift</text>
+
+    <!-- Concept B: holdout set -->
+    <rect x="164" y="374" width="12" height="12" fill="#a1a1aa" stroke="none" />
+    <text x="152" y="383" fill="#f4f4f5" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="end">holdout set</text>
+
+    <!-- Concept C: KL divergence -->
+    <rect x="144" y="504" width="12" height="12" fill="#fbbf24" stroke="none" />
+    <text x="132" y="513" fill="#f4f4f5" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="end">KL divergence</text>
+  </g>
+
+  <!-- Mapping Arrows Group -->
+  <!-- role: Vectors showing projection from document space to reader manifold -->
+  <g id="mapping-arrows">
+    <!-- Arrow A (Emerald, solid) -->
+    <line x1="192" y1="266" x2="487" y2="250.6" stroke="#34d399" stroke-width="2" />
+    <polygon points="497,250 486.2,254.6 485.8,246.6" fill="#34d399" stroke="none" />
+
+    <!-- Arrow B (Zinc, solid) -->
+    <line x1="182" y1="386" x2="534" y2="422.8" stroke="#a1a1aa" stroke-width="2" />
+    <polygon points="543,423.7 532.8,426.7 533.6,418.7" fill="#a1a1aa" stroke="none" />
+
+    <!-- Arrow C (Amber, dashed) -->
+    <line x1="162" y1="516" x2="419" y2="491" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 4" />
+    <polygon points="430,490 419.5,495.0 418.7,487.1" fill="#fbbf24" stroke="none" />
+  </g>
+
+  <!-- Annotations and Labels Group -->
+  <!-- role: Metadata and descriptions for each mapping vector -->
+  <g id="annotations-and-labels">
+    <!-- Arrow A Labels -->
+    <text x="330" y="222" fill="#34d399" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="600" text-anchor="middle">near: substitute</text>
+    <text x="330" y="239" fill="#a1a1aa" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">residual 0.32</text>
+
+    <!-- Arrow B Labels -->
+    <text x="270" y="350" fill="#a1a1aa" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">near-ish: bridge via owned concept</text>
+
+    <!-- Arrow C Labels -->
+    <text x="300" y="545" fill="#fbbf24" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="600" text-anchor="middle">foreign: residual 0.71 &gt; 0.6</text>
+    <text x="300" y="562" fill="#a1a1aa" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">introduce-then-use via nearest owned concept</text>
+  </g>
+
+  <!-- Footer Group -->
+  <!-- role: Overall summary metric for the document-to-reader fit -->
+  <g id="footer-caption">
+    <text x="400" y="580" fill="#a1a1aa" stroke="none" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">weighted residual mass = how much of the document lives off the reader manifold</text>
+  </g>
+</svg>

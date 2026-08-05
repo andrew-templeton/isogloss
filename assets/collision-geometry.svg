@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <title>Collision signature: an untrue analogy, measured by subtraction</title>
+  <desc>Two-panel vector-geometry diagram illustrating semantic collision versus stability using word embedding residual pulls.</desc>
+
+  <!-- Background -->
+  <g id="background-layer">
+    <rect width="1200" height="800" fill="#09090b" />
+  </g>
+
+  <!-- Header and Titles -->
+  <g id="header-section">
+    <text x="600" y="44" fill="#f4f4f5" font-family="system-ui,-apple-system,sans-serif" font-size="24" font-weight="bold" text-anchor="middle">Collision signature: an untrue analogy, measured by subtraction</text>
+    <text x="600" y="72" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="15" text-anchor="middle">residual pull r_X(t) = embed("X: t") - embed(t); collision = the pulls diverge</text>
+  </g>
+
+  <!-- Layout Dividers -->
+  <g id="layout-dividers">
+    <!-- Outer boundary box for the diagram panels -->
+    <line x1="100" y1="100" x2="1100" y2="100" stroke="#27272a" stroke-width="1" />
+    <line x1="100" y1="660" x2="1100" y2="660" stroke="#27272a" stroke-width="1" />
+    <line x1="100" y1="100" x2="100" y2="660" stroke="#27272a" stroke-width="1" />
+    <line x1="1100" y1="100" x2="1100" y2="660" stroke="#27272a" stroke-width="1" />
+    <!-- Central vertical divider -->
+    <line x1="600" y1="100" x2="600" y2="660" stroke="#27272a" stroke-width="1.5" />
+  </g>
+
+  <!-- Left Panel: Collision Diagram -->
+  <g id="collision-panel">
+    <!-- Panel Header -->
+    <text x="300" y="135" fill="#fbbf24" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="bold" text-anchor="middle">COLLISION: "falsified"</text>
+    
+    <!-- Origin Point and Labels -->
+    <circle cx="300" cy="480" r="7" fill="#f4f4f5" />
+    <circle cx="300" cy="480" r="4" fill="#09090b" />
+    <text x="300" y="512" fill="#f4f4f5" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="middle">embed("falsified")</text>
+    <text x="300" y="530" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">ambient reading</text>
+
+    <!-- Arrow 1 (r_lawyer) -->
+    <line x1="300" y1="480" x2="140" y2="300" stroke="#fbbf24" stroke-width="3" />
+    <polygon points="140,300 156.7,306.7 144.7,317.3" fill="#fbbf24" />
+    <text x="110" y="270" fill="#fbbf24" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="end">r_lawyer</text>
+    <text x="110" y="290" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="end">"forged document"</text>
+
+    <!-- Arrow 2 (r_scientist) -->
+    <line x1="300" y1="480" x2="470" y2="310" stroke="#fbbf24" stroke-width="3" />
+    <polygon points="470,310 452,316 464,328" fill="#fbbf24" />
+    <text x="500" y="285" fill="#fbbf24" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="start">r_scientist</text>
+    <text x="500" y="305" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="start">"refuted hypothesis"</text>
+
+    <!-- Divergence Arc (DiD Large) -->
+    <path d="M 150 310 Q 300 240 455 318" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 4" />
+    <text x="300" y="222" fill="#fbbf24" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="middle" font-weight="bold">DiD large</text>
+
+    <!-- Bottom Panel Captions -->
+    <text x="300" y="600" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="middle">lawyer:falsified - falsified  !=  scientist:falsified - falsified</text>
+    <text x="300" y="622" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="middle">the registers pull the term toward different meanings</text>
+  </g>
+
+  <!-- Right Panel: Stable Diagram -->
+  <g id="stable-panel">
+    <!-- Panel Header -->
+    <text x="900" y="135" fill="#34d399" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="bold" text-anchor="middle">STABLE: "load-bearing"</text>
+    
+    <!-- Origin Point and Labels -->
+    <circle cx="900" cy="480" r="7" fill="#f4f4f5" />
+    <circle cx="900" cy="480" r="4" fill="#09090b" />
+    <text x="900" y="512" fill="#f4f4f5" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="middle">embed("load-bearing")</text>
+
+    <!-- Arrow 1 (r_scientist) -->
+    <line x1="900" y1="480" x2="790" y2="290" stroke="#34d399" stroke-width="3" />
+    <polygon points="790,290 804.9,299.9 791.1,307.9" fill="#34d399" />
+    <text x="760" y="265" fill="#34d399" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="end">r_scientist</text>
+
+    <!-- Arrow 2 (r_architect) -->
+    <line x1="900" y1="480" x2="860" y2="280" stroke="#34d399" stroke-width="3" />
+    <polygon points="860,280 870.9,294.1 855.3,297.3" fill="#34d399" />
+    <text x="880" y="250" fill="#34d399" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="start">r_architect</text>
+
+    <!-- Convergence Arc (DiD Small) -->
+    <path d="M 795 300 Q 825 285 855 290" fill="none" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 4" />
+    <text x="825" y="262" fill="#34d399" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="middle" font-weight="bold">DiD small</text>
+
+    <!-- Bottom Panel Captions -->
+    <text x="900" y="600" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="middle">scientist:load-bearing  ~=  architect:load-bearing</text>
+    <text x="900" y="622" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="middle">same analogical concept, different fields: pulls stay parallel</text>
+  </g>
+
+  <!-- Footer and Explanatory Notes -->
+  <g id="footer-section">
+    <text x="600" y="708" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="middle">first-order diff dist(embed(X:t), embed(t)) = how far a register bends the term from ambient</text>
+    <text x="600" y="732" fill="#52525b" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">z-scored against register-stable anchor terms under the same pair</text>
+  </g>
+</svg>

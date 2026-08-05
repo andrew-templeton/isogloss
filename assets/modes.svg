@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+<!-- Background -->
+<g id="background-layer">
+  <rect width="1200" height="800" fill="#09090b" stroke="none" />
+</g>
+
+<!-- Header and Titles -->
+<g id="header-section">
+  <text x="600" y="48" fill="#f4f4f5" font-family="system-ui,-apple-system,sans-serif" font-size="26" font-weight="bold" text-anchor="middle">Three ways to shift a document across an audience boundary</text>
+  <text x="600" y="76" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="16" text-anchor="middle">all three receive the same frozen intended takeaway</text>
+</g>
+
+<!-- Lane Dividers -->
+<g id="lane-dividers">
+  <line x1="40" y1="290" x2="1160" y2="290" stroke="#27272a" stroke-width="1.5" />
+  <line x1="40" y1="520" x2="1160" y2="520" stroke="#27272a" stroke-width="1.5" />
+</g>
+
+<!-- Lane 1: Direct Basic -->
+<g id="lane-1-direct-basic">
+  <!-- Left Labels -->
+  <text x="40" y="140" fill="#38bdf8" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="bold">direct: basic</text>
+  <text x="40" y="164" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="13">one line of audience context</text>
+
+  <!-- Source Doc Box -->
+  <rect x="260" y="140" width="150" height="70" rx="6" fill="#09090b" stroke="#52525b" stroke-width="1.5" />
+  <text x="335" y="180" fill="#f4f4f5" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="500" text-anchor="middle">source doc</text>
+
+  <!-- Note Box -->
+  <rect x="260" y="225" width="220" height="34" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1.5" />
+  <text x="270" y="246" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="12">+ "for a private-equity partner"</text>
+
+  <!-- Arrow 1 -->
+  <line x1="410" y1="175" x2="482" y2="175" stroke="#52525b" stroke-width="1.5" />
+  <polygon points="482,171 490,175 482,179" fill="#52525b" stroke="none" />
+
+  <!-- LLM Box -->
+  <rect x="490" y="140" width="170" height="70" rx="6" fill="#09090b" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="575" y="180" fill="#38bdf8" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="500" text-anchor="middle">LLM, one pass</text>
+
+  <!-- Arrow 2 -->
+  <line x1="660" y1="175" x2="732" y2="175" stroke="#52525b" stroke-width="1.5" />
+  <polygon points="732,171 740,175 732,179" fill="#52525b" stroke="none" />
+
+  <!-- Rewrite Box -->
+  <rect x="740" y="140" width="150" height="70" rx="6" fill="#09090b" stroke="#52525b" stroke-width="1.5" />
+  <text x="815" y="180" fill="#f4f4f5" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="500" text-anchor="middle">rewrite</text>
+
+  <!-- Warning Tag -->
+  <rect x="920" y="150" width="200" height="50" rx="4" fill="#09090b" stroke="#fbbf24" stroke-width="1.5" />
+  <text x="1020" y="171" fill="#fbbf24" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="middle">no measurement</text>
+  <text x="1020" y="188" fill="#fbbf24" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="middle">no fidelity gate</text>
+</g>
+
+<!-- Lane 2: Direct Advanced -->
+<g id="lane-2-direct-advanced">
+  <!-- Left Labels -->
+  <text x="40" y="350" fill="#38bdf8" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="bold">direct: advanced</text>
+  <text x="40" y="374" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="13">full audience model in context</text>
+
+  <!-- Source Doc Box -->
+  <rect x="260" y="350" width="150" height="70" rx="6" fill="#09090b" stroke="#52525b" stroke-width="1.5" />
+  <text x="335" y="390" fill="#f4f4f5" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="500" text-anchor="middle">source doc</text>
+
+  <!-- Note Box -->
+  <rect x="260" y="435" width="220" height="50" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1.5" />
+  <text x="270" y="454" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="12">+ audience JSON: persona,</text>
+  <text x="270" y="472" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="12">lexicon tiers, collisions, folds</text>
+
+  <!-- Arrow 1 -->
+  <line x1="410" y1="385" x2="482" y2="385" stroke="#52525b" stroke-width="1.5" />
+  <polygon points="482,381 490,385 482,389" fill="#52525b" stroke="none" />
+
+  <!-- LLM Box -->
+  <rect x="490" y="350" width="170" height="70" rx="6" fill="#09090b" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="575" y="390" fill="#38bdf8" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="500" text-anchor="middle">LLM, one pass</text>
+
+  <!-- Arrow 2 -->
+  <line x1="660" y1="385" x2="732" y2="385" stroke="#52525b" stroke-width="1.5" />
+  <polygon points="732,381 740,385 732,389" fill="#52525b" stroke="none" />
+
+  <!-- Rewrite Box -->
+  <rect x="740" y="350" width="150" height="70" rx="6" fill="#09090b" stroke="#52525b" stroke-width="1.5" />
+  <text x="815" y="390" fill="#f4f4f5" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="500" text-anchor="middle">rewrite</text>
+
+  <!-- Warning Tag -->
+  <rect x="920" y="360" width="200" height="50" rx="4" fill="#09090b" stroke="#fbbf24" stroke-width="1.5" />
+  <text x="1020" y="381" fill="#fbbf24" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="middle">context, but still</text>
+  <text x="1020" y="398" fill="#fbbf24" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="middle">no fidelity gate</text>
+</g>
+
+<!-- Lane 3: Isogloss -->
+<g id="lane-3-isogloss">
+  <!-- Left Labels -->
+  <text x="40" y="580" fill="#34d399" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="bold">isogloss</text>
+  <text x="40" y="604" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="13">measure -&gt; plan -&gt; rephrase -&gt; verify</text>
+
+  <!-- Box 1: Measure -->
+  <rect x="260" y="570" width="150" height="70" rx="6" fill="#09090b" stroke="#34d399" stroke-width="1.5" />
+  <text x="335" y="598" fill="#f4f4f5" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="bold" text-anchor="middle">measure</text>
+  <text x="335" y="618" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">Zipf + collisions + folds</text>
+
+  <!-- Arrow 1 -->
+  <line x1="410" y1="605" x2="442" y2="605" stroke="#52525b" stroke-width="1.5" />
+  <polygon points="442,601 450,605 442,609" fill="#52525b" stroke="none" />
+
+  <!-- Box 2: Plan -->
+  <rect x="450" y="570" width="150" height="70" rx="6" fill="#09090b" stroke="#34d399" stroke-width="1.5" />
+  <text x="525" y="598" fill="#f4f4f5" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="bold" text-anchor="middle">plan</text>
+  <text x="525" y="618" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">cheapest edit set</text>
+
+  <!-- Arrow 2 -->
+  <line x1="600" y1="605" x2="632" y2="605" stroke="#52525b" stroke-width="1.5" />
+  <polygon points="632,601 640,605 632,609" fill="#52525b" stroke="none" />
+
+  <!-- Box 3: Rephrase -->
+  <rect x="640" y="570" width="150" height="70" rx="6" fill="#09090b" stroke="#34d399" stroke-width="1.5" />
+  <text x="715" y="598" fill="#f4f4f5" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="bold" text-anchor="middle">rephrase</text>
+  <text x="715" y="618" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">LLM + lexicon + bans</text>
+
+  <!-- Arrow 3 -->
+  <line x1="790" y1="605" x2="822" y2="605" stroke="#52525b" stroke-width="1.5" />
+  <polygon points="822,601 830,605 822,609" fill="#52525b" stroke="none" />
+
+  <!-- Box 4: Verify -->
+  <rect x="830" y="570" width="150" height="70" rx="6" fill="#09090b" stroke="#34d399" stroke-width="1.5" />
+  <text x="905" y="598" fill="#f4f4f5" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="bold" text-anchor="middle">verify</text>
+  <text x="905" y="618" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">blinded judge, x-provider</text>
+
+  <!-- Arrow 4 -->
+  <line x1="980" y1="605" x2="1012" y2="605" stroke="#52525b" stroke-width="1.5" />
+  <polygon points="1012,601 1020,605 1012,609" fill="#52525b" stroke="none" />
+
+  <!-- Box 5: Rewrite -->
+  <rect x="1020" y="570" width="150" height="70" rx="6" fill="#09090b" stroke="#34d399" stroke-width="1.5" />
+  <text x="1095" y="610" fill="#f4f4f5" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="bold" text-anchor="middle">rewrite</text>
+
+  <!-- Feedback Loop -->
+  <line x1="905" y1="640" x2="905" y2="680" stroke="#fbbf24" stroke-width="1.2" />
+  <line x1="905" y1="680" x2="715" y2="680" stroke="#fbbf24" stroke-width="1.2" />
+  <line x1="715" y1="680" x2="715" y2="648" stroke="#fbbf24" stroke-width="1.2" />
+  <polygon points="711,648 715,640 719,648" fill="#fbbf24" stroke="none" />
+  <text x="810" y="674" fill="#fbbf24" font-family="system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">dissent -&gt; revise</text>
+
+  <!-- Footer Caption -->
+  <text x="640" y="740" fill="#a1a1aa" font-family="system-ui,-apple-system,sans-serif" font-size="13" text-anchor="middle">fidelity AND legibility must both pass; they are never traded off</text>
+</g>
+</svg>

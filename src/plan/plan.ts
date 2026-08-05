@@ -36,16 +36,21 @@ export const buildPlan = (
   text: string,
   audience: AudienceModel,
   ambient: FrequencyTable,
+  opts: {
+    /**
+     * A measured audience lexicon (e.g. from `audienceFromCorpus`). When
+     * absent, the audience lexicon falls back to ambient English overridden
+     * by native tiers and collision lists.
+     */
+    readonly audienceTable?: FrequencyTable
+  } = {},
 ): RewritePlan => {
   const source = fromText(text)
   const nativeTerms = nativeTermSet(audience)
   const collisions = collisionMap(audience)
   const thresholds = { rareBelow: audience.zipfThreshold }
 
-  // The audience lexicon in v0 is ambient-English overridden by native tiers
-  // and collision lists; a corpus-derived audience table slots in here when
-  // one exists (same shape, richer signal).
-  const audienceTable = ambient
+  const audienceTable = opts.audienceTable ?? ambient
 
   const tokens = tokenize(text)
   const spansByTerm = new Map<string, TokenSpan[]>()

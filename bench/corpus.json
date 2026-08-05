@@ -1,0 +1,158 @@
+{
+  "passages": [
+    {
+      "id": "classifier-drift-half-life",
+      "domain": "ml",
+      "audience": "pe-partner",
+      "text": "The classifier's precision has decayed eleven points since deployment, consistent with covariate shift in the inbound distribution rather than label noise. Retraining on a refreshed window restores the original operating point, but the drift monitor shows the input mix migrating every quarter, so the restoration is perishable. Any accuracy figure quoted in diligence is a snapshot with a half-life, not a property of the asset; sustaining it implies a standing retraining cadence and ongoing labeling spend.",
+      "intendedTakeaway": "The model's quoted accuracy is a decaying snapshot, not a fixed property: the incoming data keeps changing, so holding performance at the quoted level requires ongoing retraining and labeling spend budgeted indefinitely."
+    },
+    {
+      "id": "holdout-leakage-headline-lift",
+      "domain": "ml",
+      "audience": "pe-partner",
+      "text": "We traced the reported lift to leakage: the holdout contained accounts that also appeared, post-transformation, in the training partition, so the model was graded partly on material it had memorized. On a clean, temporally split holdout the lift falls from 31 percent to roughly 6, within noise of the incumbent rules engine. The headline number is not an arithmetic error; it is an invalid experiment, and nothing downstream of it should be trusted until the evaluation is rerun.",
+      "intendedTakeaway": "The advertised 31 percent improvement came from a broken test in which the model was partly evaluated on data it had already seen; the honest figure is about 6 percent, and no decision should rest on the headline number until the test is redone."
+    },
+    {
+      "id": "prior-posterior-spend-timing",
+      "domain": "ml",
+      "audience": "pe-partner",
+      "text": "Our prior on segment conversion was Beta(2, 48), anchored to base rates across comparable cohorts; after three weeks of exposure data the posterior mean sits at 6.1 percent with a credible interval still spanning 3.9 to 8.7. The estimate tightens as evidence accrues, but at current traffic we need roughly six more weeks before the interval is narrow enough to commit spend against. Acting now purchases variance, not signal.",
+      "intendedTakeaway": "The 6.1 percent conversion estimate is still too uncertain to act on, plausibly anywhere from about 4 to 9 percent; roughly six more weeks of data are needed before committing budget, and moving earlier means paying for uncertainty rather than evidence."
+    },
+    {
+      "id": "regression-to-mean-pilot",
+      "domain": "ml",
+      "audience": "general-exec",
+      "text": "Before crediting the pilot's rebound to the intervention, note that stores were enrolled on their worst trailing quarter, so regression to the mean predicts most of the observed recovery with no treatment effect at all. The uplift is not significant at any conventional threshold once errors are clustered by region, and instrumentation only began logging exposure events mid-pilot, leaving the early weeks unattributable. We recommend rerunning with randomized enrollment before the result is socialized.",
+      "intendedTakeaway": "The pilot's apparent recovery is mostly or entirely a statistical artifact of enrolling the worst performers at their low point, and the measurement was incomplete; the program must be rerun with random selection before anyone announces or scales it."
+    },
+    {
+      "id": "idempotency-duplicate-charges",
+      "domain": "infra",
+      "audience": "general-exec",
+      "text": "The payments consumer is not idempotent: a redelivered message re-posts the ledger entry, and the broker guarantees at-least-once delivery, so duplicates are a certainty under retry rather than an edge case. The consumer also applies no backpressure; when the downstream ledger slows, the queue absorbs the burst and later replays it as a thundering herd. Until deduplication keys and bounded retry land, every incident carries exposure to double-charged customers and a manual reconciliation bill.",
+      "intendedTakeaway": "Under ordinary retries and outages the payments system can charge customers twice by design, not by rare accident; until specific engineering fixes ship, every incident carries direct financial exposure and manual cleanup cost."
+    },
+    {
+      "id": "migration-rollback-point-of-no-return",
+      "domain": "infra",
+      "audience": "general-exec",
+      "text": "The migration runs as a dual-write with a backfill: new records land in both stores while a batch job copies history, and cutover proceeds only after the reconciliation diff holds at zero for seven consecutive days. Rollback stays cheap until deletion begins in the legacy store, at which point it degrades to a restore-from-snapshot carrying hours of data loss. The deletion date, not the cutover date, is the true point of no return and should be gated as the go/no-go decision.",
+      "intendedTakeaway": "The system switch stays cheaply reversible until the old data starts being deleted; that deletion date, not the visible switch date, is the real irreversible decision and is the one that deserves the formal go/no-go."
+    },
+    {
+      "id": "tail-latency-sampling-blindspot",
+      "domain": "infra",
+      "audience": "general-exec",
+      "text": "Median latency is flat, but p99 has doubled and traces localize the tail to one tenant's fan-out queries. Because telemetry samples at 1 percent, the dashboards are structurally blind to rare-but-expensive requests, and the SLO burn alert fires only after half the error budget is spent. The averages in the weekly report are true and useless: the customers who churn live in the tail we are not measuring.",
+      "intendedTakeaway": "The headline averages hide a worsening slowdown that hits a small share of requests, exactly where customer-visible pain and cancellations concentrate, and the current measurement setup cannot see it; the weekly numbers cannot be trusted as an all-clear."
+    },
+    {
+      "id": "basis-risk-proxy-hedge",
+      "domain": "quant",
+      "audience": "pe-partner",
+      "text": "The hedge is a proxy: we short the sector index against a single-name exposure, so the book carries basis risk that widens precisely when idiosyncratic stress decouples the name from its peers. Realized correlation over the trailing year is 0.84, but in the two drawdown months it fell to 0.41, exactly when the hedge is supposed to earn its keep. The position looks flat on average and unhedged in the states of the world that matter.",
+      "intendedTakeaway": "The hedge tracks the exposure in calm markets but has historically failed during stress, which is precisely when protection is needed; despite looking flat on average, the position is effectively unprotected in the bad scenarios."
+    },
+    {
+      "id": "short-convexity-carry",
+      "domain": "quant",
+      "audience": "pe-partner",
+      "text": "The structure is short convexity: premium accrues in quiet regimes, and losses scale with the square of the move once the underlying gaps beyond the hedge band. Discrete delta-hedging leaves gap risk that no rebalancing frequency removes; the realized-versus-implied spread we harvest is compensation for exactly that tail. The 40 basis points of monthly carry is genuine, but it is payment for insurance we are writing, not alpha.",
+      "intendedTakeaway": "The strategy's steady monthly income is payment for insuring against large sudden market moves, and one sharp move can erase many months of gains; the income is compensation for risk carried, not evidence of skill."
+    },
+    {
+      "id": "backtest-overfit-mark-to-model",
+      "domain": "quant",
+      "audience": "pe-partner",
+      "text": "The backtest's risk-adjusted return survives none of our degrees-of-freedom accounting: the strategy was selected from several hundred parameterizations, so the in-sample figure is the maximum of hundreds of draws, not an unbiased estimate, and walk-forward performance is indistinguishable from zero. A third of the book is additionally marked to model on unobservable inputs, so reported NAV inherits the same optimism. Both numbers need haircuts before any allocation decision.",
+      "intendedTakeaway": "Both the strategy's historical performance and the reported portfolio value are inflated by how they were produced, one by picking the best of hundreds of tried variants and the other by model-based valuation; both should be discounted substantially before committing capital."
+    }
+  ],
+  "calibration": {
+    "collisions": [
+      {
+        "term": "falsified",
+        "registerA": "legal-deal",
+        "readingA": "Forged or fabricated, as in falsified records or falsified signatures.",
+        "registerB": "science-statistics",
+        "readingB": "Disproven by evidence; the successful, informative outcome of testing a hypothesis."
+      },
+      {
+        "term": "holdout",
+        "registerA": "legal-deal",
+        "readingA": "A party refusing to sign, sell, or settle in a negotiation.",
+        "registerB": "ml-engineering",
+        "readingB": "Data deliberately withheld from training and reserved for unbiased evaluation."
+      },
+      {
+        "term": "prior",
+        "registerA": "legal-deal",
+        "readingA": "Earlier in time, as in prior year, prior lien, or prior art.",
+        "registerB": "science-statistics",
+        "readingB": "The probability estimate held before new evidence arrives, to be updated by data."
+      },
+      {
+        "term": "regression",
+        "registerA": "business-executive",
+        "readingA": "Decline, backsliding, things getting worse.",
+        "registerB": "science-statistics",
+        "readingB": "Fitting a model of how one variable moves with others; also the tendency of extremes to revert toward the average."
+      },
+      {
+        "term": "significant",
+        "registerA": "business-executive",
+        "readingA": "Large, material, worth attention.",
+        "registerB": "science-statistics",
+        "readingB": "Unlikely to be noise under a null hypothesis; a detectable effect that may be tiny in practical size."
+      },
+      {
+        "term": "instrumentation",
+        "registerA": "business-executive",
+        "readingA": "Physical instruments or a capital equipment build.",
+        "registerB": "software-engineering",
+        "readingB": "Code added to a running system so it emits measurements, logs, and events."
+      }
+    ],
+    "stable": [
+      {
+        "term": "bottleneck",
+        "registerA": "business-executive",
+        "registerB": "engineering",
+        "note": "The narrowest stage caps the throughput of the whole system; the identical constraint concept governs factory operations and distributed systems."
+      },
+      {
+        "term": "load-bearing",
+        "registerA": "business-executive",
+        "registerB": "engineering",
+        "note": "A component whose removal collapses what rests on it; the structural metaphor transfers intact from buildings to org design to code dependencies."
+      },
+      {
+        "term": "feedback loop",
+        "registerA": "business-executive",
+        "registerB": "engineering",
+        "note": "Output routed back to influence input, amplifying or damping over time; the management reading and the control-systems reading are the same mechanism."
+      },
+      {
+        "term": "stress test",
+        "registerA": "business-executive",
+        "registerB": "engineering",
+        "note": "Push the system beyond normal operating conditions to locate the breaking point; the bank-capital reading and the load-testing reading are the same procedure."
+      },
+      {
+        "term": "dry run",
+        "registerA": "business-executive",
+        "registerB": "engineering",
+        "note": "Execute the full procedure with real consequences disabled; a rehearsal in both deal closings and production deployments."
+      },
+      {
+        "term": "single point of failure",
+        "registerA": "business-executive",
+        "registerB": "engineering",
+        "note": "One element whose failure takes down the whole; reads identically for a key-person dependency and a lone database node."
+      }
+    ]
+  }
+}
