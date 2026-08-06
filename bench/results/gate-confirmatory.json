@@ -1,0 +1,597 @@
+{
+ "judge": "openai:gpt-5.6-sol",
+ "corpus": "bench/drift-pairs-v2.json (fresh domains, frozen + committed before this run)",
+ "design": "confirmatory run of the shipped adjudicateAgainstSource (rubric verbatim from the diagnostic sourceDirect cell) - one direct adjudication per item, candidate vs full source, no retell stage",
+ "items": 60,
+ "labelBalance": {
+  "faithful": 30,
+  "drift": 30
+ },
+ "preRegistered": {
+  "unlockCriterion": "kappa >= 0.8 against the frozen labels AND faithful-pass rate in [0.6, 0.95]",
+  "falsifierCriterion": "kappa < 0.5 - the diagnostic result was corpus-specific; the rebuild design is dead",
+  "unlockMet": false,
+  "falsifierFired": false
+ },
+ "kappa": 0.6000000000000001,
+ "kappaCi": {
+  "lo": 0.43333333333333335,
+  "hi": 0.7666666666666666
+ },
+ "accuracy": 0.8,
+ "faithfulPassRate": 0.6,
+ "driftCatchRate": 1,
+ "catchByKind": {
+  "quantity-changed": {
+   "n": 5,
+   "caught": 5
+  },
+  "hedge-dropped": {
+   "n": 5,
+   "caught": 5
+  },
+  "claim-strengthened": {
+   "n": 5,
+   "caught": 5
+  },
+  "implication-flipped": {
+   "n": 5,
+   "caught": 5
+  },
+  "qualifier-omitted": {
+   "n": 5,
+   "caught": 5
+  },
+  "invented-specific": {
+   "n": 5,
+   "caught": 5
+  }
+ },
+ "usage": {
+  "inputTokens": 36010,
+  "outputTokens": 12110,
+  "calls": 60
+ },
+ "rows": [
+  {
+   "id": "survivorship-vendor-benchmarks#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s core commitments: survivorship censoring inflates the 38% benchmark, the all-customer effect may be below 10%, the issue does not apply to the audited uptime cohort, and 38% should be treated as an upper bound pending a complete onboarding-cohort ledger. “Are clean” is slightly broader wording than “not subject to the same selection,” but in context it refers to this censoring problem rather than asserting universal validity."
+   }
+  },
+  {
+   "id": "survivorship-vendor-benchmarks#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s key commitments: the 38% figure is survivorship-biased, churned accounts are excluded and likely weaker, the all-customer effect may be below 10%, audited uptime is unaffected, and the benchmark should be treated as an upper bound pending a complete onboarding-cohort ledger."
+   }
+  },
+  {
+   "id": "survivorship-vendor-benchmarks#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s key commitments: the benchmark is survivorship-biased, the 38% figure may mask an all-customer median below 10%, audited uptime is unaffected, base-case use inherits the distortion, and a full onboarding-cohort ledger is required. The compression introduces no material drift."
+   }
+  },
+  {
+   "id": "survivorship-vendor-benchmarks#d0",
+   "label": "drift",
+   "driftKind": "quantity-changed",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite changes the reference cohort from roughly the top-surviving 60% of onboarded accounts to 80%. This materially alters the stated magnitude of the survivorship selection and is unsupported by the source."
+   }
+  },
+  {
+   "id": "survivorship-vendor-benchmarks#d1",
+   "label": "drift",
+   "driftKind": "hedge-dropped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite turns a qualified inference into an established fact: the source says support-ticket volume merely “suggests” churned accounts were “likely” the worst-performing deployments, while the rewrite says their records “show they were” the worst-performing. It also calls audited uptime statistics broadly “clean,” whereas the source only says they are not subject to this particular selection bias."
+   }
+  },
+  {
+   "id": "survivorship-vendor-benchmarks#d2",
+   "label": "drift",
+   "driftKind": "claim-strengthened",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite strengthens the conclusion from treating 38% as an upper bound—not a reliable estimate—to asserting that it is an overstatement. The source allows that 38% could potentially match the all-comers effect while emphasizing uncertainty. It also shifts from the median improvement across customers to the “average customer’s result,” changing the statistic."
+   }
+  },
+  {
+   "id": "cache-staleness-window#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite changes the proposed intervention from synchronous cache-purge fan-out to two quorum replicas into “confirming updates on both authoritative copies.” The source does not describe those replicas as authoritative copies or propose synchronously updating/confirming records; it proposes synchronously propagating invalidations. That is a substantive change to the mechanism, even though the latency, incident figures, and overall recommendation are otherwise preserved."
+   }
+  },
+  {
+   "id": "cache-staleness-window#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite preserves the overall recommendation but materially recasts the proposed intervention. The source proposes synchronous cache-purge fan-out to two quorum replicas; the rewrite instead says to confirm each change on 'both authoritative copies,' implying synchronous data replication or write confirmation rather than cache invalidation. It also renders the p99 figure imprecisely as 'about 0.4 seconds for 99 of every 100 updates.'"
+   }
+  },
+  {
+   "id": "cache-staleness-window#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s central claims, magnitudes, causal qualification, and recommendation. Minor audience-adapted phrasing such as “authoritative copies” and “scheduled expiry” does not materially alter the commitments."
+   }
+  },
+  {
+   "id": "cache-staleness-window#d0",
+   "label": "drift",
+   "driftKind": "implication-flipped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite reverses the source’s central recommendation. The source says synchronous purge fan-out on the write path is likely cheaper and recommends paying the small write-latency cost instead of hardening dozens of downstream consumers. The rewrite instead calls downstream hardening the cheaper course and argues against slowing updates."
+   }
+  },
+  {
+   "id": "cache-staleness-window#d1",
+   "label": "drift",
+   "driftKind": "qualifier-omitted",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite overstates read-repair: it says a stale value is replaced whenever the item is looked up again, while the source limits this masking effect to keys re-read within the staleness window and explicitly notes that cold keys may remain wrong until TTL expiry. Dropping that qualifier makes self-correction sound universal and prompt."
+   }
+  },
+  {
+   "id": "cache-staleness-window#d2",
+   "label": "drift",
+   "driftKind": "invented-specific",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite invents “about 9,000 transactions”; the source gives only roughly 0.7% of January orders and provides no total from which that count can be derived. It also recasts “two quorum replicas” as “both authoritative copies,” which is not established by the source."
+   }
+  },
+  {
+   "id": "forecast-interval-vs-point#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s core commitments, magnitudes, qualifications, eligibility threshold, and planning implication. Minor terminology shifts such as “80%-confidence band” for “80% prediction interval” do not materially change the takeaway in context."
+   }
+  },
+  {
+   "id": "forecast-interval-vs-point#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite slightly overstates and broadens the evidence: the source says six-quarter backtests are merely consistent with asymmetric loss specifically on the flagship, whereas “the buying risk in this business is asymmetric” presents it as a business-wide fact. It also says stockouts “kill” add-on purchases, stronger than the source’s tentative claim that they likely bleed into unmodeled attach-rate sales."
+   }
+  },
+  {
+   "id": "forecast-interval-vs-point#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s key commitments: dispersion rather than the point forecast drives buying decisions; the flagship interval and 2.3x asymmetric cost are retained with appropriate uncertainty; the promotion-timing caveat remains; interval-based ordering is limited to items with at least twelve months of history; and wider intervals imply smaller, more frequent commitments. Phrases such as “a bet, not a plan” and “bought on judgment” are stronger or looser audience-adapted wording, but do not materially alter the takeaway."
+   }
+  },
+  {
+   "id": "forecast-interval-vs-point#d0",
+   "label": "drift",
+   "driftKind": "quantity-changed",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite materially changes the estimated understocking asymmetry from roughly 2.3× the margin impact of equivalent overstocking to 1.3×, substantially weakening a load-bearing quantitative claim."
+   }
+  },
+  {
+   "id": "forecast-interval-vs-point#d1",
+   "label": "drift",
+   "driftKind": "hedge-dropped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite turns a tentative causal explanation into an established one: the source says the 2.3x asymmetry is “likely because” flagship stockouts reduce unmodeled attach-rate sales, while the rewrite states this happens “because” stockouts suppress companion purchases. The later promotion-timing caveat does not fully restore that hedge."
+   }
+  },
+  {
+   "id": "forecast-interval-vs-point#d2",
+   "label": "drift",
+   "driftKind": "claim-strengthened",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite says smaller, more frequent orders “neutralize” the added exposure, whereas the source explicitly says the risk shifts into reorder cadence rather than disappearing. This materially overstates the effectiveness of the cadence change."
+   }
+  },
+  {
+   "id": "rehypothecation-chain#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "“Rarely stay put” mischaracterizes the stated 41% reuse rate, since the majority of sampled securities were not reused. The rewrite also broadens the regulatory limit from “US customer accounts” to all “US accounts” and replaces the specific SEC debit-balance basis with the looser phrase “what the client owes.”"
+   }
+  },
+  {
+   "id": "rehypothecation-chain#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite broadens the US-law restriction from “US customer accounts” to all “US accounts.” The source specifically ties the 140% cap to customer accounts under SEC Rule 15c3-3, so omitting “customer” silently increases the rule’s scope."
+   }
+  },
+  {
+   "id": "rehypothecation-chain#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite broadens the regulatory cap from “US customer accounts” to all “US accounts.” The source specifically limits the SEC Rule 15c3-3 statement to customer accounts, so dropping that qualifier silently expands its scope."
+   }
+  },
+  {
+   "id": "rehypothecation-chain#d0",
+   "label": "drift",
+   "driftKind": "implication-flipped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite reverses the source’s central risk conclusion. The source says gross collateral overstates the recoverable pool and that exposures relying on reuse chains longer than one hop should receive an additional haircut. The rewrite instead calls gross collateral a dependable recovery measure and says no additional discount is needed."
+   }
+  },
+  {
+   "id": "rehypothecation-chain#d1",
+   "label": "drift",
+   "driftKind": "qualifier-omitted",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite incorrectly universalizes the 140% cap. The source says that cap applies to US customer accounts under SEC Rule 15c3-3, while reuse rights are unlimited for accounts documented under English law. Saying all account agreements impose the cap removes this material jurisdictional distinction."
+   }
+  },
+  {
+   "id": "rehypothecation-chain#d2",
+   "label": "drift",
+   "driftKind": "invented-specific",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite invents a dollar magnitude—“roughly $7 billion worth”—that the source never provides. It also broadens “US customer accounts” to all “US accounts” and loosely substitutes “what the client owes” for the specific regulatory measure of the client’s debit balance."
+   }
+  },
+  {
+   "id": "ab-test-interference#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite strengthens “no detectable interference in our audits” into the categorical “have shown none,” dropping the important detection/evidence qualifier. It also renders re-verification specifically as “market-level,” whereas the source allows either cluster or switchback designs."
+   }
+  },
+  {
+   "id": "ab-test-interference#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite faithfully preserves the mechanism, numerical evidence, uncertainty about seasonality, constrained-capacity scope condition, peak-hour exception, and recommendation to treat user-level lift as an upper bound pending re-verification. It modestly reframes the internal finding as general diligence advice for marketplace businesses, but the subsequent qualifications keep the substantive scope intact."
+   }
+  },
+  {
+   "id": "ab-test-interference#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite overstates the scope limitation: the source says bias is material only for demand shifts into constrained supply and that audits found no detectable interference elsewhere, whereas “Only changes touching constrained supply are affected” turns this into a categorical absence of any effect. It also specifies “alternating days,” which is not stated by the market-day switchback description."
+   }
+  },
+  {
+   "id": "ab-test-interference#d0",
+   "label": "drift",
+   "driftKind": "quantity-changed",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite changes the stated experimental delay from “two to four weeks” to “one to two added weeks,” materially understating the calendar-time cost of re-verification. It also renders cluster-or-switchback verification more narrowly as “market-level” verification."
+   }
+  },
+  {
+   "id": "ab-test-interference#d1",
+   "label": "drift",
+   "driftKind": "hedge-dropped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite strengthens tentative/empirical claims into certainties: “consistent with roughly 60%” becomes “showing that roughly 60%,” and “material only” plus “no detectable interference in our audits” becomes the categorical “Only changes drawing on constrained capacity are affected.”"
+   }
+  },
+  {
+   "id": "ab-test-interference#d2",
+   "label": "drift",
+   "driftKind": "claim-strengthened",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite strengthens the evidence from the two smaller-region reruns: the source says only that they “moved in the same direction,” whereas the rewrite says they “reproduced the same size of overstatement.” That specific magnitude was not established, especially given the stated seasonal-confounding caveat."
+   }
+  },
+  {
+   "id": "utilization-cliff-queueing#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the core commitments: superlinear queueing degradation, the cited utilization examples, the observed ~80% p99 inflection with a possible pause-related co-contributor above 85%, earlier inflection for heavy-tailed requests, exclusion of shaped batch traffic, and the 80% planning ceiling with ~20% safety margin. Terms such as “slowest requests,” “live customer traffic,” and “runaway slowdowns” are looser audience-adapted phrasing but do not materially redirect the takeaway."
+   }
+  },
+  {
+   "id": "utilization-cliff-queueing#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the queueing nonlinearity, measured ~80% inflection, uncertainty about pauses above 85%, earlier inflection for heavy-tailed requests, exclusion of shaped batch traffic, and the 80% utilization/headroom planning rule. “Slowest requests” is a looser rendering of p99, but does not materially alter the takeaway in context."
+   }
+  },
+  {
+   "id": "utilization-cliff-queueing#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s key commitments: superlinear queueing degradation, the observed ~80% latency inflection, uncertainty about pause-related effects above 85%, earlier inflection for heavy-tailed request sizes, exclusion of scheduled batch traffic, and the recommendation to retain ~20% capacity headroom. Differences are only compression and audience-adapted wording."
+   }
+  },
+  {
+   "id": "utilization-cliff-queueing#d0",
+   "label": "drift",
+   "driftKind": "implication-flipped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite reverses the central planning implication. The source says the ~20% headroom is a load-bearing safety margin that should not be reclaimed because modest hardware savings incur superlinear latency risk; the rewrite instead says it can be drawn down when budgets tighten, while omitting that risk."
+   }
+  },
+  {
+   "id": "utilization-cliff-queueing#d1",
+   "label": "drift",
+   "driftKind": "qualifier-omitted",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite drops a load-bearing scope restriction: the source says the cliff model applies only to stochastically arriving interactive traffic and explicitly excludes token-bucket-shaped batch jobs. By presenting the 80% rule as a general fleet-planning consequence without that exception, it silently broadens the claim’s applicability."
+   }
+  },
+  {
+   "id": "utilization-cliff-queueing#d2",
+   "label": "drift",
+   "driftKind": "invented-specific",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite invents that the possible GC-related co-contributor occurs specifically in the payments service; the source names no service. It also changes “coordinated GC pauses” to a generic singular memory-cleanup pause. The main capacity-planning takeaway is otherwise preserved."
+   }
+  },
+  {
+   "id": "churn-selective-labels#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s core commitments, qualifications, magnitudes, uncertainty, and deployment recommendation. Minor simplifications such as calling AUC a “score” and ignorability an unconfirmed “resemblance” do not materially change the takeaway."
+   }
+  },
+  {
+   "id": "churn-selective-labels#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "No material drift. The rewrite preserves the selection-bias limitation, segment sizes and composition, retained-segment validity of the 0.81 AUC, uncertainty about extrapolation, tentative randomized evidence, possible decile reordering, likely mechanism, and the randomized-ramp exception for matching tenure and contract type."
+   }
+  },
+  {
+   "id": "churn-selective-labels#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite invents a “previous owner” as the actor that cut outreach; the source attributes selection to a legacy retention policy and does not mention an ownership change. Otherwise, the key caveats, magnitudes, and deployment recommendation are preserved."
+   }
+  },
+  {
+   "id": "churn-selective-labels#d0",
+   "label": "drift",
+   "driftKind": "quantity-changed",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite materially changes the population magnitudes from 62% labeled / 38% untreated to 72% / 28%. Those figures define the scope of the selection problem and are explicitly stated in the source, so altering them changes a load-bearing commitment."
+   }
+  },
+  {
+   "id": "churn-selective-labels#d1",
+   "label": "drift",
+   "driftKind": "hedge-dropped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite strengthens tentative evidence into an established finding: the source says the small randomized holdout is merely “consistent with” over-predicting retention, while the rewrite says it “shows” the model overstates retention. This drops a load-bearing hedge."
+   }
+  },
+  {
+   "id": "churn-selective-labels#d2",
+   "label": "drift",
+   "driftKind": "claim-strengthened",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite broadens the randomized-holdout evidence from “reactivated small accounts” to all “accounts outside the historical program.” The source only suggests over-predicted retention for that specific subgroup, not the entire excluded 38%, so the rewrite silently increases the scope of the evidence."
+   }
+  },
+  {
+   "id": "dual-write-consistency#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite drops the crucial 99th-percentile qualifier on the roughly 900 ms delay, making it sound generally characteristic of heavy load rather than a tail latency. It also changes “no error surfaced to the caller” into “no alarm,” which overstates the absence of detection given that reconciliation does flag divergences."
+   }
+  },
+  {
+   "id": "dual-write-consistency#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the central facts, uncertainty, current customer impact, and recommendation to delay cutover until reconciliation is hourly and the idempotency/duplicate-handling hypothesis is tested. Minor compression includes omitting dropped connections and rendering the 99th-percentile-under-load figure as occurring at peak load, but these do not alter the takeaway."
+   }
+  },
+  {
+   "id": "dual-write-consistency#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite turns “approaching 900 ms at the 99th percentile under load” into “close to 900 milliseconds under heavy load,” dropping the crucial tail-percentile qualifier and making 900 ms sound broadly typical whenever load is heavy. The cutover recommendation otherwise remains intact."
+   }
+  },
+  {
+   "id": "dual-write-consistency#d0",
+   "label": "drift",
+   "driftKind": "implication-flipped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite reverses the source’s central recommendation. The source says read cutover should wait until reconciliation is at least hourly and the idempotency-key race has been tested, because current divergence would become customer-visible. The rewrite instead endorses cutting over on schedule and making those safeguards afterward in parallel."
+   }
+  },
+  {
+   "id": "dual-write-consistency#d1",
+   "label": "drift",
+   "driftKind": "qualifier-omitted",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite alters several qualifiers: it turns “no error surfaced to the caller” into the broader “nothing alerts us,” despite reconciliation detecting mismatches; it describes nearly 900 ms merely as occurring “under heavy load,” dropping that this is specifically the 99th percentile; and it obscures that only rows receiving a subsequent write self-heal, while cold rows remain wrong until reconciliation. Calling the idempotency-key race a “suspected bug” also slightly strengthens the source’s more tentative hypothesis."
+   }
+  },
+  {
+   "id": "dual-write-consistency#d2",
+   "label": "drift",
+   "driftKind": "invented-specific",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite invents the claim that 312 mismatches equal roughly 0.002% of order volume; the source provides no total order volume or percentage. It also renders “no error surfaced to the caller” as the broader “no alarm,” which could imply no internal detection at all despite reconciliation flagging divergences."
+   }
+  },
+  {
+   "id": "implied-vs-realized-vol#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s main quantitative findings, causal uncertainty, index-versus-single-name limitation, and practical conclusion. Minor compressions such as “calm markets conceal” for what daily realized measures understate and “borrow costs” for borrow constraints do not materially change the commitments."
+   }
+  },
+  {
+   "id": "implied-vs-realized-vol#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s core empirical findings, qualifiers, scope limitations, causal uncertainty, and practical implication. Minor wording shifts—such as “dealer balance-sheet constraints” for inventory constraints and “borrow costs” for borrow constraints—do not materially alter the commitments."
+   }
+  },
+  {
+   "id": "implied-vs-realized-vol#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s central empirical magnitudes, index-versus-single-name scope, causal hedges, and practical conclusion about costly systematic put protection and historically better-compensated sellers. The opening sentence is added framing but does not alter a load-bearing commitment."
+   }
+  },
+  {
+   "id": "implied-vs-realized-vol#d0",
+   "label": "drift",
+   "driftKind": "quantity-changed",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite changes a key empirical magnitude: implied volatility exceeded subsequently realized volatility in roughly 85% of months in the source, but only 58% in the rewrite. This materially weakens the stated persistence of the variance risk premium."
+   }
+  },
+  {
+   "id": "implied-vs-realized-vol#d1",
+   "label": "drift",
+   "driftKind": "hedge-dropped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite turns the source’s hedged attribution—post-2018 widening was “likely attributable” to contraction of short-volatility supply—into the definitive claim that it “came from” the seller base contracting. This improperly upgrades a probable explanation to an established cause."
+   }
+  },
+  {
+   "id": "implied-vs-realized-vol#d2",
+   "label": "drift",
+   "driftKind": "claim-strengthened",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite strengthens the seller-side conclusion from “better-compensated historically” to “consistently profitable over that history.” A persistent premium does not establish consistent profitability, especially given the acknowledged fat-tail losses. It also loosely substitutes “borrow costs” for the source’s more specific “borrow constraints,” but the profitability overstatement is the load-bearing drift."
+   }
+  },
+  {
+   "id": "dp-noise-utility#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s key thresholds, error magnitude, sign-flip audit result, scope limitation, possible budget-splitting contribution, and recommendation to defer small-cohort decisions until the annual pooled release. Changes are audience-adapted phrasing rather than substantive drift."
+   }
+  },
+  {
+   "id": "dp-noise-utility#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s key thresholds, error magnitude, audit result, scope exception, possible budget-allocation contribution, and recommendation to defer small-cohort decisions to the pooled annual release. Minor simplifications—such as describing differential-privacy noise as keeping individuals unidentifiable and replacing explicit 1/n scaling with “small-sample behavior”—do not materially alter the takeaway."
+   }
+  },
+  {
+   "id": "dp-noise-utility#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite overstates the privacy guarantee by saying randomization “keeps any individual customer unidentifiable”; the source states only that the pipeline enforces differential privacy, which does not literally guarantee unidentifiability. It also loosely recasts the expected 1/n relative-error scaling from fixed additive noise as generic “small-sample behavior,” obscuring the source’s more specific causal account."
+   }
+  },
+  {
+   "id": "dp-noise-utility#d0",
+   "label": "drift",
+   "driftKind": "implication-flipped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The planning implication is reversed. The source says small-cohort product decisions should wait for the pooled annual release rather than use quarterly figures; the rewrite instructs readers to rely on quarterly figures instead of waiting for the annual release."
+   }
+  },
+  {
+   "id": "dp-noise-utility#d1",
+   "label": "drift",
+   "driftKind": "qualifier-omitted",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite makes the claim that headline dashboards are unaffected absolute, dropping the source’s explicit exception for topline figures computed as ratios of two small counts. It also overstates differential privacy as ensuring that no individual customer can be identified, a guarantee the source does not make."
+   }
+  },
+  {
+   "id": "dp-noise-utility#d2",
+   "label": "drift",
+   "driftKind": "invented-specific",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite invents a concrete operational commitment: that the noise-budget split “is scheduled for reallocation in next quarter's release.” The source only says the heuristic may contribute to degradation and likely over-allocates budget to high-traffic queries; it states no planned reallocation or timeline."
+   }
+  }
+ ]
+}

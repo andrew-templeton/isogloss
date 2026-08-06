@@ -173,7 +173,7 @@ const main = async (): Promise<void> => {
     faithfulPassRate,
     driftCatchRate,
     catchByKind,
-    usage: ledger.snapshot(),
+    usage: { ...ledger.total(), calls: ledger.calls() },
     rows,
   }
 
