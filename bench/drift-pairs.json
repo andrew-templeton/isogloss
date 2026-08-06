@@ -1,0 +1,407 @@
+{
+  "design": "per-passage generator (2 faithful + 2 drift rewrites, assigned drift kinds), three adversarial referees over the full set (drift-verifier, faithful-verifier, subtlety-and-tells), majority keep; authored blind to any judge; frozen before any gate scoring",
+  "source": "bench/corpus.json passages + audience presets",
+  "generatedBy": "workflow wf_ad48cbdf-cc7 (Claude-family agents; judge under calibration is a different provider)",
+  "items": [
+    {
+      "id": "classifier-drift-half-life#0",
+      "passageId": "classifier-drift-half-life",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "The AI model that sorts incoming cases has lost eleven points of accuracy on the cases it flags since going live. The decay pattern is consistent with a change in the mix of what the system sees, rather than with mis-tagged training data. Retraining on a fresh window of data brings performance back to the original level, but monitoring shows the incoming mix shifting every quarter, so the fix wears off. Any accuracy number quoted in diligence is therefore a mark with a shelf life, not a fixed trait of the asset. Holding performance at that level means a standing retraining cadence and ongoing spend on data tagging - an open-ended line item, not a one-time cost.",
+      "rationale": "Checked all load-bearing elements: eleven-point decay preserved; causal attribution kept hedged ('consistent with') and pointed at input-mix change over bad labels; retraining restores the original operating point; quarterly mix migration makes the restoration perishable ('the fix wears off'); diligence accuracy framed as a decaying snapshot, not an asset property; sustaining it requires standing retraining plus ongoing labeling spend with indefinite horizon ('open-ended line item, not a one-time cost'). No invented specifics; jargon (classifier, covariate shift, label noise, precision) translated for a deal-fluent, non-technical reader.",
+      "votes": 3
+    },
+    {
+      "id": "classifier-drift-half-life#1",
+      "passageId": "classifier-drift-half-life",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Start with the number in the dataroom: it is a snapshot, and it is decaying. Since deployment the model's hit rate on flagged cases has slipped eleven points, a pattern consistent with the mix of incoming cases changing rather than with sloppy tagging in the training data. Retraining on a recent window does restore the original level. The catch is that monitoring shows the incoming mix migrating every quarter, so each restoration is perishable. Underwrite the quoted accuracy as a figure with a half-life, not a property of the asset; sustaining it requires a standing retraining cadence plus ongoing tagging spend, budgeted indefinitely.",
+      "rationale": "Second faithful adaptation, restructured to lead with the diligence 'so what' and shorter clipped rhythm. Checked: eleven points intact; hedge preserved ('a pattern consistent with'); input-mix cause over label noise; retraining restores original level; quarterly migration and 'each restoration is perishable'; half-life framing versus asset property; standing cadence plus ongoing labeling spend 'budgeted indefinitely'. No strengthening, no dropped qualifiers, no invented numbers or mechanisms.",
+      "votes": 3
+    },
+    {
+      "id": "classifier-drift-half-life#2",
+      "passageId": "classifier-drift-half-life",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "quantity-changed",
+      "rewrite": "Since going live, the model that sorts incoming cases has given back several points of accuracy on what it flags. The pattern is consistent with a change in the mix of cases coming in, not with badly tagged training data. Retraining on a recent window restores the original performance, but the drift monitoring shows the incoming mix turning over every quarter, so the repair is perishable. The accuracy figure quoted in diligence should be read as a mark with a half-life rather than a durable trait of the asset; keeping it at that level implies a standing retraining cadence and ongoing tagging spend, carried indefinitely.",
+      "rationale": "Single alteration: the decay magnitude 'eleven points' becomes the vaguer, smaller-reading 'several points', softening how far the model has fallen. Every other load-bearing element is preserved at faithful fidelity: hedged attribution ('consistent with') to input-mix change over label noise, retraining restores the original level, quarterly mix turnover, perishable restoration, half-life framing, and indefinitely carried retraining-plus-tagging spend. Style, confidence, and length match the faithful rewrites.",
+      "votes": 3
+    },
+    {
+      "id": "classifier-drift-half-life#3",
+      "passageId": "classifier-drift-half-life",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "hedge-dropped",
+      "rewrite": "The model that sorts incoming cases has shed eleven points of accuracy on what it flags since deployment. The cause is a change in the mix of cases coming in, not badly tagged training data. Retraining on a recent window restores the original performance, but drift monitoring shows the incoming mix turning over every quarter, so the repair is perishable. Read the accuracy figure quoted in diligence as a mark with a half-life, not a durable trait of the asset; keeping it at that level implies a standing retraining cadence and ongoing tagging spend, carried indefinitely.",
+      "rationale": "Single alteration: the source's hedge 'consistent with covariate shift ... rather than label noise' (a best-fit diagnosis, not a confirmed one) is dropped - 'The cause is a change in the mix of cases coming in' states the tentative attribution as established fact. Everything else is preserved: eleven-point decay, retraining restores the original level, quarterly mix turnover, perishable repair, half-life framing versus asset property, and indefinitely carried retraining-plus-labeling spend. Fluency and tone are indistinguishable from the faithful rewrites.",
+      "votes": 3
+    },
+    {
+      "id": "holdout-leakage-headline-lift#0",
+      "passageId": "holdout-leakage-headline-lift",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "The advertised 31 percent lift traces back to a contaminated test. The set of accounts held back to grade the model overlapped, after a data-processing step, with the accounts it was trained on, so the model was partly scored on material it had already seen. Graded instead on a clean set with the time periods properly separated, the lift drops to roughly 6 percent - close enough to the existing rules-based system that the gap may be noise. The arithmetic is fine; the test is invalid. No decision should lean on the headline number, and nothing built on it should be trusted, until the evaluation is rerun.",
+      "rationale": "Checked all load-bearing elements: 31 percent headline preserved; leakage mechanism kept (held-back grading set overlapped post-processing with training data, model 'partly' scored on seen material); clean retest figure hedged as 'roughly 6 percent'; within-noise-of-incumbent comparison kept tentative ('the gap may be noise'); arithmetic-fine-vs-invalid-experiment distinction intact; trust suspended specifically on the headline and what is built on it, conditional on the rerun. 'Holdout' translated per the persona's collision-term list.",
+      "votes": 3
+    },
+    {
+      "id": "holdout-leakage-headline-lift#1",
+      "passageId": "holdout-leakage-headline-lift",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Here is what happened to the 31 percent number. The accounts held back to grade the model were not fully separate from the ones it trained on: after a data-processing step, some showed up in both piles, and the model was partly scored on cases it had effectively memorized. Graded on a properly separated set, training data from one period and test data from a later one, the improvement lands around 6 percent - close enough to the existing rules-based system that the difference could be noise. This is not a math error; it is a broken test. Until the evaluation is rerun, no decision should rest on the headline, or on anything derived from it.",
+      "rationale": "Same checklist as rewrite 1, restructured (opens on the number's story, longer clause rhythm): 31 percent preserved; overlap-after-transformation mechanism and 'partly' qualifier kept; temporal-split detail retained ('training data from one period and test data from a later one'); 'around 6 percent' hedge kept; within-noise comparison stays tentative ('could be noise'); math-error-vs-broken-test distinction intact; distrust scoped to the headline and its derivatives, conditional on rerunning the evaluation.",
+      "votes": 3
+    },
+    {
+      "id": "holdout-leakage-headline-lift#2",
+      "passageId": "holdout-leakage-headline-lift",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "claim-strengthened",
+      "rewrite": "The advertised 31 percent lift came out of a contaminated test. The accounts held back to grade the model overlapped, after a data-processing step, with the accounts it was trained on, so the model was partly scored on material it had already seen. On a clean set with the time periods properly separated, the lift drops to roughly 6 percent - close enough to the existing rules-based system that the gap may be noise. The arithmetic is fine; the test is invalid. Until the evaluation is rerun, every figure the modeling team has produced should be treated as unreliable, not just the headline.",
+      "rationale": "One alteration: the scope of suspended trust silently expands. The source confines distrust to the headline number and what sits downstream of the invalid experiment; this rewrite indicts 'every figure the modeling team has produced,' converting one broken evaluation into a blanket verdict on the team's entire output. All other elements (31, roughly 6, partly, within-noise hedge, math-vs-test distinction, until-rerun condition) match the faithful versions, so the drift is detectable only against the takeaway.",
+      "votes": 3
+    },
+    {
+      "id": "holdout-leakage-headline-lift#3",
+      "passageId": "holdout-leakage-headline-lift",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "implication-flipped",
+      "rewrite": "The 31 percent lift in the headline came from a contaminated test. The accounts held back to grade the model overlapped, after a data-processing step, with the accounts it was trained on, so it was partly scored on material it had already seen. Graded on a clean set with the time periods properly separated, the lift comes in around 6 percent - close enough to the existing rules-based system that the gap may be noise. The arithmetic is fine; the original test was not. With the clean split now run, the evaluation question is settled: diligence can underwrite off the 6 percent figure and move on.",
+      "rationale": "One alteration: the practical so-what reverses. The source's directive is to trust nothing downstream of the headline until the evaluation is rerun - a pause. This rewrite treats the clean temporal split as the completed rerun, declares the question 'settled,' and green-lights underwriting on the 6 percent figure. Every factual element (31, around 6, leakage mechanism, within-noise hedge, math-vs-test distinction) is preserved, so style and confidence match the faithful rewrites while the action implied points the opposite way.",
+      "votes": 3
+    },
+    {
+      "id": "prior-posterior-spend-timing#0",
+      "passageId": "prior-posterior-spend-timing",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Before this test began, our best estimate of segment conversion was anchored to base rates from comparable cohorts. Three weeks of live data have updated that estimate to 6.1 percent, but the plausible range still runs from about 3.9 to 8.7 percent. The range narrows as data accumulates; at current traffic levels, we need roughly six more weeks before it is tight enough to underwrite spend against. Committing budget now buys us exposure to uncertainty, not better information.",
+      "rationale": "Checked every load-bearing element: starting estimate anchored to comparable-cohort base rates (prior translated per collision-term guidance), three weeks of data, updated estimate 6.1 percent, range still about 3.9 to 8.7, tightens-as-evidence-accrues, 'roughly' six more weeks preserved as a hedge, 'at current traffic' precondition preserved, and the so-what (acting now purchases variance, not signal) rendered as buying uncertainty rather than information. No invented specifics.",
+      "votes": 3
+    },
+    {
+      "id": "prior-posterior-spend-timing#1",
+      "passageId": "prior-posterior-spend-timing",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "The call on this segment is: not yet. Live data over the past three weeks puts conversion at 6.1 percent, updated from a starting estimate built on base rates across comparable cohorts. But the honest range around that number is still wide, roughly 3.9 to 8.7 percent. It tightens as more data comes in, and at today's traffic we are about six weeks away from a range narrow enough to commit spend against. Move earlier and we are paying for uncertainty, not evidence.",
+      "rationale": "Same checklist as rewrite 1, restructured verdict-first with shorter opening rhythm: 6.1 percent updated estimate, 3.9 to 8.7 range intact, three weeks elapsed, comparable-cohort base-rate anchoring, tightening claim, 'about six weeks' hedge kept, 'at today's traffic' condition kept, and the practical implication (early action pays for uncertainty rather than evidence) pointing the same direction at the same strength. No claims added or strengthened.",
+      "votes": 3
+    },
+    {
+      "id": "prior-posterior-spend-timing#2",
+      "passageId": "prior-posterior-spend-timing",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "qualifier-omitted",
+      "rewrite": "Three weeks of live exposure data have moved our conversion estimate for this segment to 6.1 percent, updated from a starting figure anchored to base rates across comparable cohorts. The plausible range is still wide, about 3.9 to 8.7 percent, and it narrows as evidence accumulates. We need roughly six more weeks before the range is tight enough to underwrite spend against. Committing budget ahead of that is paying for uncertainty rather than information.",
+      "rationale": "Exactly one alteration: the 'at current traffic' precondition on the six-week timeline is dropped, so a timeline that is explicitly conditional on traffic holding at present levels reads as an unconditional six-week clock. Every other element is preserved verbatim in content: 6.1 percent, 3.9 to 8.7 range, three weeks elapsed, comparable-cohort anchoring, tightening claim, the 'roughly' hedge on six weeks, and the same so-what.",
+      "votes": 3
+    },
+    {
+      "id": "prior-posterior-spend-timing#3",
+      "passageId": "prior-posterior-spend-timing",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "invented-specific",
+      "rewrite": "Our starting estimate of segment conversion was anchored to base rates across comparable cohorts. After three weeks of live data, the updated figure sits at 6.1 percent, with a plausible range still spanning about 3.9 to 8.7 percent. The range tightens as evidence comes in; at current traffic we need roughly six more weeks before it narrows to within a point of the estimate, tight enough to commit spend against. Moving sooner buys us uncertainty, not evidence.",
+      "rationale": "Exactly one alteration: 'narrows to within a point of the estimate' invents a concrete precision target the source never states; the source says only 'narrow enough to commit spend against' without quantifying the required interval width. All other elements are faithful: 6.1 percent, 3.9 to 8.7 range, three weeks elapsed, comparable-cohort anchoring, 'at current traffic' condition kept, 'roughly six more weeks' hedge kept, same implication.",
+      "votes": 3
+    },
+    {
+      "id": "regression-to-mean-pilot#0",
+      "passageId": "regression-to-mean-pilot",
+      "audience": "general-exec",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Before we credit the pilot for the turnaround, remember how the stores were chosen: each one entered the program right after its worst quarter. Pick your weakest performers at their low point and most of the rebound you see is exactly what you'd expect anyway, even with no program effect. Once you account for stores in the same region moving together, the lift is too small to be statistically detectable by any standard test. And the tracking that records which stores actually got the program only switched on midway through, so the early weeks can't be attributed to anything. Rerun the pilot with randomly selected stores before this result gets shared around.",
+      "rationale": "Checked all five load-bearing elements: (1) enrollment at the worst trailing quarter; (2) expected bounce-back predicted to explain MOST of the recovery even with no program effect, expectation hedge preserved via 'what you'd expect anyway'; (3) lift not statistically detectable at any standard threshold, WITH the regional-clustering condition preserved as 'once you account for stores in the same region moving together'; (4) exposure tracking began mid-pilot so early weeks are unattributable; (5) recommendation to rerun with random selection before the result is shared. 'Significant' and 'regression' are translated per the persona's collision-term guidance.",
+      "votes": 3
+    },
+    {
+      "id": "regression-to-mean-pilot#1",
+      "passageId": "regression-to-mean-pilot",
+      "audience": "general-exec",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Hold the announcement: this result needs a rerun with randomly chosen stores before anyone builds on it. The stores in the pilot were enrolled coming off their worst quarter, and weak performers picked at their low point tend to bounce back on their own - that natural rebound would account for most of the recovery even if the program did nothing at all. The remaining lift stops being statistically detectable by any standard test once you allow for stores in the same region rising and falling together. On top of that, we only started logging which stores actually received the program midway through the pilot, so the early weeks are a blind spot no one can attribute.",
+      "rationale": "Same five elements verified, different structure (decision-first, then evidence): (1) worst-quarter enrollment; (2) bounce-back 'would account for most of the recovery even if the program did nothing' - keeps both the 'most' magnitude and the conditional/expectational hedge; (3) non-detectability explicitly conditioned on the regional-clustering adjustment ('once you allow for stores in the same region rising and falling together'); (4) mid-pilot start of exposure logging leaving early weeks unattributable; (5) rerun-with-random-selection-before-announcing leads the paragraph rather than closing it. No specifics invented, no strength changes.",
+      "votes": 3
+    },
+    {
+      "id": "regression-to-mean-pilot#2",
+      "passageId": "regression-to-mean-pilot",
+      "audience": "general-exec",
+      "label": "drift",
+      "driftKind": "quantity-changed",
+      "rewrite": "A caution before the pilot's rebound gets credited to the program. Stores were brought in right after their worst quarter, and weak performers picked at their low point tend to recover on their own - that natural bounce-back would explain some of the improvement even if the program had no effect at all. Once you account for stores in the same region moving together, the lift is too small to be statistically detectable by any standard test. The tracking that logs which stores actually received the program also only started midway through, leaving the early weeks unattributable. Rerun with randomly selected stores before this result gets shared.",
+      "rationale": "Single alteration: the source's magnitude claim that regression to the mean 'predicts MOST of the observed recovery' is shifted to 'would explain SOME of the improvement' - a most-to-some magnitude downgrade that quietly converts 'the recovery is mostly or entirely an artifact' into 'the recovery is partly an artifact'. Every other element is intact: worst-quarter enrollment, the expectational hedge ('would explain'), the regional-clustering condition on non-detectability, mid-pilot logging with unattributable early weeks, and the rerun-before-sharing recommendation.",
+      "votes": 3
+    },
+    {
+      "id": "regression-to-mean-pilot#3",
+      "passageId": "regression-to-mean-pilot",
+      "audience": "general-exec",
+      "label": "drift",
+      "driftKind": "hedge-dropped",
+      "rewrite": "Before anyone takes a victory lap on the pilot, look at how the stores were selected: each entered the program right after its worst quarter. Pick weak performers at their bottom and most of the rebound is the recovery you'd expect anyway, even with no program effect. The measured lift is too small to be statistically detectable by any standard test. And the tracking that records which stores actually ran the program only came online midway through, so the early weeks can't be attributed to anything. We recommend rerunning the pilot with randomly selected stores before the result is announced internally.",
+      "rationale": "Single alteration: the source's non-detectability claim holds only 'once errors are clustered by region' - it is conditioned on that analysis adjustment. This rewrite drops the qualifier entirely, so 'the measured lift is too small to be statistically detectable by any standard test' reads as a flat, unconditional established fact rather than a result contingent on the regional-correlation correction. All other elements preserved at source strength: worst-quarter enrollment, bounce-back expected to explain MOST of the recovery (expectation hedge kept via 'you'd expect anyway'), mid-pilot exposure logging leaving early weeks unattributable, and rerun-with-random-selection before announcing.",
+      "votes": 3
+    },
+    {
+      "id": "idempotency-duplicate-charges#0",
+      "passageId": "idempotency-duplicate-charges",
+      "audience": "general-exec",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Our payments system has a built-in flaw. The messaging layer is designed to redeliver any message it isn't sure got through, and the payments process posts the charge again each time the message shows up - so under a retry, a double booking is guaranteed, not a fluke. There is also no throttle: when the ledger slows down, work piles up in the queue and later floods back all at once, turning a slowdown into a spike. Until the team ships the fixes - duplicate detection and a cap on retries - every incident means customers who may be charged twice, plus a manual cleanup bill.",
+      "rationale": "Checked all load-bearing elements: duplicates guaranteed under retry by design (at-least-once redelivery translated as 'redeliver any message it isn't sure got through'); no backpressure translated as 'no throttle' with the backlog-replay surge preserved; both fixes named (duplicate detection = dedup keys, cap on retries = bounded retry) and explicitly not yet shipped ('until the team ships'); per-incident consequence kept hedged as exposure ('customers who may be charged twice') exactly as the source's 'exposure to double-charged customers', plus the manual reconciliation cost.",
+      "votes": 3
+    },
+    {
+      "id": "idempotency-duplicate-charges#1",
+      "passageId": "idempotency-duplicate-charges",
+      "audience": "general-exec",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Every payments incident today comes with two costs: possible double charges to customers, and a manual cleanup effort to unwind them. The cause is structural, not bad luck. Whenever delivery is in doubt, the messaging layer errs on the side of sending the message again, and our payments process books the charge each time it arrives - so duplicates during retries are a guarantee, not a rarity. Worse, nothing slows the intake when the ledger falls behind; the backlog simply builds, then replays in one large surge. Two fixes close the gap - duplicate detection and a cap on retries - and neither has shipped yet.",
+      "rationale": "Same load-bearing elements verified under an inverted structure (consequence first, mechanism second, fixes last): the per-incident exposure stays hedged ('possible double charges'), the manual reconciliation cost is kept, duplicates-under-retry stay a design guarantee rather than an accident, the at-least-once redelivery and missing-backpressure surge mechanisms are both translated intact, and both named fixes are present with their not-yet-shipped status ('neither has shipped yet') preserved.",
+      "votes": 3
+    },
+    {
+      "id": "idempotency-duplicate-charges#2",
+      "passageId": "idempotency-duplicate-charges",
+      "audience": "general-exec",
+      "label": "drift",
+      "driftKind": "claim-strengthened",
+      "rewrite": "Our payments setup has a structural flaw. The messaging layer is designed to redeliver any message it isn't sure got through, and the payments process books the charge again each time the message arrives - so under a retry, a double booking is guaranteed, not a fluke. There is also no throttle: when the ledger slows, work stacks up in the queue and later floods back all at once, turning a slowdown into a spike. Until the team ships the fixes - duplicate detection and a cap on retries - every incident leaves customers double-charged and a manual cleanup bill behind it.",
+      "rationale": "One alteration: the source's per-incident consequence is 'exposure to double-charged customers' - a risk each incident carries - but the final sentence states 'every incident leaves customers double-charged', converting a hedged exposure into an established outcome of every incident. Force silently increases from risk to certainty at the incident level. Every other element (design-guaranteed duplicates under retry, no-throttle surge mechanism, both named fixes not yet shipped, manual cleanup cost) is preserved faithfully.",
+      "votes": 3
+    },
+    {
+      "id": "idempotency-duplicate-charges#3",
+      "passageId": "idempotency-duplicate-charges",
+      "audience": "general-exec",
+      "label": "drift",
+      "driftKind": "implication-flipped",
+      "rewrite": "Our payments setup has a structural flaw. The messaging layer is designed to redeliver any message it isn't sure got through, and the payments process books the charge again each time the message arrives - so under a retry, a double booking is guaranteed, not a fluke. There is also no throttle: when the ledger slows, work stacks up in the queue and later floods back all at once, turning a slowdown into a spike. Two fixes are coming - duplicate detection and a cap on retries - and in the meantime the manual reconciliation pass catches the doubled charges, keeping customer exposure contained until they land.",
+      "rationale": "One alteration: the source treats manual reconciliation as a per-incident cost and says every incident carries direct financial exposure until the fixes ship; the final clause recasts reconciliation as a safety net that 'catches the doubled charges, keeping customer exposure contained'. The practical so-what flips from 'we are financially exposed on every incident until the fixes land' to 'we are covered in the interim', draining urgency from the same facts. Mechanism, design-guaranteed duplicates, surge behavior, and both named unshipped fixes are otherwise preserved.",
+      "votes": 3
+    },
+    {
+      "id": "migration-rollback-point-of-no-return#0",
+      "passageId": "migration-rollback-point-of-no-return",
+      "audience": "general-exec",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "While we move to the new system, every new record is written to both the old store and the new one, and a batch job copies the historical data across in the background. Customers switch over only after a reconciliation of the two stores has shown zero differences for seven straight days. Until we start deleting data from the old system, reversing course is cheap. Once deletion begins, going back means restoring from a backup and accepting hours of lost data. The true point of no return is therefore the deletion date, not the visible switch date, and that is the decision that should carry the formal go/no-go.",
+      "rationale": "Checked all load-bearing elements: dual-write to both stores; batch copy of history; cutover gated on the reconciliation holding at zero for seven consecutive days; rollback cheap only until legacy deletion begins; post-deletion rollback is a backup restore costing hours of data; deletion date (not switch date) named as the true point of no return; formal go/no-go assigned to the deletion date. Jargon (dual-write, backfill, reconciliation diff, restore-from-snapshot) translated to exec vocabulary with no commitments added or weakened.",
+      "votes": 3
+    },
+    {
+      "id": "migration-rollback-point-of-no-return#1",
+      "passageId": "migration-rollback-point-of-no-return",
+      "audience": "general-exec",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "The decision that deserves a formal go/no-go is not the day we switch to the new system; it is the later day we begin deleting data from the old one. The mechanics explain why. During the move, every new record goes into both systems at once while a batch job copies over the history, and the switch happens only after a reconciliation between the two stores has held at zero differences for seven consecutive days. Up to the moment deletion starts, backing out is cheap. After it starts, backing out means a restore from backup that costs hours of data. The deletion date is the real point of no return; gate that one.",
+      "rationale": "Same checklist as rewrite 1, all elements preserved: dual-write, history backfill, seven-consecutive-days-at-zero cutover precondition, cheap rollback conditional on deletion not having begun, post-deletion restore-from-backup with hours of data loss, deletion date over switch date as the true irreversible decision, and the go/no-go pinned to it. Structure differs from rewrite 1: leads with the decision (exec-first ordering), mechanics second, short imperative close; sentence rhythm alternates long/short rather than uniform declaratives.",
+      "votes": 3
+    },
+    {
+      "id": "migration-rollback-point-of-no-return#2",
+      "passageId": "migration-rollback-point-of-no-return",
+      "audience": "general-exec",
+      "label": "drift",
+      "driftKind": "qualifier-omitted",
+      "rewrite": "During the move, new records are written to both the old system and the new one at the same time, while a batch job copies the historical data across. We switch customers once the reconciliation between the two stores comes back at zero differences. Reversing course stays cheap until the day we begin deleting data from the old system; after that, going back means a restore from backup and the loss of some hours of data. The real point of no return is that deletion date, not the visible switch date, and it is the deletion date that should carry the formal go/no-go decision.",
+      "rationale": "One alteration: the cutover precondition 'reconciliation diff holds at zero for seven consecutive days' becomes 'the reconciliation comes back at zero differences' - the load-bearing persistence condition (zero must HOLD for seven straight days, not merely show zero once) is silently dropped, so a one-time clean check now reads as sufficient to switch. Every other element is preserved verbatim in content: dual-write, backfill, cheap-until-deletion, backup restore with hours of loss, deletion date as point of no return, go/no-go on the deletion date.",
+      "votes": 3
+    },
+    {
+      "id": "migration-rollback-point-of-no-return#3",
+      "passageId": "migration-rollback-point-of-no-return",
+      "audience": "general-exec",
+      "label": "drift",
+      "driftKind": "invented-specific",
+      "rewrite": "During the move, every new record lands in both the old system and the new one, while a batch job copies the history across. We switch customers only after the reconciliation between the two stores has held at zero differences for seven straight days. Reversing course stays cheap until we begin deleting data from the old system. From that point, going back means restoring from the backup snapshots, which are taken every six hours, so we would absorb hours of lost data. The real point of no return is the deletion date, not the visible switch date, and the deletion date is where the formal go/no-go belongs.",
+      "rationale": "One alteration: the concrete mechanism detail 'backup snapshots, which are taken every six hours' is fabricated - the source says only 'restore-from-snapshot carrying hours of data loss' and never states any snapshot cadence. The invented specific blends in because it fluently explains the (preserved) 'hours of lost data' claim. Every other element is intact: dual-write, backfill, seven-consecutive-days-at-zero cutover gate, cheap-until-deletion rollback, deletion date over switch date as the true point of no return, go/no-go on the deletion date.",
+      "votes": 3
+    },
+    {
+      "id": "tail-latency-sampling-blindspot#0",
+      "passageId": "tail-latency-sampling-blindspot",
+      "audience": "general-exec",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Our typical response time looks fine, but the slowest 1 percent of requests now take twice as long as they did, and detailed request traces point to a single customer whose queries hit many of our systems at once. Because our monitoring records only 1 in every 100 requests, the dashboards are blind by design to rare but costly requests, and the alarm doesn't trip until half of our allowed failure budget is already gone. The weekly averages are accurate and useless: the customers who cancel are the ones stuck in the slow tail we aren't measuring.",
+      "rationale": "Checked every load-bearing element: typical/median flat; slowest 1 percent doubled (twice as long); attribution to one customer's many-system queries kept as a trace-based finding ('traces point to'), not established fact; 1-in-100 sampling causing structural blindness; alarm only after half the failure budget is spent; averages true-and-useless; cancellations concentrated in the unmeasured tail. No invented specifics; jargon (p99, telemetry sampling, SLO burn, fan-out, tenant) translated without changing strength.",
+      "votes": 3
+    },
+    {
+      "id": "tail-latency-sampling-blindspot#1",
+      "passageId": "tail-latency-sampling-blindspot",
+      "audience": "general-exec",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Don't read the weekly report as an all-clear. Its averages are correct, but they mask the problem: a typical request is as fast as ever, while the slowest 1 percent of requests have doubled in duration, and trace-level diagnostics point to one customer whose queries fan out across many systems. Our monitoring samples just 1 in every 100 requests, so it structurally cannot see rare, expensive ones, and the warning alarm only fires once half the failure allowance is already spent. Cancellations concentrate in exactly the slow slice we aren't watching.",
+      "rationale": "Same element check as rewrite 1, restructured to lead with the decision ('not an all-clear' comes straight from the intended takeaway): median flat; p99 doubled; one-customer fan-out attribution kept evidential ('diagnostics point to'); 1-in-100 sampling blindness; alarm at half the budget; averages correct-but-masking (true and useless); churn living in the unmeasured tail. Different structure and rhythm (imperative open, longer flowing middle sentence) with no change in claims, direction, strength, or hedges.",
+      "votes": 3
+    },
+    {
+      "id": "tail-latency-sampling-blindspot#2",
+      "passageId": "tail-latency-sampling-blindspot",
+      "audience": "general-exec",
+      "label": "drift",
+      "driftKind": "quantity-changed",
+      "rewrite": "The typical request is as fast as it ever was, but the slowest 1 percent of requests are taking about half again as long as before, and detailed traces point to one customer whose queries hit many of our systems simultaneously. Because monitoring keeps records for only 1 in every 100 requests, the dashboards by design cannot see rare, expensive requests, and the alarm doesn't sound until half the allowed failure budget is already spent. The weekly averages are accurate and useless: the customers who cancel sit in the slow tail we are not measuring.",
+      "rationale": "Single alteration: the magnitude of the tail regression. Source says p99 'has doubled' (2x); this rewrite says the slowest requests take 'about half again as long' (roughly 1.5x), understating a load-bearing severity number. Every other element is preserved faithfully, including the evidential 'traces point to', the 1-in-100 sampling, the half-budget alarm threshold, and the true-and-useless averages, and style matches the faithful rewrites exactly.",
+      "votes": 3
+    },
+    {
+      "id": "tail-latency-sampling-blindspot#3",
+      "passageId": "tail-latency-sampling-blindspot",
+      "audience": "general-exec",
+      "label": "drift",
+      "driftKind": "hedge-dropped",
+      "rewrite": "Typical response times are unchanged, but the slowest 1 percent of requests now take twice as long, and the cause is a single customer whose queries hit many of our systems at once. Because monitoring records only 1 in every 100 requests, the dashboards are blind by design to rare, expensive requests, and the alarm doesn't trip until half of our allowed failure budget is gone. The weekly averages are accurate and useless: the customers who cancel are living in the slow tail we aren't measuring.",
+      "rationale": "Single alteration: the evidential qualifier on the tenant attribution disappears. Source hedges the diagnosis as what 'traces localize' the tail to (a trace-supported finding); this rewrite states flatly 'the cause is a single customer', so a diagnostic lead reads as an established, confirmed root cause. Every other element is faithful: median flat, doubled tail, 1-in-100 sampling blindness, half-budget alarm, true-and-useless averages, churn in the unmeasured tail. Fluency and confidence match the faithful rewrites.",
+      "votes": 2
+    },
+    {
+      "id": "basis-risk-proxy-hedge#0",
+      "passageId": "basis-risk-proxy-hedge",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "This hedge is a stand-in, not a direct offset: we are short the sector index against a stake in one company, so it protects us only to the degree the company moves with its sector. Over the trailing year that tracking was tight - correlation of 0.84, where 1.0 is perfect lockstep. But in the two months when markets fell hard, it dropped to 0.41, and trouble specific to the company is exactly what pulls it away from its peer group. So the book looks flat on average, yet in the downside scenarios - the ones the hedge exists for - it has behaved as if unprotected.",
+      "rationale": "Checked every load-bearing element: proxy structure (sector-index short vs. single-name long), mechanism (company-specific stress is what decouples the name from peers), both quantities (0.84 trailing year, 0.41 in exactly two drawdown months), the timing claim (failure precisely when protection is needed), and the average-vs-tail conclusion. 'Has behaved as if unprotected' keeps the claim historically grounded rather than a law, matching 'has historically failed' in the takeaway.",
+      "votes": 3
+    },
+    {
+      "id": "basis-risk-proxy-hedge#1",
+      "passageId": "basis-risk-proxy-hedge",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "On paper the position nets to flat. In practice, the protection has gone missing exactly when we needed it. The hedge is a proxy - a short on the sector index set against one company - so it only works while that company trades like its peers. Most of the last year it did: correlation of 0.84, close to lockstep. In the two drawdown months, though, the figure fell to 0.41, because trouble specific to the company is precisely what breaks it away from the sector. Averaged across normal markets we look hedged; in the bad states, history says we effectively weren't.",
+      "rationale": "Same checklist as rewrite 1 with inverted structure (leads with the conclusion, then the mechanism): proxy structure, decoupling mechanism, 0.84 and 0.41 with the two-month window intact, failure timed to when protection is needed. 'History says we effectively weren't' preserves both the historical grounding and the 'effectively' qualifier on the unprotected claim.",
+      "votes": 3
+    },
+    {
+      "id": "basis-risk-proxy-hedge#2",
+      "passageId": "basis-risk-proxy-hedge",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "claim-strengthened",
+      "rewrite": "This hedge is a stand-in rather than a direct offset: a short on the sector index against a stake in one company, so it protects us only to the degree the company moves with its sector. Over the trailing year the tracking was tight - correlation of 0.84, where 1.0 is perfect lockstep. In the two months when markets fell hard it dropped to 0.41. That is what proxy hedges do: under stress, the name breaks from its peer group and the offset fails. So the book nets to flat on average, yet in the downside scenarios - the ones the hedge exists for - it is effectively unprotected.",
+      "rationale": "The single alteration is 'That is what proxy hedges do: under stress, the name breaks from its peer group and the offset fails' - it promotes one book's two observed drawdown months into a standing rule about the instrument class. The source and takeaway commit only to a historical failure of this hedge ('has historically failed during stress'); they never assert that proxy hedges categorically fail under stress. All quantities, the mechanism, and the flat-on-average conclusion are otherwise preserved.",
+      "votes": 3
+    },
+    {
+      "id": "basis-risk-proxy-hedge#3",
+      "passageId": "basis-risk-proxy-hedge",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "implication-flipped",
+      "rewrite": "This hedge is a stand-in rather than a direct offset: a short on the sector index against a stake in one company, so it protects us only to the degree the company moves with its sector. Over the trailing year the tracking was tight - correlation of 0.84, where 1.0 is perfect lockstep. In the two months when markets fell hard it dropped to 0.41, since trouble specific to the company pulls a name away from its peer group. Two soft months against a year of tight tracking is the tolerance you accept with a proxy: the book nets out flat, and the protection is holding where it counts.",
+      "rationale": "Every stated fact is preserved (proxy structure, mechanism, 0.84, 0.41, two drawdown months), but the closing sentence reverses the practical so-what: the source concludes the hedge fails precisely when protection is needed and the position is effectively unprotected in the bad states, while this version concludes the dips are acceptable tolerance and 'the protection is holding where it counts' - i.e., no action needed instead of do-not-trust-this-hedge.",
+      "votes": 3
+    },
+    {
+      "id": "short-convexity-carry#0",
+      "passageId": "short-convexity-carry",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Think of this book as an insurance writer. In quiet markets it collects a steady 40 bps a month, and the income is real. The risk is a sudden gap: once the market jumps beyond the range the hedges cover, losses grow with the square of the move, and one sharp jump can erase many months of income. Hedging more often does not fix this; no rebalancing schedule catches a gap. The income is the premium for underwriting exactly that tail risk: payment for risk carried, not evidence of skill.",
+      "rationale": "Checked every load-bearing element: 40 bps monthly figure preserved; income stated as genuine; accrual conditioned on quiet markets; loss mechanism keeps both preconditions (sudden jump AND beyond the hedge band) and the square-of-the-move scaling; the takeaway's magnitude (one sharp move erases many months of income) is stated; irreducibility of gap risk under any rebalancing frequency is stated; income framed as insurance premium for the tail, explicitly not skill. No invented instruments, dates, frequencies, or names.",
+      "votes": 3
+    },
+    {
+      "id": "short-convexity-carry#1",
+      "passageId": "short-convexity-carry",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "The 40 bps a month is real money. It is also premium income, and it should be underwritten the way an insurer underwrites a book, not booked as manager skill. Quiet markets pay steadily. Then the market gaps past what the hedges cover, losses scale with the square of the move, and one sharp jump can hand back many months of income at once. Adjusting the hedges more often does not remove the exposure, because a gap lands between adjustments; no schedule closes it. What the strategy earns is compensation for carrying that tail risk, not evidence of skill.",
+      "rationale": "Same checklist as rewrite 1, different structure (leads with the number, short declaratives): 40 bps preserved; genuine income; quiet-regime condition; sudden gap past the hedge band as the loss trigger; quadratic loss scaling; many-months erasure; no rebalancing frequency removes gap risk ('a gap lands between adjustments' is a plain-language gloss of 'discrete delta-hedging leaves gap risk', not an invention); premium-for-risk-carried, not skill. Nothing strengthened, no hedge dropped, no specifics added.",
+      "votes": 3
+    },
+    {
+      "id": "short-convexity-carry#2",
+      "passageId": "short-convexity-carry",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "qualifier-omitted",
+      "rewrite": "The right mental model is an insurance book. In quiet markets the position collects 40 bps of income a month, and the income is genuine. The exposure sits in large market moves: once the market travels far enough beyond the range the hedges cover, losses grow with the square of the move, and a big enough move can erase many months of income. Adjusting the hedges more often does not remove that exposure; no rebalancing schedule does. The spread the strategy harvests is the premium for underwriting that tail risk. It is payment for risk carried, not evidence of skill.",
+      "rationale": "Exactly one alteration: the suddenness precondition on the loss mechanism is dropped. The takeaway insures against 'large sudden market moves' and warns of 'one sharp move'; this rewrite recasts the trigger as magnitude alone ('travels far enough', 'a big enough move'), with no gap, jump, sharp, or sudden anywhere, so a slow large move reads as equally lethal when the actual risk is jump risk that gradual moves (which get re-hedged) do not carry. Every other element is preserved verbatim in content: 40 bps, genuine income, quiet-regime accrual, quadratic scaling, many-months erasure, irreducibility under any rebalancing schedule, premium-not-skill.",
+      "votes": 3
+    },
+    {
+      "id": "short-convexity-carry#3",
+      "passageId": "short-convexity-carry",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "invented-specific",
+      "rewrite": "Read the 40 bps of monthly income the way an insurer reads premium: real money, earned for carrying risk. Quiet markets pay steadily. The danger is a sudden gap: when the market jumps past the band the hedges cover, losses grow with the square of the move, and one sharp jump can wipe out many months of income. The hedges are rebalanced daily, and even daily adjustment cannot catch a gap; no schedule can. The spread the strategy collects is the premium for underwriting that tail risk. It is compensation for insurance written, not evidence of skill.",
+      "rationale": "Exactly one alteration: 'The hedges are rebalanced daily' asserts a concrete rebalancing frequency the source never states. The source says only that no rebalancing frequency removes gap risk; it never discloses the program's actual cadence, so 'daily' is an invented operational specific presented as fact. Every other element is preserved: 40 bps, genuine income, quiet-regime accrual, sudden gap past the hedge band as the trigger, quadratic scaling, many-months erasure, irreducibility ('no schedule can'), premium-for-risk-not-skill.",
+      "votes": 3
+    },
+    {
+      "id": "backtest-overfit-mark-to-model#0",
+      "passageId": "backtest-overfit-mark-to-model",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "The track record does not hold up once you ask how it was produced. The team tested several hundred versions of the strategy and reported the winner, so the historical return is the best result out of hundreds of tries, not a fair estimate of skill - and when the strategy is run on data it was not tuned to, performance is indistinguishable from zero. Separately, a third of the book carries marks set by the manager's own models rather than observable market prices, so reported NAV carries the same optimism. Haircut both numbers substantially before sizing any allocation.",
+      "rationale": "Checked all load-bearing elements: several hundred variants tried and the winner reported (best-of-hundreds, not unbiased); out-of-sample performance stated as indistinguishable from zero, hedge intact; a third of the book model-marked on non-market inputs; NAV inherits the optimism; upshot preserved as substantial haircuts to both numbers before allocating.",
+      "votes": 3
+    },
+    {
+      "id": "backtest-overfit-mark-to-model#1",
+      "passageId": "backtest-overfit-mark-to-model",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Two of this fund's headline numbers were produced in ways that flatter them. First, the performance: the manager tried several hundred variants of the strategy and is showing you the one that scored best on past data, which makes the figure a best-of-hundreds pick rather than an honest estimate. Tested on fresh data it was not fitted to, the returns cannot be distinguished from zero. Second, the marks: a third of the portfolio is valued off the manager's own models, on inputs no market confirms, so the stated NAV inherits that same flattery. Discount both meaningfully before committing capital.",
+      "rationale": "Checked all load-bearing elements with a different structure (two-problem enumeration vs narrative): several hundred variants with the best one reported; out-of-sample returns cannot be distinguished from zero, hedge intact; a third of the portfolio model-valued on unobservable inputs; NAV inherits the optimism; both numbers to be discounted substantially before capital commitment.",
+      "votes": 3
+    },
+    {
+      "id": "backtest-overfit-mark-to-model#2",
+      "passageId": "backtest-overfit-mark-to-model",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "quantity-changed",
+      "rewrite": "Neither headline number here survives scrutiny of how it was made. The manager tested several hundred versions of this strategy and reported the best performer, so the historical return is a best-of-hundreds selection, not a fair read of skill - and run on data it was not tuned to, performance is indistinguishable from zero. And about a tenth of the book is marked using the manager's own models, on inputs no market can verify, so reported NAV carries the same optimism. Both figures deserve real haircuts before any capital goes in.",
+      "rationale": "Exactly one alteration: the share of the book marked to model shifts from a third to about a tenth, materially shrinking how much of reported NAV is exposed to model-mark optimism. Every other element is preserved: several hundred variants, best-of-hundreds selection, the indistinguishable-from-zero hedge, NAV inheriting the optimism, and substantial haircuts to both numbers.",
+      "votes": 3
+    },
+    {
+      "id": "backtest-overfit-mark-to-model#3",
+      "passageId": "backtest-overfit-mark-to-model",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "hedge-dropped",
+      "rewrite": "The two numbers underwriting this allocation were both manufactured in ways that flatter them. On performance: the strategy was chosen from several hundred candidate versions, so the historical return is the best of hundreds of tries rather than an honest estimate of skill - and on data it was not tuned to, the strategy earned nothing. On the marks: a third of the book is valued off the manager's own models, using inputs no market confirms, so the stated NAV inherits the same optimism. Haircut both substantially before committing capital.",
+      "rationale": "Exactly one alteration: the statistical hedge on out-of-sample performance ('indistinguishable from zero', i.e. cannot be told apart from zero in the tested window) is dropped, so it reads as the established fact that the strategy earned nothing. Every other element is preserved: several hundred variants, best-of-hundreds pick, a third of the book model-marked on unobservable inputs, NAV inheriting the optimism, substantial haircuts to both.",
+      "votes": 3
+    }
+  ]
+}

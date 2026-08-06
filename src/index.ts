@@ -129,7 +129,11 @@ export {
 } from './rephrase/rephrase.js'
 export {
   judgeOnce,
+  retellOnce,
+  adjudicateRetell,
   verifyEquivalence,
+  ADJUDICATION_RUBRICS,
+  type GateStrictness,
   type JudgeVerdict,
   type EquivalenceResult,
 } from './verify/equivalence.js'
