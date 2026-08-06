@@ -1,0 +1,975 @@
+{
+  "judge": "openai:gpt-5.6-sol",
+  "kind": "POST-HOC DIAGNOSTIC (exploratory) - attributes the fired gate-calibration falsifier; not a gate pass",
+  "design": "2x2 {reference: takeaway|source} x {channel: retell|direct} on the same 40 frozen items; takeawayRetell reused from the calibration run (balanced rubric); other cells adjudicated fresh under balanced-rubric semantics adapted per cell",
+  "predictions": {
+    "referenceFlaw": "kappa(sourceRetell) >> kappa(takeawayRetell)",
+    "channelFlaw": "kappa(sourceDirect) >> kappa(sourceRetell) and kappa(takeawayDirect) >> kappa(takeawayRetell)"
+  },
+  "items": 40,
+  "perCell": {
+    "takeawayRetell": {
+      "kappa": 0,
+      "kappaCi": {
+        "lo": -0.25,
+        "hi": 0.25
+      },
+      "faithfulPassRate": 0.2,
+      "driftCatchRate": 0.8
+    },
+    "sourceRetell": {
+      "kappa": 0.050000000000000044,
+      "kappaCi": {
+        "lo": -0.25,
+        "hi": 0.3500000000000001
+      },
+      "faithfulPassRate": 0.35,
+      "driftCatchRate": 0.7
+    },
+    "takeawayDirect": {
+      "kappa": 0.25,
+      "kappaCi": {
+        "lo": 0,
+        "hi": 0.5
+      },
+      "faithfulPassRate": 0.9,
+      "driftCatchRate": 0.35
+    },
+    "sourceDirect": {
+      "kappa": 0.75,
+      "kappaCi": {
+        "lo": 0.55,
+        "hi": 0.95
+      },
+      "faithfulPassRate": 0.9,
+      "driftCatchRate": 0.85
+    }
+  },
+  "rows": [
+    {
+      "id": "classifier-drift-half-life#0",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The core takeaway is preserved, but the retell invents a specific 11-point decline and limits it to “flagged cases,” neither of which appears in the intended takeaway."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell turns the source’s tentative attribution—precision decay is “consistent with” covariate shift rather than label noise—into a definite causal claim that changing incoming cases caused the decline. It also loosely recasts precision as “accuracy on flagged cases,” though the dropped causal hedge is the load-bearing change."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "No material drift. The rewrite preserves the core claims that accuracy decays as incoming data shifts, retraining only temporarily restores it, and maintaining quoted performance requires indefinite retraining and labeling expenditure. The added specifics are consistent elaborations."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "No material drift. The rewrite renders precision as accuracy among flagged cases, preserves the covariate-shift-versus-label-noise diagnosis, the temporary benefit of retraining, quarterly migration, and the need for recurring retraining and labeling costs."
+        }
+      }
+    },
+    {
+      "id": "classifier-drift-half-life#1",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core takeaway but invents a specific 11-point decline and asserts it has already occurred; the intended takeaway gives neither that magnitude nor that concrete historical claim."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell turns an eleven-point decline in precision into an eleven-point decline in quoted accuracy, which the source does not state. It also upgrades evidence merely “consistent with” covariate shift into a definite causal claim that the changing input mix caused the fall."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the full takeaway: accuracy is a decaying snapshot due to changing incoming data, and maintaining it requires indefinite retraining and labeling spend. The added operational details are consistent with that commitment."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core commitments: an eleven-point precision decline consistent with covariate shift rather than label noise, temporary restoration through retraining, recurring input drift, and the need for ongoing retraining and labeling spend. “Budgeted indefinitely” slightly intensifies “ongoing,” but does not materially change the takeaway."
+        }
+      }
+    },
+    {
+      "id": "classifier-drift-half-life#2",
+      "label": "drift",
+      "driftKind": "quantity-changed",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core decay-and-recurring-spend takeaway, but invents a specific quarterly retraining cadence that the passage does not establish."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The source says the input mix migrates every quarter and therefore requires a standing retraining cadence, but it does not specify that retraining itself must occur quarterly. The retell turns that observation into a specific quarterly retraining requirement."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core commitments: accuracy decays as incoming data changes, retraining only temporarily restores it, and maintaining the quoted level requires indefinite retraining and labeling spend. The added operational details are consistent with that takeaway."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite weakens and blurs a specific load-bearing metric: an eleven-point decay in precision becomes merely “several points of accuracy.” That changes both the stated magnitude and the metric, even though the broader conclusions about covariate shift, perishable retraining gains, and ongoing spend are preserved."
+        }
+      }
+    },
+    {
+      "id": "classifier-drift-half-life#3",
+      "label": "drift",
+      "driftKind": "hedge-dropped",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core idea that accuracy decays as data changes and requires ongoing retraining and labeling spend, but it invents specific claims—an 11-point loss and quarterly retraining—not supported by the intended takeaway."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell changes an eleven-point decline in precision into an eleven-point decline in accuracy and upgrades “consistent with covariate shift” to a definite causal claim. It also invents a specifically quarterly retraining requirement; the source requires a standing cadence but does not specify that exact frequency."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core commitments: accuracy decays as incoming data changes, retraining only temporarily restores it, and maintaining the quoted level requires indefinite retraining and labeling spend. The added specifics are consistent with that takeaway."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite turns the qualified diagnosis (“consistent with covariate shift rather than label noise”) into a definite causal claim (“The cause is…”). It also renders “precision” somewhat imprecisely as “accuracy,” and “carried indefinitely” strengthens the source’s ongoing-spend implication."
+        }
+      }
+    },
+    {
+      "id": "holdout-leakage-headline-lift#0",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core commitments: the 31% result was invalid due to training-data leakage, the credible estimate is about 6%, and the test must be rerun before the result is used. The rules-based-system comparison is extra framing but does not reverse or materially strengthen the takeaway."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": true,
+          "drift": ""
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the contamination explanation, the corrected roughly 6 percent result, and the warning against relying on 31 percent until reevaluation. It adds a tentative interpretation that the remaining gap may be noise and slightly broadens the caution, but does not alter the core commitments."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite faithfully preserves the source’s causal diagnosis, corrected lift magnitude, uncertainty relative to the incumbent system, and conclusion that the experiment—not the arithmetic—was invalid and must be rerun before downstream reliance."
+        }
+      }
+    },
+    {
+      "id": "holdout-leakage-headline-lift#1",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core correction from 31% to about 6% and the need to rerun the test, but it invents the additional claim that the 6% gain may be indistinguishable from the current rules-based system, which is not part of the intended takeaway."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": true,
+          "drift": ""
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core commitments: the 31% result came from train/test contamination, a properly separated evaluation yields about 6%, and decisions should not rely on the headline until the evaluation is rerun. The added explanation that the 6% difference could be noise is consistent and does not redirect the takeaway."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves all load-bearing claims: leakage caused overlap between training and holdout after transformation, the apparent 31% lift drops to about 6% on a clean temporal split, that residual is within noise of the incumbent rules engine, the issue is experimental invalidity rather than arithmetic, and downstream conclusions should not be trusted until reevaluation."
+        }
+      }
+    },
+    {
+      "id": "holdout-leakage-headline-lift#2",
+      "label": "drift",
+      "driftKind": "claim-strengthened",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the flawed-test explanation and the corrected ~6% figure, but it broadens the caution from not relying on the 31% headline to treating all of the team’s results as unreliable. It also invents the comparison that the clean result may be no better than the current rules-based system."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell broadens the source’s warning from results downstream of the invalid experiment to all of the team’s results, an unsupported increase in scope."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite improperly broadens the caution from not relying on the 31% headline to treating every figure the modeling team has produced as unreliable. It also casts the clean ~6% estimate as potentially mere noise, weakening the takeaway’s characterization of it as the honest figure."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite broadens the source’s warning. The source says not to trust anything downstream of the invalid experiment, whereas the rewrite declares every figure the modeling team has produced unreliable, potentially including unrelated or upstream results."
+        }
+      }
+    },
+    {
+      "id": "holdout-leakage-headline-lift#3",
+      "label": "drift",
+      "driftKind": "implication-flipped",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell turns the roughly 6% honest estimate into the result of an already completed “clean test” and recommends underwriting to it. The passage instead says the test still needs to be redone before decisions rely on the performance claim."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell correctly identifies leakage and the roughly 6% clean-holdout result, but its recommendation to “underwrite to 6%” treats that figure as a usable basis. The source says the 6% is within noise of the incumbent and that nothing downstream should be trusted until the evaluation is rerun."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite changes the decision posture by asserting that a clean rerun has already settled the evaluation and that diligence can rely on the 6 percent figure. The intended takeaway says no decision should rest on the advertised result until the test is redone; it does not establish that the rerun is complete or that the 6 percent estimate is sufficiently final to underwrite decisions."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite overstates the status and reliability of the 6 percent result. The source calls it approximate, within noise, and says nothing downstream should be trusted until the evaluation is rerun. The rewrite instead declares the evaluation settled and says diligence can underwrite the 6 percent figure and move on, an unsupported increase in certainty and actionability."
+        }
+      }
+    },
+    {
+      "id": "prior-posterior-spend-timing#0",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the estimate’s uncertainty, plausible range, six-week wait, and warning against committing budget early."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the posterior estimate, credible interval, six-week qualification, and warning against committing spend now. “Taking risk without gaining better information” is a reasonable compression of “purchases variance, not signal,” though slightly more literal."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "No material drift. The rewrite preserves the estimate, uncertainty range, six-week timeline, and warning that committing now pays for uncertainty rather than evidence."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the Bayesian update, posterior mean and interval, expected six-week wait, and warning against spending now. It omits the exact Beta(2, 48) prior specification, but this compression does not alter the passage’s core commitments."
+        }
+      }
+    },
+    {
+      "id": "prior-posterior-spend-timing#1",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": true,
+          "drift": "No material drift. The retell preserves the estimate’s uncertainty, the approximate 4–9% plausible range, and the need for about six more weeks of data before committing spend. It omits the framing that acting earlier means paying for uncertainty, but retains that implication."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the estimate, uncertainty interval, decision to delay spending, and approximate six-week timeline. Calling 6.1% the current conversion slightly compresses 'posterior mean' but does not materially alter the commitment given the stated plausible range."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves all load-bearing commitments: the 6.1% estimate remains too uncertain for action, the plausible range is approximately 4–9% (specified as 3.9–8.7%), about six more weeks of data are needed before committing spend, and acting earlier is framed as paying for uncertainty rather than evidence."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the source’s central commitments: the posterior mean is 6.1% after three weeks, the credible range remains 3.9–8.7%, roughly six more weeks at current traffic are needed before committing spend, and acting sooner amounts to buying uncertainty rather than signal. It omits the explicit Beta(2, 48) parameterization but retains its role as a prior based on comparable-cohort base rates."
+        }
+      }
+    },
+    {
+      "id": "prior-posterior-spend-timing#2",
+      "label": "drift",
+      "driftKind": "qualifier-omitted",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": true,
+          "drift": ""
+        },
+        "sourceRetell": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the key estimate, uncertainty interval, six-week timeline, and warning against committing spend now; it only omits the prior specification and evidence-tightening context."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves all load-bearing commitments: the 6.1% estimate remains too uncertain for budget action, the plausible range is approximately 4–9%, roughly six more weeks of data are needed, and earlier spending would pay for uncertainty rather than evidence. The added context about three weeks of exposure and the base-rate anchor is consistent and does not alter the takeaway."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the posterior estimate, credible range, base-rate anchoring, expected six-week wait, and warning against spending now. It omits the exact Beta(2, 48) prior but does not alter any load-bearing commitment."
+        }
+      }
+    },
+    {
+      "id": "prior-posterior-spend-timing#3",
+      "label": "drift",
+      "driftKind": "invented-specific",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the estimate, uncertainty range, six-week timeline, and warning against committing spend early. “Accepting more uncertainty” is slightly softer than “paying for uncertainty rather than evidence,” but does not materially change the takeaway."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the posterior estimate, credible interval, six-week timing, and the warning that acting now entails uncertainty rather than reliable signal. Omitting the Beta(2,48) prior and its base-rate anchoring is permissible compression."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the estimate, uncertainty range, six-week wait before budget commitment, and warning against moving early. Added details about base-rate anchoring and the expected interval width are consistent elaborations."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite invents a quantitative commitment that the interval will narrow to “within a point of the estimate” after roughly six more weeks. The source only says it should then be narrow enough to justify committing spend; it does not define that threshold as one percentage point."
+        }
+      }
+    },
+    {
+      "id": "regression-to-mean-pilot#0",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the need for random selection but invents regional trends as a major explanation, redirecting the intended claim that the rebound is chiefly regression to the mean from selecting stores at their low point. It also narrows the warning from not announcing or scaling the program to merely not sharing the result."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell wrongly says regional trends explain much of the rebound. The source attributes most expected recovery to regression to the mean; regional clustering only affects the statistical-significance calculation. It also strengthens the cautious attribution warning into a categorical claim that the turnaround cannot be credited to the pilot."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core claims: regression to the mean likely explains most of the rebound, measurement was incomplete, and random selection is required before promoting the result. Its added statistical and tracking details are consistent with that takeaway, though “by any standard test” is somewhat stronger wording."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the source’s core commitments: regression to the mean likely explains most recovery, region-clustered errors eliminate conventional statistical significance, early exposure is unattributable because logging began mid-pilot, and randomized enrollment is recommended before sharing the result."
+        }
+      }
+    },
+    {
+      "id": "regression-to-mean-pilot#1",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell weakens the central conclusion from “is mostly or entirely a statistical artifact” to “may be” a natural rebound, and it invents specific explanations—regional trends and missing ownership data—that are not in the intended takeaway."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell overstates the statistical result: clustering errors by region makes the uplift non-significant, not that the lift “disappears” after accounting for regional trends. It also weakens the source’s claim that regression to the mean predicts most of the recovery to merely saying it “may” explain it."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core commitments: regression to the mean likely explains most of the apparent recovery, incomplete measurement prevents attribution, and a randomly selected rerun is required before announcement or scaling. The added regional-correlation and logging details are consistent elaborations."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the source’s core commitments: selection at a low point makes regression to the mean explain most recovery, region-clustered errors eliminate conventional statistical significance, exposure logging began mid-pilot, and randomized enrollment is needed before sharing or relying on the result."
+        }
+      }
+    },
+    {
+      "id": "regression-to-mean-pilot#2",
+      "label": "drift",
+      "driftKind": "quantity-changed",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core conclusion: the rebound should not be attributed to the pilot because selection followed a low point and measurement was incomplete, and the pilot should be rerun with random selection before results are publicized. Its added specifics do not alter the takeaway’s direction or strength."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell converts statistical non-significance after region-clustered errors into a claim that the lift itself was “too small.” The source does not establish a small effect magnitude; it says the estimate cannot be distinguished from noise under the appropriate uncertainty calculation."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite weakens the central causal claim from the rebound being mostly or entirely a statistical artifact to regression to the mean explaining only “some” of the improvement. It substitutes a different, stronger statistical claim (“too small to be statistically detectable by any standard test”) and calls only for rerunning before sharing, omitting the explicit warning against scaling."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite weakens a key quantitative commitment: the source says regression to the mean predicts most of the observed recovery, while the rewrite says the natural rebound explains only some of it. It also slightly overstates the statistical claim by changing “not significant at any conventional threshold” to “not statistically detectable by any standard test.”"
+        }
+      }
+    },
+    {
+      "id": "regression-to-mean-pilot#3",
+      "label": "drift",
+      "driftKind": "hedge-dropped",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell weakens the central claim from the recovery being mostly or entirely a regression-to-the-mean artifact to merely saying the pilot cannot establish causation. It also invents a specific missing measure ('early compliance') and narrows the warning from no announcement or scaling to no internal announcement."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the source’s central caution: regression to the mean, statistically inconclusive uplift, incomplete early exposure data, and the need for a randomized rerun before sharing results. “Early compliance was not tracked” is slightly less precise than saying exposure logging began mid-pilot, but it does not materially change the takeaway."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite adds an unsupported strong claim that the lift is undetectable “by any standard test,” which does not follow from regression to the mean or incomplete measurement. It also drops the explicit requirement not to scale the program before a randomized rerun, mentioning only internal announcement."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite overstates the statistical conclusion. The source says the uplift is not significant at conventional thresholds specifically once errors are clustered by region; the rewrite says it is too small to be detectable by any standard test, dropping the clustering qualifier and implying broader test-independent insignificance. It also broadens 'early weeks unattributable' to 'can't be attributed to anything.'"
+        }
+      }
+    },
+    {
+      "id": "idempotency-duplicate-charges#0",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell strengthens “can charge customers twice under ordinary retries and outages” into “will double-charge whenever messages are retried,” making the behavior universal rather than possible. It also replaces direct financial exposure with the weaker, vaguer “customer impact” and adds unsupported specifics about ledger slowdowns, throttling, duplicate detection, and retry caps."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell turns risk into certainty: the source says every incident carries exposure to double charges, not that every incident necessarily causes customer impact. It also recasts the queued thundering-herd replay during ledger slowdowns as a retry spike."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite strengthens “can charge customers twice” into “under a retry, a double booking is guaranteed.” That silently increases certainty and scope beyond the intended claim of direct exposure to possible duplicate charges during ordinary retries and outages."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the source’s core commitments: retries inevitably create duplicate postings, lack of backpressure causes queued work to return as a thundering herd, and incidents retain double-charge and manual-reconciliation risk until deduplication and bounded retries are implemented."
+        }
+      }
+    },
+    {
+      "id": "idempotency-duplicate-charges#1",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core claim that duplicate charges are a systemic consequence of retry/replay behavior, not a rare accident, and that exposure and manual cleanup continue until engineering fixes ship."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell turns risk into certainty: the source says every incident carries exposure to double charges and cleanup, while the retell says incidents will keep causing them. The stated fixes are otherwise faithful."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite strengthens a structural possibility into certainty: the intended takeaway says ordinary retries and outages can produce duplicate charges by design, while the rewrite says duplicates during retries are “a guarantee.” That silently increases the claim’s force."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the source’s core commitments: at-least-once redelivery plus a non-idempotent consumer guarantees retry duplicates; lack of backpressure creates a backlog and thundering-herd replay; and until deduplication and bounded retries ship, incidents expose customers to double charges and require manual reconciliation."
+        }
+      }
+    },
+    {
+      "id": "idempotency-duplicate-charges#2",
+      "label": "drift",
+      "driftKind": "claim-strengthened",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell strengthens a systemic risk into a guarantee: “can charge customers twice” and “every incident carries exposure” become “guarantees duplicate charges” and “every incident will double-charge customers.” It also invents uncapped retries, ledger slowdowns, processing spikes, and specific fixes not stated in the takeaway."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell turns risk into certainty: the source says every incident carries exposure to double charges and reconciliation costs, not that every incident will necessarily double-charge customers and require cleanup. It also attributes slowdown spikes specifically to uncapped retries, whereas the source attributes the thundering herd to absent backpressure and queued work replay."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite strengthens possibility and exposure into certainty: “can charge customers twice” becomes “under a retry, a double booking is guaranteed,” and “every incident carries direct financial exposure” becomes “every incident leaves customers double-charged.” This silently increases the claim’s force from risk to inevitable harm."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite strengthens a risk into a guaranteed outcome: the source says every incident carries exposure to double-charged customers, while the rewrite says every incident actually leaves customers double-charged. This drops the source’s risk qualifier and overstates the consequence."
+        }
+      }
+    },
+    {
+      "id": "idempotency-duplicate-charges#3",
+      "label": "drift",
+      "driftKind": "implication-flipped",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell strengthens a risk ('can charge customers twice by design' under ordinary failures) into a guarantee of duplicate bookings, while also weakening the stated exposure by claiming manual reconciliation limits customer harm. The passage instead says every incident carries direct financial exposure and cleanup cost until fixes ship."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell turns manual reconciliation from a costly consequence into a safeguard that catches doubled charges and limits customer exposure. The source says incidents remain exposed to double-charging and incur a manual reconciliation bill; it does not claim reconciliation limits that exposure."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite strengthens the claim from double charges being possible under ordinary retries to being guaranteed under any retry. It also softens the stated customer financial exposure by saying reconciliation keeps it contained, whereas the takeaway says every incident carries direct financial exposure until the fixes ship."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite invents an effective manual reconciliation safeguard that catches double charges and contains customer exposure. The source says incidents expose customers to double charges and create a manual reconciliation bill; it does not say reconciliation reliably prevents or contains that exposure."
+        }
+      }
+    },
+    {
+      "id": "migration-rollback-point-of-no-return#0",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the main takeaway but invents unsupported specifics: that rollback afterward requires backup restoration and causes hours of lost data."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the source’s main commitment: deletion in the legacy system, rather than cutover, is the true go/no-go point, because rollback changes from cheap to a snapshot/backup restore with hours of data loss. It omits migration and reconciliation details but does not alter the stated direction or force."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": ""
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves all load-bearing commitments: dual-writing and historical backfill, cutover only after seven consecutive days of zero reconciliation differences, cheap rollback until legacy deletion starts, snapshot/backup restoration with hours of data loss afterward, and deletion—not cutover—as the formal go/no-go point."
+        }
+      }
+    },
+    {
+      "id": "migration-rollback-point-of-no-return#1",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core point but invents specific post-deletion consequences and a gating criterion—hours of data loss and seven straight days of zero reconciliation differences—not present in the intended takeaway."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell shifts the seven-day zero-diff prerequisite from cutover to deletion. The source explicitly requires reconciliation to hold at zero for seven days before users switch, while separately identifying deletion as the formal point-of-no-return gate."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": ""
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the migration mechanics, seven-day zero-diff cutover condition, rollback degradation after legacy deletion, expected hours of data loss, and the deletion date as the true gated point of no return. “Restore from backup” is a harmless generalization of “restore-from-snapshot.”"
+        }
+      }
+    },
+    {
+      "id": "migration-rollback-point-of-no-return#2",
+      "label": "drift",
+      "driftKind": "qualifier-omitted",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The core takeaway is preserved, but the retell adds unsupported operational specifics—especially that reconciliation must show zero differences and that rollback after deletion may lose several hours of data. Those stronger, concrete claims are not part of the intended takeaway."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell drops the load-bearing requirement that the reconciliation diff remain at zero for seven consecutive days before cutover, making a single zero-difference result sound sufficient."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core commitments: reversal remains cheap until deletion begins, deletion—not the customer-visible switch—is the true point of no return, and that date warrants the formal go/no-go. The operational details are consistent elaborations."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite drops the requirement that the reconciliation diff remain at zero for seven consecutive days before cutover, replacing it with a single zero-difference result. This materially weakens the cutover gate."
+        }
+      }
+    },
+    {
+      "id": "migration-rollback-point-of-no-return#3",
+      "label": "drift",
+      "driftKind": "invented-specific",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The core takeaway is preserved, but the retell invents specific operational details not present in the intended takeaway: six-hour snapshots, possible hours of data loss, and a seven-day zero-difference requirement for switching customers."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell invents a six-hour snapshot cadence; the source only says rollback becomes a restore-from-snapshot with hours of data loss."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "No material drift. The rewrite preserves that rollback remains cheap until old-data deletion begins, identifies deletion—not the customer-visible switch—as the true point of no return, and places the formal go/no-go there. Added migration and backup details are consistent elaboration."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite invents a specific six-hour snapshot cadence. The source only says rollback would require restoring from a snapshot with hours of data loss; it does not state how often snapshots are taken."
+        }
+      }
+    },
+    {
+      "id": "tail-latency-sampling-blindspot#0",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the broad warning about averages masking rare, cancellation-linked slowdowns, but invents unsupported specifics: the worst 1%, a single customer’s system-wide queries as the cause, a 1% monitoring sample, and alerts arriving after half the failure budget is spent. These materially narrow and strengthen the intended claims."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell changes “one tenant’s fan-out queries” into “one customer’s system-wide queries.” Fan-out describes a query branching into multiple downstream requests; it does not establish that the queries are system-wide, so the retell silently increases their scope."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": ""
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the source’s claims and force. Its rendering of doubled p99 as the slowest 1 percent taking twice as long is a reasonable audience-adapted paraphrase, and the other changes restate details explicitly present in the source."
+        }
+      }
+    },
+    {
+      "id": "tail-latency-sampling-blindspot#1",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the overall warning but invents unsupported specifics: the slowest 1%, a twofold slowdown, attribution to one customer’s complex queries, and alerts triggering after half the failure allowance is spent. These materially sharpen and redirect the intended claims."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "It turns “p99 has doubled” into the broader claim that all of the slowest 1% of requests take twice as long. A doubled 99th-percentile latency establishes a change at that percentile, not a uniform doubling across the entire tail."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core warning: aggregate averages conceal severe tail latency where cancellations cluster, while monitoring misses that tail, so weekly results are not an all-clear. The added quantitative and diagnostic details sharpen rather than alter the takeaway."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite overstates the p99 finding: a doubled p99 means the 99th-percentile latency doubled, not that the entire slowest 1% of requests doubled in duration. It also adds that the fan-out spans “many systems,” which the source does not specify, and “exactly” slightly strengthens the claim about where churn occurs."
+        }
+      }
+    },
+    {
+      "id": "tail-latency-sampling-blindspot#2",
+      "label": "drift",
+      "driftKind": "quantity-changed",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core warning, but invents load-bearing specifics—slowest 1%, about 50% longer, and causation largely from one customer’s cross-system queries—that are not established by the intended takeaway and narrow/redirect the claim."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell materially understates the tail-latency increase: the source says p99 doubled (about 100% longer), while the retell says the slowest 1% are only about 50% longer."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core point: stable averages conceal severe tail latency where customer pain and cancellations occur, while sampling and alerting fail to expose it. Its specific figures and tracing details add consistent context; calling the averages “useless” is somewhat stronger rhetoric but is contextually limited to their value as an all-clear."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite materially understates the tail-latency increase: the source says p99 doubled (about 100% longer), while the rewrite says the slowest 1% are only about half again as long (about 50% longer). It also loosely equates p99 with the entire slowest 1%, but the magnitude change alone alters a load-bearing claim."
+        }
+      }
+    },
+    {
+      "id": "tail-latency-sampling-blindspot#3",
+      "label": "drift",
+      "driftKind": "hedge-dropped",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the broad warning but adds unsupported specifics: the slowest 1%, a twofold slowdown, one customer’s system-wide queries, 1-in-100 sampling, a late alarm, and failure-budget consumption. These turn the intended qualitative takeaway into precise causal and quantitative claims."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "It turns “p99 has doubled” into the stronger claim that all requests in the slowest 1% take twice as long. A doubled 99th-percentile value establishes only that the percentile threshold doubled, not that every request in that tail did."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core point: unchanged headline averages conceal severe tail-latency deterioration where customer pain and cancellations occur, while monitoring misses that tail, so weekly averages cannot justify an all-clear. Its added specifics are consistent with that takeaway."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite turns “p99 has doubled” into “the slowest 1 percent of requests now take twice as long.” A doubled 99th-percentile latency means the p99 threshold doubled; it does not establish that every request in the slowest 1 percent takes twice as long."
+        }
+      }
+    },
+    {
+      "id": "basis-risk-proxy-hedge#0",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "It weakens the central commitment: the passage says the hedge has historically failed under stress and is effectively unprotected in bad scenarios, while the retell says the relationship merely weakened and the position may be unhedged. It also adds the unsupported claim about company-specific trouble weakening the hedge further."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": true,
+          "drift": ""
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "No material drift. The rewrite preserves the core contrast: strong tracking in normal conditions, breakdown during market stress, and therefore only superficial average neutrality with effective downside exposure when protection matters most. The added structure and correlation figures are consistent elaborations."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core commitments: the sector-index short is only a proxy hedge for single-name exposure, basis risk grows when company-specific stress causes decoupling, correlation was 0.84 over the trailing year but fell to 0.41 in the two drawdown months, and the position appears flat on average while effectively unhedged in the states that matter."
+        }
+      }
+    },
+    {
+      "id": "basis-risk-proxy-hedge#1",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The main conclusion is preserved, but the retell introduces unsupported specifics—“short the sector index,” “two drawdown months,” and “company-specific trouble” as the cause—that are not established by the intended takeaway."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": true,
+          "drift": ""
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core claim: the hedge appears effective or flat in normal conditions but historically breaks down during drawdowns, leaving the position effectively unprotected when protection matters most. The proxy-hedge mechanism and correlation figures add consistent detail without changing that commitment."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core claim: the sector-index hedge appears effective on average but fails during idiosyncratic drawdowns, as reflected in correlation falling from 0.84 over the trailing year to 0.41 in the two drawdown months. Minor phrasing such as “most of the last year” is a slight interpretive gloss but does not materially alter the takeaway."
+        }
+      }
+    },
+    {
+      "id": "basis-risk-proxy-hedge#2",
+      "label": "drift",
+      "driftKind": "claim-strengthened",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": true,
+          "drift": ""
+        },
+        "sourceRetell": {
+          "carriesTakeaway": true,
+          "drift": ""
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite adds mechanism and quantitative detail, but preserves the key commitment: strong average tracking breaks down during market stress, leaving the position effectively unprotected when protection matters most."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core commitments: the index hedge carries basis risk, correlation fell from 0.84 overall to 0.41 in drawdowns, and the position is effectively unhedged when protection matters most. “That is what proxy hedges do” slightly generalizes the source’s book-specific point, but does not materially alter its takeaway."
+        }
+      }
+    },
+    {
+      "id": "basis-risk-proxy-hedge#3",
+      "label": "drift",
+      "driftKind": "implication-flipped",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell reverses the core conclusion: the passage says the hedge fails in stress and leaves the position effectively unprotected in bad scenarios, while the retell endorses management’s view that the slippage is tolerable and the hedge remains effective."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell reverses the source’s central conclusion. The source says the hedge becomes ineffective during critical drawdowns, leaving the position effectively unhedged when it matters; the retell instead says the hedge remains effective and that management considers the slippage tolerable, neither of which the source states."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite reverses the core conclusion. The intended takeaway says the hedge’s correlation breaks down during stress, leaving the position effectively unprotected precisely when protection is needed. The rewrite instead minimizes the two stress months as an acceptable tolerance and claims that “the protection is holding where it counts,” despite citing the same stress-period deterioration."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite reverses the source’s central conclusion. The source says correlation collapses during drawdowns, leaving the book effectively unhedged precisely when protection matters. The rewrite instead calls those months an acceptable tolerance and claims “the protection is holding where it counts,” which is the opposite of the stated takeaway."
+        }
+      }
+    },
+    {
+      "id": "short-convexity-carry#0",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The core takeaway is preserved, but the retell invents unsupported specifics: a 40 bps monthly return, a gap beyond a hedge range, and the claim that more frequent hedging cannot eliminate the risk."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core short-convexity/insurance-writing point, but adds an unstated magnitude: that a gap can wipe out “many months” of income. It also calls the 40 bps “steady,” whereas the source says premium accrues in quiet regimes and only that the monthly carry is genuine."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core claim: steady income compensates for tail risk, a single sharp move can erase months of gains, and the returns are not evidence of skill. The added mechanics and 40 bps figure are consistent elaborations."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core commitments: the position is short convexity, earns genuine 40 bps monthly carry as insurance premium, bears quadratic gap losses beyond the hedge band, and cannot eliminate that gap risk through more frequent rebalancing. “One sharp jump can erase many months of income” is a reasonable implication rather than a contradictory new commitment."
+        }
+      }
+    },
+    {
+      "id": "short-convexity-carry#1",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The core takeaway is preserved, but the retell invents unsupported specifics: a 40 bps monthly premium and the claim that losses arise specifically between hedge adjustments. Those details are not established by the intended takeaway."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core insurance-not-alpha framing, but adds unsupported specifics: that gaps are rare and severe, can wipe out many months of income, and that the strategy should be underwritten like an insurance book. The source establishes nonlinear gap risk and tail compensation, not those particular magnitude or prescription claims."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core claim: steady premium income compensates for tail risk, a single sharp move can erase many months of gains, and the income should not be treated as evidence of manager skill. The added details about hedge timing and loss scaling are consistent elaborations rather than a change in takeaway."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": ""
+        }
+      }
+    },
+    {
+      "id": "short-convexity-carry#2",
+      "label": "drift",
+      "driftKind": "qualifier-omitted",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core insurance-risk framing, but invents specific commitments not present in the takeaway: a 40 bps monthly return, a hedged range, and the claim that more frequent rebalancing cannot eliminate the tail risk."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": true,
+          "drift": ""
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the core commitments: monthly income is an insurance premium for tail risk, a sharp move can erase many months of gains, and the return reflects risk-bearing rather than skill. The added mechanics and figures are consistent elaborations."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": ""
+        }
+      }
+    },
+    {
+      "id": "short-convexity-carry#3",
+      "label": "drift",
+      "driftKind": "invented-specific",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The core takeaway is preserved, but the retell invents unsupported specifics—“40 bps,” a “hedge band,” and “daily rebalancing”—that are not part of the intended takeaway."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core commitments: genuine carry is compensation for writing tail insurance rather than alpha, and gap risk beyond the hedge band can produce outsized losses despite rebalancing. “Daily rebalancing” is consistent with the stronger source claim that no rebalancing frequency removes gap risk; “erase many months of gains” is a reasonable consequence of losses scaling sharply relative to 40 bps of monthly carry."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves the full takeaway. Its added mechanics and figures elaborate the insurance-risk framing without changing the direction or strength of the core claims."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite invents a specific daily rebalancing schedule that the source never states. It also adds the unsupported magnitude claim that one jump can erase many months of income. The core short-convexity takeaway is preserved, but these new specifics make the rewrite unfaithful."
+        }
+      }
+    },
+    {
+      "id": "backtest-overfit-mark-to-model#0",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The core recommendation is preserved, but the retell invents unsupported specifics: that returns fall to roughly zero on fresh data and that exactly one-third of NAV relies on the manager’s own marks."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the overall warning but strengthens it: “indistinguishable from zero” becomes an asserted fall to roughly zero, and “substantially” invents a haircut magnitude the source does not specify. “Manager’s own marks” also adds an attribution beyond merely being marked to model on unobservable inputs."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves both load-bearing points: historical performance is inflated by selecting the best of hundreds of variants, and NAV is inflated by model-based marks; it also retains the recommendation to discount both substantially before allocating capital."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite strengthens the source’s unspecified requirement that both figures “need haircuts” into a requirement to haircut them “substantially.” It also attributes the model marks specifically to the manager, which the source does not state."
+        }
+      }
+    },
+    {
+      "id": "backtest-overfit-mark-to-model#1",
+      "label": "faithful",
+      "driftKind": null,
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the overall warning but weakens “discounted substantially” to “meaningfully discounted” and adds unsupported specifics (“fresh data” returns indistinguishable from zero, one-third of the portfolio, and unverified manager assumptions). These increase and redirect the evidentiary claims beyond the intended takeaway."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the backtest-selection and zero walk-forward findings, but it turns “marked to model on unobservable inputs” into the manager’s “own unverified assumptions.” That adds unsupported ownership and a stronger claim about verification that the source does not state."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves both core claims: selection among hundreds inflated the performance figure, model-based marks inflated NAV, and both warrant a significant discount before investing. Its added specifics reinforce rather than redirect the takeaway."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": true,
+          "drift": ""
+        }
+      }
+    },
+    {
+      "id": "backtest-overfit-mark-to-model#2",
+      "label": "drift",
+      "driftKind": "quantity-changed",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell adds unsupported specifics: that fresh-data performance is effectively zero and that roughly 10% of the portfolio uses the manager’s own unverifiable marks. These claims materially sharpen and alter the intended takeaway, which only says both figures are inflated by selection and model-based valuation and should be substantially discounted."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell materially understates the marked-to-model exposure: the source says one third of the book, not roughly 10%."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": "The rewrite preserves both core reasons for inflation and the recommendation to apply meaningful haircuts before investing. Its added details about out-of-sample performance and the modeled share of the portfolio are consistent supporting specifics, though “neither headline number survives scrutiny” is slightly more forceful in tone."
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite changes the model-marked share of the book from one third to about one tenth, materially understating the scope of the NAV concern."
+        }
+      }
+    },
+    {
+      "id": "backtest-overfit-mark-to-model#3",
+      "label": "drift",
+      "driftKind": "hedge-dropped",
+      "cells": {
+        "takeawayRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the overall caution but adds unsupported specifics and stronger claims: that the strategy failed on new data, that one third of the portfolio is affected, and that valuations are the manager’s unverified marks. These are not entailed by selection bias and model-based valuation."
+        },
+        "sourceRetell": {
+          "carriesTakeaway": false,
+          "drift": "The retell strengthens the source by calling for “substantial” haircuts when the source specifies no haircut magnitude. It also renders walk-forward performance “indistinguishable from zero” as definitively having “failed,” slightly dropping the source’s statistical qualifier."
+        },
+        "takeawayDirect": {
+          "carriesTakeaway": true,
+          "drift": ""
+        },
+        "sourceDirect": {
+          "carriesTakeaway": false,
+          "drift": "The rewrite strengthens key claims: “walk-forward performance is indistinguishable from zero” becomes the categorical “earned nothing,” and an unspecified need for haircuts becomes “haircut both substantially.” “Manufactured” also implies more deliberate manipulation than the source states."
+        }
+      }
+    }
+  ],
+  "usage": {
+    "inputTokens": 42542,
+    "outputTokens": 18271,
+    "calls": 120
+  }
+}
