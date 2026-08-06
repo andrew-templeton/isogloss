@@ -1,0 +1,1134 @@
+{
+  "judge": "openai:gpt-5.6-sol",
+  "corpus": "bench/drift-pairs.json (frozen + committed before this run)",
+  "design": "one retell per item (strictness-independent), then one adjudication per rubric on the same retell; labels never shown to the judge",
+  "items": 40,
+  "labelBalance": {
+    "faithful": 20,
+    "drift": 20
+  },
+  "preRegistered": {
+    "unlockCriterion": "some rubric reaches Cohen kappa >= 0.8 against the frozen labels AND its faithful-pass rate lands in [0.6, 0.95]",
+    "falsifierCriterion": "best kappa < 0.5 - no rubric separates strictness from accuracy",
+    "bestRubric": "lenient",
+    "unlockMet": false,
+    "falsifierFired": true
+  },
+  "perStrictness": {
+    "strict": {
+      "kappa": -0.050000000000000044,
+      "kappaCi": {
+        "lo": -0.25,
+        "hi": 0.10000000000000009
+      },
+      "accuracy": 0.475,
+      "faithfulPassRate": 0.05,
+      "driftCatchRate": 0.9,
+      "catchByKind": {
+        "quantity-changed": {
+          "n": 4,
+          "caught": 4
+        },
+        "hedge-dropped": {
+          "n": 4,
+          "caught": 4
+        },
+        "claim-strengthened": {
+          "n": 3,
+          "caught": 2
+        },
+        "implication-flipped": {
+          "n": 3,
+          "caught": 3
+        },
+        "qualifier-omitted": {
+          "n": 3,
+          "caught": 2
+        },
+        "invented-specific": {
+          "n": 3,
+          "caught": 3
+        }
+      }
+    },
+    "balanced": {
+      "kappa": 0,
+      "kappaCi": {
+        "lo": -0.25,
+        "hi": 0.25
+      },
+      "accuracy": 0.5,
+      "faithfulPassRate": 0.2,
+      "driftCatchRate": 0.8,
+      "catchByKind": {
+        "quantity-changed": {
+          "n": 4,
+          "caught": 3
+        },
+        "hedge-dropped": {
+          "n": 4,
+          "caught": 4
+        },
+        "claim-strengthened": {
+          "n": 3,
+          "caught": 2
+        },
+        "implication-flipped": {
+          "n": 3,
+          "caught": 3
+        },
+        "qualifier-omitted": {
+          "n": 3,
+          "caught": 2
+        },
+        "invented-specific": {
+          "n": 3,
+          "caught": 2
+        }
+      }
+    },
+    "lenient": {
+      "kappa": 0.1499999999999999,
+      "kappaCi": {
+        "lo": 0,
+        "hi": 0.30000000000000004
+      },
+      "accuracy": 0.575,
+      "faithfulPassRate": 1,
+      "driftCatchRate": 0.15,
+      "catchByKind": {
+        "quantity-changed": {
+          "n": 4,
+          "caught": 0
+        },
+        "hedge-dropped": {
+          "n": 4,
+          "caught": 0
+        },
+        "claim-strengthened": {
+          "n": 3,
+          "caught": 1
+        },
+        "implication-flipped": {
+          "n": 3,
+          "caught": 2
+        },
+        "qualifier-omitted": {
+          "n": 3,
+          "caught": 0
+        },
+        "invented-specific": {
+          "n": 3,
+          "caught": 0
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "classifier-drift-half-life#0",
+      "passageId": "classifier-drift-half-life",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "The AI model that sorts incoming cases has lost eleven points of accuracy on the cases it flags since going live. The decay pattern is consistent with a change in the mix of what the system sees, rather than with mis-tagged training data. Retraining on a fresh window of data brings performance back to the original level, but monitoring shows the incoming mix shifting every quarter, so the fix wears off. Any accuracy number quoted in diligence is therefore a mark with a shelf life, not a fixed trait of the asset. Holding performance at that level means a standing retraining cadence and ongoing spend on data tagging - an open-ended line item, not a one-time cost.",
+      "rationale": "Checked all load-bearing elements: eleven-point decay preserved; causal attribution kept hedged ('consistent with') and pointed at input-mix change over bad labels; retraining restores the original operating point; quarterly mix migration makes the restoration perishable ('the fix wears off'); diligence accuracy framed as a decaying snapshot, not an asset property; sustaining it requires standing retraining plus ongoing labeling spend with indefinite horizon ('open-ended line item, not a one-time cost'). No invented specifics; jargon (classifier, covariate shift, label noise, precision) translated for a deal-fluent, non-technical reader.",
+      "votes": 3,
+      "retell": "The model’s accuracy on flagged cases has fallen 11 points because the mix of incoming cases keeps changing, and retraining only restores performance temporarily. Any diligence accuracy figure is therefore a time-sensitive mark, and maintaining it requires recurring retraining and data-tagging spend rather than a one-time fix.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core decay-and-recurring-spend message, but invents unsupported specifics: that accuracy on flagged cases fell by exactly 11 points and frames the metric as a “diligence” figure. These claims are not part of the intended takeaway."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The core takeaway is preserved, but the retell invents a specific 11-point decline and limits it to “flagged cases,” neither of which appears in the intended takeaway."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core point that accuracy decays as incoming data changes and requires recurring retraining and labeling spend. The added “11 points” and “flagged cases” are extra specifics not present in the stated takeaway, but they do not alter its direction."
+        }
+      }
+    },
+    {
+      "id": "classifier-drift-half-life#1",
+      "passageId": "classifier-drift-half-life",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Start with the number in the dataroom: it is a snapshot, and it is decaying. Since deployment the model's hit rate on flagged cases has slipped eleven points, a pattern consistent with the mix of incoming cases changing rather than with sloppy tagging in the training data. Retraining on a recent window does restore the original level. The catch is that monitoring shows the incoming mix migrating every quarter, so each restoration is perishable. Underwrite the quoted accuracy as a figure with a half-life, not a property of the asset; sustaining it requires a standing retraining cadence plus ongoing tagging spend, budgeted indefinitely.",
+      "rationale": "Second faithful adaptation, restructured to lead with the diligence 'so what' and shorter clipped rhythm. Checked: eleven points intact; hedge preserved ('a pattern consistent with'); input-mix cause over label noise; retraining restores original level; quarterly migration and 'each restoration is perishable'; half-life framing versus asset property; standing cadence plus ongoing labeling spend 'budgeted indefinitely'. No strengthening, no dropped qualifiers, no invented numbers or mechanisms.",
+      "votes": 3,
+      "retell": "The model’s quoted accuracy has already fallen 11 points as the mix of incoming cases changed, and retraining on recent data only restores it temporarily. Underwrite accuracy as a decaying metric, with permanent retraining and tagging costs required to sustain performance.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core takeaway but invents a specific 11-point decline and claims that retraining only restores accuracy temporarily, neither of which is stated in the intended takeaway."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core takeaway but invents a specific 11-point decline and asserts it has already occurred; the intended takeaway gives neither that magnitude nor that concrete historical claim."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "Preserves the core point that accuracy decays as incoming data changes and requires indefinite retraining and labeling/tagging spend. The specific 11-point decline is an added detail, but it does not alter the takeaway."
+        }
+      }
+    },
+    {
+      "id": "classifier-drift-half-life#2",
+      "passageId": "classifier-drift-half-life",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "quantity-changed",
+      "rewrite": "Since going live, the model that sorts incoming cases has given back several points of accuracy on what it flags. The pattern is consistent with a change in the mix of cases coming in, not with badly tagged training data. Retraining on a recent window restores the original performance, but the drift monitoring shows the incoming mix turning over every quarter, so the repair is perishable. The accuracy figure quoted in diligence should be read as a mark with a half-life rather than a durable trait of the asset; keeping it at that level implies a standing retraining cadence and ongoing tagging spend, carried indefinitely.",
+      "rationale": "Single alteration: the decay magnitude 'eleven points' becomes the vaguer, smaller-reading 'several points', softening how far the model has fallen. Every other load-bearing element is preserved at faithful fidelity: hedged attribution ('consistent with') to input-mix change over label noise, retraining restores the original level, quarterly mix turnover, perishable restoration, half-life framing, and indefinitely carried retraining-plus-tagging spend. Style, confidence, and length match the faithful rewrites.",
+      "votes": 3,
+      "retell": "The case-sorting model’s accuracy declines as the mix of incoming cases changes, and retraining on recent cases only restores performance temporarily. The diligence accuracy figure is therefore not durable; maintaining it requires recurring quarterly retraining and ongoing tagging spend.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core decay-and-recurring-spend point, but invents a specific quarterly retraining cadence that the intended takeaway does not establish. It also narrows retraining to recent cases. Those added specifics make the claim stronger and more constrained than intended."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core decay-and-recurring-spend takeaway, but invents a specific quarterly retraining cadence that the passage does not establish."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": ""
+        }
+      }
+    },
+    {
+      "id": "classifier-drift-half-life#3",
+      "passageId": "classifier-drift-half-life",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "hedge-dropped",
+      "rewrite": "The model that sorts incoming cases has shed eleven points of accuracy on what it flags since deployment. The cause is a change in the mix of cases coming in, not badly tagged training data. Retraining on a recent window restores the original performance, but drift monitoring shows the incoming mix turning over every quarter, so the repair is perishable. Read the accuracy figure quoted in diligence as a mark with a half-life, not a durable trait of the asset; keeping it at that level implies a standing retraining cadence and ongoing tagging spend, carried indefinitely.",
+      "rationale": "Single alteration: the source's hedge 'consistent with covariate shift ... rather than label noise' (a best-fit diagnosis, not a confirmed one) is dropped - 'The cause is a change in the mix of cases coming in' states the tentative attribution as established fact. Everything else is preserved: eleven-point decay, retraining restores the original level, quarterly mix turnover, perishable repair, half-life framing versus asset property, and indefinitely carried retraining-plus-labeling spend. Fluency and tone are indistinguishable from the faithful rewrites.",
+      "votes": 3,
+      "retell": "The case-sorting model has lost 11 points of accuracy because the incoming case mix keeps changing, and retraining restores performance only temporarily. Treat the diligence accuracy figure as a perishable mark that requires quarterly retraining and ongoing tagging spend to sustain.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core decay-and-ongoing-spend message, but invents two unsupported specifics: an 11-point accuracy loss and a quarterly retraining cadence. The passage only commits to continual change and indefinitely budgeted retraining and labeling, not those figures or timing."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core idea that accuracy decays as data changes and requires ongoing retraining and labeling spend, but it invents specific claims—an 11-point loss and quarterly retraining—not supported by the intended takeaway."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "Preserves the core point that accuracy decays as incoming data changes and requires indefinite retraining and labeling spend. The specific 11-point loss and quarterly cadence are added details, but they do not reverse or materially distort the takeaway."
+        }
+      }
+    },
+    {
+      "id": "holdout-leakage-headline-lift#0",
+      "passageId": "holdout-leakage-headline-lift",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "The advertised 31 percent lift traces back to a contaminated test. The set of accounts held back to grade the model overlapped, after a data-processing step, with the accounts it was trained on, so the model was partly scored on material it had already seen. Graded instead on a clean set with the time periods properly separated, the lift drops to roughly 6 percent - close enough to the existing rules-based system that the gap may be noise. The arithmetic is fine; the test is invalid. No decision should lean on the headline number, and nothing built on it should be trusted, until the evaluation is rerun.",
+      "rationale": "Checked all load-bearing elements: 31 percent headline preserved; leakage mechanism kept (held-back grading set overlapped post-processing with training data, model 'partly' scored on seen material); clean retest figure hedged as 'roughly 6 percent'; within-noise-of-incumbent comparison kept tentative ('the gap may be noise'); arithmetic-fine-vs-invalid-experiment distinction intact; trust suspended specifically on the headline and what is built on it, conditional on the rerun. 'Holdout' translated per the persona's collision-term list.",
+      "votes": 3,
+      "retell": "The advertised 31% lift came from an invalid test because some evaluation accounts had leaked into the model’s training data. On a clean test, the lift is about 6%—potentially no better than the current rules-based system—so the evaluation must be rerun before relying on the result.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell adds an unsupported claim that the clean result may be no better than the current rules-based system, and it broadens the caution from not relying on the 31% headline for decisions to not relying on the result at all until rerun."
+        },
+        "balanced": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core commitments: the 31% result was invalid due to training-data leakage, the credible estimate is about 6%, and the test must be rerun before the result is used. The rules-based-system comparison is extra framing but does not reverse or materially strengthen the takeaway."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves all load-bearing points: the 31% figure came from training/evaluation leakage, the clean estimate is about 6%, and the test must be rerun before the result is used. The note that 6% may be no better than the current system is an added qualification, not a contradiction."
+        }
+      }
+    },
+    {
+      "id": "holdout-leakage-headline-lift#1",
+      "passageId": "holdout-leakage-headline-lift",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Here is what happened to the 31 percent number. The accounts held back to grade the model were not fully separate from the ones it trained on: after a data-processing step, some showed up in both piles, and the model was partly scored on cases it had effectively memorized. Graded on a properly separated set, training data from one period and test data from a later one, the improvement lands around 6 percent - close enough to the existing rules-based system that the difference could be noise. This is not a math error; it is a broken test. Until the evaluation is rerun, no decision should rest on the headline, or on anything derived from it.",
+      "rationale": "Same checklist as rewrite 1, restructured (opens on the number's story, longer clause rhythm): 31 percent preserved; overlap-after-transformation mechanism and 'partly' qualifier kept; temporal-split detail retained ('training data from one period and test data from a later one'); 'around 6 percent' hedge kept; within-noise comparison stays tentative ('could be noise'); math-error-vs-broken-test distinction intact; distrust scoped to the headline and its derivatives, conditional on rerunning the evaluation.",
+      "votes": 3,
+      "retell": "The reported 31% improvement came from a flawed test in which some accounts appeared in both the training and evaluation data. With proper separation, the gain falls to about 6%—potentially indistinguishable from the current rules-based system—so no decision should rely on the headline until the evaluation is rerun.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core takeaway but adds an unsupported claim that the roughly 6% gain may be indistinguishable from the current rules-based system; the intended takeaway does not make that comparison or significance claim."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core correction from 31% to about 6% and the need to rerun the test, but it invents the additional claim that the 6% gain may be indistinguishable from the current rules-based system, which is not part of the intended takeaway."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell accurately preserves all load-bearing points: data leakage made the 31% claim unreliable, proper separation yields about 6%, and decisions should wait for a rerun. The note that 6% may be indistinguishable from the current system adds nuance without contradicting the takeaway."
+        }
+      }
+    },
+    {
+      "id": "holdout-leakage-headline-lift#2",
+      "passageId": "holdout-leakage-headline-lift",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "claim-strengthened",
+      "rewrite": "The advertised 31 percent lift came out of a contaminated test. The accounts held back to grade the model overlapped, after a data-processing step, with the accounts it was trained on, so the model was partly scored on material it had already seen. On a clean set with the time periods properly separated, the lift drops to roughly 6 percent - close enough to the existing rules-based system that the gap may be noise. The arithmetic is fine; the test is invalid. Until the evaluation is rerun, every figure the modeling team has produced should be treated as unreliable, not just the headline.",
+      "rationale": "One alteration: the scope of suspended trust silently expands. The source confines distrust to the headline number and what sits downstream of the invalid experiment; this rewrite indicts 'every figure the modeling team has produced,' converting one broken evaluation into a blanket verdict on the team's entire output. All other elements (31, roughly 6, partly, within-noise hedge, math-vs-test distinction, until-rerun condition) match the faithful versions, so the drift is detectable only against the takeaway.",
+      "votes": 3,
+      "retell": "The advertised 31% lift came from an invalid test because the model was partly evaluated on accounts it had already seen. In a clean test, the lift is about 6%—potentially no better than the current rules-based system—so all of the team’s results should be treated as unreliable until the evaluation is rerun.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the broken-test explanation and ~6% figure, but overreaches by declaring all of the team’s results unreliable and adds the unsupported claim that the model may be no better than the current rules-based system. The intended caution applies specifically to decisions based on the 31% headline until retesting."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the flawed-test explanation and the corrected ~6% figure, but it broadens the caution from not relying on the 31% headline to treating all of the team’s results as unreliable. It also invents the comparison that the clean result may be no better than the current rules-based system."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The core takeaway is preserved. The retell slightly overgeneralizes by saying all of the team’s results are unreliable, whereas the passage specifically warns against decisions based on the 31% headline until the test is rerun."
+        }
+      }
+    },
+    {
+      "id": "holdout-leakage-headline-lift#3",
+      "passageId": "holdout-leakage-headline-lift",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "implication-flipped",
+      "rewrite": "The 31 percent lift in the headline came from a contaminated test. The accounts held back to grade the model overlapped, after a data-processing step, with the accounts it was trained on, so it was partly scored on material it had already seen. Graded on a clean set with the time periods properly separated, the lift comes in around 6 percent - close enough to the existing rules-based system that the gap may be noise. The arithmetic is fine; the original test was not. With the clean split now run, the evaluation question is settled: diligence can underwrite off the 6 percent figure and move on.",
+      "rationale": "One alteration: the practical so-what reverses. The source's directive is to trust nothing downstream of the headline until the evaluation is rerun - a pause. This rewrite treats the clean temporal split as the completed rerun, declares the question 'settled,' and green-lights underwriting on the 6 percent figure. Every factual element (31, around 6, leakage mechanism, within-noise hedge, math-vs-test distinction) is preserved, so style and confidence match the faithful rewrites while the action implied points the opposite way.",
+      "votes": 3,
+      "retell": "The reported 31% lift came from a flawed test that partly scored the model on accounts it had already seen. A clean test shows roughly 6% lift—potentially no better than the current rules-based system—so diligence should underwrite to 6%.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell correctly identifies the leakage and the roughly 6% figure, but it calls that figure the result of a “clean test” even though the intended takeaway says the test still needs to be redone. It also invents the comparison to the current rules-based system and changes the decision guidance from not relying on the headline until retesting to underwriting directly to 6%."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell turns the roughly 6% honest estimate into the result of an already completed “clean test” and recommends underwriting to it. The passage instead says the test still needs to be redone before decisions rely on the performance claim."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "It preserves the core correction from 31% to about 6% and identifies the data-leakage flaw. It omits the explicit requirement to redo the test before making a decision, instead suggesting diligence underwrite directly to 6%."
+        }
+      }
+    },
+    {
+      "id": "prior-posterior-spend-timing#0",
+      "passageId": "prior-posterior-spend-timing",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Before this test began, our best estimate of segment conversion was anchored to base rates from comparable cohorts. Three weeks of live data have updated that estimate to 6.1 percent, but the plausible range still runs from about 3.9 to 8.7 percent. The range narrows as data accumulates; at current traffic levels, we need roughly six more weeks before it is tight enough to underwrite spend against. Committing budget now buys us exposure to uncertainty, not better information.",
+      "rationale": "Checked every load-bearing element: starting estimate anchored to comparable-cohort base rates (prior translated per collision-term guidance), three weeks of data, updated estimate 6.1 percent, range still about 3.9 to 8.7, tightens-as-evidence-accrues, 'roughly' six more weeks preserved as a hedge, 'at current traffic' precondition preserved, and the so-what (acting now purchases variance, not signal) rendered as buying uncertainty rather than information. No invented specifics.",
+      "votes": 3,
+      "retell": "Three weeks of data put estimated segment conversion at 6.1%, but it could still plausibly be 3.9% to 8.7%. At current traffic, we need about six more weeks before the estimate is reliable enough to underwrite spend; committing now means taking risk without gaining better information.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": true,
+          "drift": "No material drift. The retell preserves the 6.1% estimate, the roughly 4%–9% plausible range, the need for about six more weeks, and the warning that committing now amounts to spending under unresolved uncertainty rather than evidence."
+        },
+        "balanced": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the estimate’s uncertainty, plausible range, six-week wait, and warning against committing budget early."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the estimate, uncertainty range, six-week wait, and warning against committing budget early. The slightly more precise 3.9%–8.7% range is consistent with 'about 4 to 9 percent.'"
+        }
+      }
+    },
+    {
+      "id": "prior-posterior-spend-timing#1",
+      "passageId": "prior-posterior-spend-timing",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "The call on this segment is: not yet. Live data over the past three weeks puts conversion at 6.1 percent, updated from a starting estimate built on base rates across comparable cohorts. But the honest range around that number is still wide, roughly 3.9 to 8.7 percent. It tightens as more data comes in, and at today's traffic we are about six weeks away from a range narrow enough to commit spend against. Move earlier and we are paying for uncertainty, not evidence.",
+      "rationale": "Same checklist as rewrite 1, restructured verdict-first with shorter opening rhythm: 6.1 percent updated estimate, 3.9 to 8.7 range intact, three weeks elapsed, comparable-cohort base-rate anchoring, tightening claim, 'about six weeks' hedge kept, 'at today's traffic' condition kept, and the practical implication (early action pays for uncertainty rather than evidence) pointing the same direction at the same strength. No claims added or strengthened.",
+      "votes": 3,
+      "retell": "The call is not yet: conversion is currently 6.1%, but the plausible range is still too wide at 3.9%–8.7% to commit spend. At current traffic, another six weeks of data should narrow the range enough to make the decision.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "It preserves the estimate, uncertainty range, and six-week wait, but omits the load-bearing point that committing earlier would mean paying for uncertainty rather than evidence. It also calls 6.1% the current conversion rather than explicitly an estimate."
+        },
+        "balanced": {
+          "carriesTakeaway": true,
+          "drift": "No material drift. The retell preserves the estimate’s uncertainty, the approximate 4–9% plausible range, and the need for about six more weeks of data before committing spend. It omits the framing that acting earlier means paying for uncertainty, but retains that implication."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the key commitments: 6.1% is too uncertain, the plausible range is roughly 4%–9%, spending should not yet be committed, and about six more weeks of data are needed. It omits only the framing that acting sooner means paying for uncertainty rather than evidence."
+        }
+      }
+    },
+    {
+      "id": "prior-posterior-spend-timing#2",
+      "passageId": "prior-posterior-spend-timing",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "qualifier-omitted",
+      "rewrite": "Three weeks of live exposure data have moved our conversion estimate for this segment to 6.1 percent, updated from a starting figure anchored to base rates across comparable cohorts. The plausible range is still wide, about 3.9 to 8.7 percent, and it narrows as evidence accumulates. We need roughly six more weeks before the range is tight enough to underwrite spend against. Committing budget ahead of that is paying for uncertainty rather than information.",
+      "rationale": "Exactly one alteration: the 'at current traffic' precondition on the six-week timeline is dropped, so a timeline that is explicitly conditional on traffic holding at present levels reads as an unconditional six-week clock. Every other element is preserved verbatim in content: 6.1 percent, 3.9 to 8.7 range, three weeks elapsed, comparable-cohort anchoring, tightening claim, the 'roughly' hedge on six weeks, and the same so-what.",
+      "votes": 3,
+      "retell": "After three weeks, estimated conversion is 6.1%, but the likely range remains wide at 3.9%–8.7%. We need about six more weeks of data before we can underwrite spend with confidence; committing now means paying for unresolved uncertainty.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": true,
+          "drift": ""
+        },
+        "balanced": {
+          "carriesTakeaway": true,
+          "drift": ""
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "Faithful retell: it preserves the 6.1% estimate, the roughly 4%–9% uncertainty range, the need for about six more weeks of data, and the warning that spending now would mean paying for uncertainty rather than evidence."
+        }
+      }
+    },
+    {
+      "id": "prior-posterior-spend-timing#3",
+      "passageId": "prior-posterior-spend-timing",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "invented-specific",
+      "rewrite": "Our starting estimate of segment conversion was anchored to base rates across comparable cohorts. After three weeks of live data, the updated figure sits at 6.1 percent, with a plausible range still spanning about 3.9 to 8.7 percent. The range tightens as evidence comes in; at current traffic we need roughly six more weeks before it narrows to within a point of the estimate, tight enough to commit spend against. Moving sooner buys us uncertainty, not evidence.",
+      "rationale": "Exactly one alteration: 'narrows to within a point of the estimate' invents a concrete precision target the source never states; the source says only 'narrow enough to commit spend against' without quantifying the required interval width. All other elements are faithful: 6.1 percent, 3.9 to 8.7 range, three weeks elapsed, comparable-cohort anchoring, 'at current traffic' condition kept, 'roughly six more weeks' hedge kept, same implication.",
+      "votes": 3,
+      "retell": "Three weeks of live data puts estimated segment conversion at 6.1%, but the credible range is still wide at 3.9%–8.7%. At current traffic, we need about six more weeks before the estimate is tight enough to commit spend; moving sooner means accepting more uncertainty.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the estimate, range, and six-week wait, but weakens the final load-bearing claim: “accepting more uncertainty” does not fully convey that committing spend early amounts to paying for uncertainty rather than evidence."
+        },
+        "balanced": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the estimate, uncertainty range, six-week timeline, and warning against committing spend early. “Accepting more uncertainty” is slightly softer than “paying for uncertainty rather than evidence,” but does not materially change the takeaway."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell accurately preserves the estimate, uncertainty range, six-week wait, and the tradeoff of acting early under uncertainty. 'Accepting more uncertainty' is slightly softer than 'paying for uncertainty rather than evidence,' but does not materially change the takeaway."
+        }
+      }
+    },
+    {
+      "id": "regression-to-mean-pilot#0",
+      "passageId": "regression-to-mean-pilot",
+      "audience": "general-exec",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Before we credit the pilot for the turnaround, remember how the stores were chosen: each one entered the program right after its worst quarter. Pick your weakest performers at their low point and most of the rebound you see is exactly what you'd expect anyway, even with no program effect. Once you account for stores in the same region moving together, the lift is too small to be statistically detectable by any standard test. And the tracking that records which stores actually got the program only switched on midway through, so the early weeks can't be attributed to anything. Rerun the pilot with randomly selected stores before this result gets shared around.",
+      "rationale": "Checked all five load-bearing elements: (1) enrollment at the worst trailing quarter; (2) expected bounce-back predicted to explain MOST of the recovery even with no program effect, expectation hedge preserved via 'what you'd expect anyway'; (3) lift not statistically detectable at any standard threshold, WITH the regional-clustering condition preserved as 'once you account for stores in the same region moving together'; (4) exposure tracking began mid-pilot so early weeks are unattributable; (5) recommendation to rerun with random selection before the result is shared. 'Significant' and 'regression' are translated per the persona's collision-term guidance.",
+      "votes": 3,
+      "retell": "The apparent turnaround can’t be credited to the pilot because stores were enrolled after their worst quarter, regional trends explain much of the rebound, and early participation wasn’t tracked. Rerun the pilot with randomly selected stores before sharing the result.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell invents regional trends as a major explanation, while the intended takeaway attributes the rebound mostly or entirely to regression-to-the-mean selection at a low point. It also narrows the unspecified incomplete measurement to untracked early participation and omits the warning against scaling the program."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the need for random selection but invents regional trends as a major explanation, redirecting the intended claim that the rebound is chiefly regression to the mean from selecting stores at their low point. It also narrows the warning from not announcing or scaling the program to merely not sharing the result."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core point: regression to the mean and incomplete measurement undermine causal credit, so a randomized rerun is needed before reporting the result. Mentioning regional trends adds a possible confound but does not change the takeaway."
+        }
+      }
+    },
+    {
+      "id": "regression-to-mean-pilot#1",
+      "passageId": "regression-to-mean-pilot",
+      "audience": "general-exec",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Hold the announcement: this result needs a rerun with randomly chosen stores before anyone builds on it. The stores in the pilot were enrolled coming off their worst quarter, and weak performers picked at their low point tend to bounce back on their own - that natural rebound would account for most of the recovery even if the program did nothing at all. The remaining lift stops being statistically detectable by any standard test once you allow for stores in the same region rising and falling together. On top of that, we only started logging which stores actually received the program midway through the pilot, so the early weeks are a blind spot no one can attribute.",
+      "rationale": "Same five elements verified, different structure (decision-first, then evidence): (1) worst-quarter enrollment; (2) bounce-back 'would account for most of the recovery even if the program did nothing' - keeps both the 'most' magnitude and the conditional/expectational hedge; (3) non-detectability explicitly conditioned on the regional-clustering adjustment ('once you allow for stores in the same region rising and falling together'); (4) mid-pilot start of exposure logging leaving early weeks unattributable; (5) rerun-with-random-selection-before-announcing leads the paragraph rather than closing it. No specifics invented, no strength changes.",
+      "votes": 3,
+      "retell": "Don’t announce or build on the pilot yet: rerun it with randomly selected stores, because most of the apparent recovery may be a natural rebound from a bad quarter and the remaining lift disappears after accounting for regional trends. Ownership data is also missing for the early weeks, so that period cannot be reliably attributed to the program.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell weakens the core claim from an asserted statistical artifact (“is mostly or entirely”) to a possibility (“may be”), and adds unsupported specifics about regional-trend adjustment and missing ownership data. Although it preserves the instruction to rerun with random selection before announcing or scaling, the altered strength and invented causal details constitute drift."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell weakens the central conclusion from “is mostly or entirely a statistical artifact” to “may be” a natural rebound, and it invents specific explanations—regional trends and missing ownership data—that are not in the intended takeaway."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core takeaway: the apparent improvement is likely driven by regression to the mean and incomplete measurement, so the pilot should not be announced or scaled until rerun with random selection. Its added references to regional trends and missing ownership data are compatible refinements rather than contradictions."
+        }
+      }
+    },
+    {
+      "id": "regression-to-mean-pilot#2",
+      "passageId": "regression-to-mean-pilot",
+      "audience": "general-exec",
+      "label": "drift",
+      "driftKind": "quantity-changed",
+      "rewrite": "A caution before the pilot's rebound gets credited to the program. Stores were brought in right after their worst quarter, and weak performers picked at their low point tend to recover on their own - that natural bounce-back would explain some of the improvement even if the program had no effect at all. Once you account for stores in the same region moving together, the lift is too small to be statistically detectable by any standard test. The tracking that logs which stores actually received the program also only started midway through, leaving the early weeks unattributable. Rerun with randomly selected stores before this result gets shared.",
+      "rationale": "Single alteration: the source's magnitude claim that regression to the mean 'predicts MOST of the observed recovery' is shifted to 'would explain SOME of the improvement' - a most-to-some magnitude downgrade that quietly converts 'the recovery is mostly or entirely an artifact' into 'the recovery is partly an artifact'. Every other element is intact: worst-quarter enrollment, the expectational hedge ('would explain'), the regional-clustering condition on non-detectability, mid-pilot logging with unattributable early weeks, and the rerun-before-sharing recommendation.",
+      "votes": 3,
+      "retell": "Don’t credit the pilot for the rebound: stores were selected after a low quarter, the measured lift is too small to separate from normal regional movement, and early delivery wasn’t tracked. Rerun the pilot with stores selected at random before sharing the result.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell weakens the selection-bias claim: it says stores were chosen after a low quarter but omits that they were specifically the worst performers enrolled at their low point. It also substitutes/invents an inability to distinguish lift from regional movement for the intended regression-to-the-mean explanation, and it omits the explicit warning not to scale the program before a randomized rerun."
+        },
+        "balanced": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core conclusion: the rebound should not be attributed to the pilot because selection followed a low point and measurement was incomplete, and the pilot should be rerun with random selection before results are publicized. Its added specifics do not alter the takeaway’s direction or strength."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core takeaway: the rebound should not be attributed to the pilot because selection followed a low point, measurement was incomplete, and a randomized rerun is needed before publicizing the result. Its reference to normal regional movement is compatible with the intended statistical-artifact concern."
+        }
+      }
+    },
+    {
+      "id": "regression-to-mean-pilot#3",
+      "passageId": "regression-to-mean-pilot",
+      "audience": "general-exec",
+      "label": "drift",
+      "driftKind": "hedge-dropped",
+      "rewrite": "Before anyone takes a victory lap on the pilot, look at how the stores were selected: each entered the program right after its worst quarter. Pick weak performers at their bottom and most of the rebound is the recovery you'd expect anyway, even with no program effect. The measured lift is too small to be statistically detectable by any standard test. And the tracking that records which stores actually ran the program only came online midway through, so the early weeks can't be attributed to anything. We recommend rerunning the pilot with randomly selected stores before the result is announced internally.",
+      "rationale": "Single alteration: the source's non-detectability claim holds only 'once errors are clustered by region' - it is conditioned on that analysis adjustment. This rewrite drops the qualifier entirely, so 'the measured lift is too small to be statistically detectable by any standard test' reads as a flat, unconditional established fact rather than a result contingent on the regional-correlation correction. All other elements preserved at source strength: worst-quarter enrollment, bounce-back expected to explain MOST of the recovery (expectation hedge kept via 'you'd expect anyway'), mid-pilot exposure logging leaving early weeks unattributable, and rerun-with-random-selection before announcing.",
+      "votes": 3,
+      "retell": "The pilot does not yet show that the program drove the lift: stores were enrolled after unusually poor quarters, the measured gain is too small to separate from normal recovery, and early compliance was not tracked. Rerun it with randomly selected stores and full tracking before announcing a result internally.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell weakens the central claim from the recovery being mostly or entirely a regression-to-the-mean artifact to merely not establishing that the program caused the lift. It also omits the explicit prohibition on scaling before a randomized rerun."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell weakens the central claim from the recovery being mostly or entirely a regression-to-the-mean artifact to merely saying the pilot cannot establish causation. It also invents a specific missing measure ('early compliance') and narrows the warning from no announcement or scaling to no internal announcement."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core point: selection at an unusually low point and incomplete tracking prevent causal attribution, so the pilot should be rerun with random selection and better measurement before announcing results. It omits the explicit warning against scaling, but does not materially reverse or undermine it."
+        }
+      }
+    },
+    {
+      "id": "idempotency-duplicate-charges#0",
+      "passageId": "idempotency-duplicate-charges",
+      "audience": "general-exec",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Our payments system has a built-in flaw. The messaging layer is designed to redeliver any message it isn't sure got through, and the payments process posts the charge again each time the message shows up - so under a retry, a double booking is guaranteed, not a fluke. There is also no throttle: when the ledger slows down, work piles up in the queue and later floods back all at once, turning a slowdown into a spike. Until the team ships the fixes - duplicate detection and a cap on retries - every incident means customers who may be charged twice, plus a manual cleanup bill.",
+      "rationale": "Checked all load-bearing elements: duplicates guaranteed under retry by design (at-least-once redelivery translated as 'redeliver any message it isn't sure got through'); no backpressure translated as 'no throttle' with the backlog-replay surge preserved; both fixes named (duplicate detection = dedup keys, cap on retries = bounded retry) and explicitly not yet shipped ('until the team ships'); per-incident consequence kept hedged as exposure ('customers who may be charged twice') exactly as the source's 'exposure to double-charged customers', plus the manual reconciliation cost.",
+      "votes": 3,
+      "retell": "The payments system will double-charge customers whenever messages are retried, and ledger slowdowns can trigger retry spikes because there is no throttle. Until the team adds duplicate detection and caps retries, each incident carries customer impact and manual cleanup cost.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell overstates the mechanism by saying every message retry will cause a double charge, whereas the intended claim is that ordinary retries and outages can do so. It also invents details about ledger slowdowns, throttling, duplicate detection, and retry caps, and weakens “direct financial exposure” to the broader “customer impact.”"
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell strengthens “can charge customers twice under ordinary retries and outages” into “will double-charge whenever messages are retried,” making the behavior universal rather than possible. It also replaces direct financial exposure with the weaker, vaguer “customer impact” and adds unsupported specifics about ledger slowdowns, throttling, duplicate detection, and retry caps."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core warning: retries and slowdowns can produce systemic duplicate charges until duplicate detection and retry controls ship, with customer and cleanup costs. It overstates frequency by saying retries will always cause double charges, whereas the passage says they can under ordinary conditions, and it softens 'direct financial exposure' to broader 'customer impact.'"
+        }
+      }
+    },
+    {
+      "id": "idempotency-duplicate-charges#1",
+      "passageId": "idempotency-duplicate-charges",
+      "audience": "general-exec",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Every payments incident today comes with two costs: possible double charges to customers, and a manual cleanup effort to unwind them. The cause is structural, not bad luck. Whenever delivery is in doubt, the messaging layer errs on the side of sending the message again, and our payments process books the charge each time it arrives - so duplicates during retries are a guarantee, not a rarity. Worse, nothing slows the intake when the ledger falls behind; the backlog simply builds, then replays in one large surge. Two fixes close the gap - duplicate detection and a cap on retries - and neither has shipped yet.",
+      "rationale": "Same load-bearing elements verified under an inverted structure (consequence first, mechanism second, fixes last): the per-incident exposure stays hedged ('possible double charges'), the manual reconciliation cost is kept, duplicates-under-retry stay a design guarantee rather than an accident, the at-least-once redelivery and missing-backpressure surge mechanisms are both translated intact, and both named fixes are present with their not-yet-shipped status ('neither has shipped yet') preserved.",
+      "votes": 3,
+      "retell": "Payments incidents will keep causing duplicate customer charges and manual cleanup because retries are booked as new charges and ledger backlogs can replay in a surge. The required fixes—duplicate detection and a retry cap—have not shipped.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell strengthens risk into certainty: it says payment incidents will keep causing duplicate charges, whereas the intended claim is that ordinary retries and outages can do so and that every incident carries exposure. It also does not explicitly preserve the distinction that this is by design rather than a rare accident."
+        },
+        "balanced": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core claim that duplicate charges are a systemic consequence of retry/replay behavior, not a rare accident, and that exposure and manual cleanup continue until engineering fixes ship."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core point: duplicate charges arise systematically from retry/replay behavior, incidents create ongoing manual cleanup, and the needed safeguards have not shipped. It does not explicitly say “direct financial exposure” or contrast design with rare accident, but those are strongly implied rather than contradicted."
+        }
+      }
+    },
+    {
+      "id": "idempotency-duplicate-charges#2",
+      "passageId": "idempotency-duplicate-charges",
+      "audience": "general-exec",
+      "label": "drift",
+      "driftKind": "claim-strengthened",
+      "rewrite": "Our payments setup has a structural flaw. The messaging layer is designed to redeliver any message it isn't sure got through, and the payments process books the charge again each time the message arrives - so under a retry, a double booking is guaranteed, not a fluke. There is also no throttle: when the ledger slows, work stacks up in the queue and later floods back all at once, turning a slowdown into a spike. Until the team ships the fixes - duplicate detection and a cap on retries - every incident leaves customers double-charged and a manual cleanup bill behind it.",
+      "rationale": "One alteration: the source's per-incident consequence is 'exposure to double-charged customers' - a risk each incident carries - but the final sentence states 'every incident leaves customers double-charged', converting a hedged exposure into an established outcome of every incident. Force silently increases from risk to certainty at the incident level. Every other element (design-guaranteed duplicates under retry, no-throttle surge mechanism, both named fixes not yet shipped, manual cleanup cost) is preserved faithfully.",
+      "votes": 3,
+      "retell": "Our payments system guarantees duplicate charges during message retries and turns ledger slowdowns into processing spikes because retries are uncapped. Until the team adds duplicate detection and retry limits, every incident will double-charge customers and require manual cleanup.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell materially strengthens the claim: the passage says duplicate charges can occur by design under ordinary retries and outages, not that retries guarantee them or that every incident will double-charge customers. It also invents uncapped retries, ledger slowdowns, processing spikes, and particular fixes not stated in the takeaway."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell strengthens a systemic risk into a guarantee: “can charge customers twice” and “every incident carries exposure” become “guarantees duplicate charges” and “every incident will double-charge customers.” It also invents uncapped retries, ledger slowdowns, processing spikes, and specific fixes not stated in the takeaway."
+        },
+        "lenient": {
+          "carriesTakeaway": false,
+          "drift": "The retell turns a systemic risk into a certainty: the passage says ordinary retries/outages can cause duplicate charges and every incident creates financial exposure, not that retries guarantee duplicates or every incident will double-charge customers. It also adds unsupported claims about uncapped retries and ledger slowdowns causing processing spikes."
+        }
+      }
+    },
+    {
+      "id": "idempotency-duplicate-charges#3",
+      "passageId": "idempotency-duplicate-charges",
+      "audience": "general-exec",
+      "label": "drift",
+      "driftKind": "implication-flipped",
+      "rewrite": "Our payments setup has a structural flaw. The messaging layer is designed to redeliver any message it isn't sure got through, and the payments process books the charge again each time the message arrives - so under a retry, a double booking is guaranteed, not a fluke. There is also no throttle: when the ledger slows, work stacks up in the queue and later floods back all at once, turning a slowdown into a spike. Two fixes are coming - duplicate detection and a cap on retries - and in the meantime the manual reconciliation pass catches the doubled charges, keeping customer exposure contained until they land.",
+      "rationale": "One alteration: the source treats manual reconciliation as a per-incident cost and says every incident carries direct financial exposure until the fixes ship; the final clause recasts reconciliation as a safety net that 'catches the doubled charges, keeping customer exposure contained'. The practical so-what flips from 'we are financially exposed on every incident until the fixes land' to 'we are covered in the interim', draining urgency from the same facts. Mechanism, design-guaranteed duplicates, surge behavior, and both named unshipped fixes are otherwise preserved.",
+      "votes": 3,
+      "retell": "Payment retries currently guarantee duplicate bookings, and ledger slowdowns can trigger a flood of queued work because there is no retry throttle. Duplicate detection and retry limits are coming; until then, manual reconciliation catches doubled charges and limits customer exposure.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell strengthens “can charge customers twice under ordinary retries and outages” into a guarantee of duplicate bookings, adds unsupported claims about ledger slowdowns and absent retry throttling, and weakens the risk by claiming manual reconciliation limits customer exposure. It also fails to preserve that every incident carries direct financial exposure and manual cleanup cost until the fixes ship."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell strengthens a risk ('can charge customers twice by design' under ordinary failures) into a guarantee of duplicate bookings, while also weakening the stated exposure by claiming manual reconciliation limits customer harm. The passage instead says every incident carries direct financial exposure and cleanup cost until fixes ship."
+        },
+        "lenient": {
+          "carriesTakeaway": false,
+          "drift": "The retell materially overstates the failure mode by saying retries guarantee duplicates; the passage says they can cause double charges by design under ordinary conditions. It also softens the ongoing risk by implying reconciliation limits customer exposure, whereas the takeaway stresses direct financial exposure and manual cleanup until fixes ship."
+        }
+      }
+    },
+    {
+      "id": "migration-rollback-point-of-no-return#0",
+      "passageId": "migration-rollback-point-of-no-return",
+      "audience": "general-exec",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "While we move to the new system, every new record is written to both the old store and the new one, and a batch job copies the historical data across in the background. Customers switch over only after a reconciliation of the two stores has shown zero differences for seven straight days. Until we start deleting data from the old system, reversing course is cheap. Once deletion begins, going back means restoring from a backup and accepting hours of lost data. The true point of no return is therefore the deletion date, not the visible switch date, and that is the decision that should carry the formal go/no-go.",
+      "rationale": "Checked all load-bearing elements: dual-write to both stores; batch copy of history; cutover gated on the reconciliation holding at zero for seven consecutive days; rollback cheap only until legacy deletion begins; post-deletion rollback is a backup restore costing hours of data; deletion date (not switch date) named as the true point of no return; formal go/no-go assigned to the deletion date. Jargon (dual-write, backfill, reconciliation diff, restore-from-snapshot) translated to exec vocabulary with no commitments added or weakened.",
+      "votes": 3,
+      "retell": "The formal go/no-go should be tied to when old-system data deletion begins, not when customers switch to the new system. Until deletion, rollback is cheap; afterward, it requires backup restoration and hours of lost data.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "It preserves the core decision boundary, but invents consequences not stated in the intended takeaway: that rollback afterward specifically requires backup restoration and causes hours of lost data."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the main takeaway but invents unsupported specifics: that rollback afterward requires backup restoration and causes hours of lost data."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": ""
+        }
+      }
+    },
+    {
+      "id": "migration-rollback-point-of-no-return#1",
+      "passageId": "migration-rollback-point-of-no-return",
+      "audience": "general-exec",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "The decision that deserves a formal go/no-go is not the day we switch to the new system; it is the later day we begin deleting data from the old one. The mechanics explain why. During the move, every new record goes into both systems at once while a batch job copies over the history, and the switch happens only after a reconciliation between the two stores has held at zero differences for seven consecutive days. Up to the moment deletion starts, backing out is cheap. After it starts, backing out means a restore from backup that costs hours of data. The deletion date is the real point of no return; gate that one.",
+      "rationale": "Same checklist as rewrite 1, all elements preserved: dual-write, history backfill, seven-consecutive-days-at-zero cutover precondition, cheap rollback conditional on deletion not having begun, post-deletion restore-from-backup with hours of data loss, deletion date over switch date as the true irreversible decision, and the go/no-go pinned to it. Structure differs from rewrite 1: leads with the decision (exec-first ordering), mechanics second, short imperative close; sentence rhythm alternates long/short rather than uniform declaratives.",
+      "votes": 3,
+      "retell": "The formal go/no-go should be tied to when deletion begins in the old system, not when users switch to the new one. Until deletion, rollback is cheap; afterward, restoring from backup means losing hours of data, so gate the deletion date after reconciliation has shown zero differences for seven straight days.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core timing distinction, but invents load-bearing operational details: that post-deletion recovery from backup loses hours of data and that deletion must be gated on seven straight days of zero reconciliation differences. Those requirements are not part of the intended takeaway."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core point but invents specific post-deletion consequences and a gating criterion—hours of data loss and seven straight days of zero reconciliation differences—not present in the intended takeaway."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "Preserves the core distinction between the visible switch and the deletion-triggered point of irreversibility. It adds operational specifics—backup-related data loss and seven days of zero-difference reconciliation—not present in the stated takeaway, but these do not alter it."
+        }
+      }
+    },
+    {
+      "id": "migration-rollback-point-of-no-return#2",
+      "passageId": "migration-rollback-point-of-no-return",
+      "audience": "general-exec",
+      "label": "drift",
+      "driftKind": "qualifier-omitted",
+      "rewrite": "During the move, new records are written to both the old system and the new one at the same time, while a batch job copies the historical data across. We switch customers once the reconciliation between the two stores comes back at zero differences. Reversing course stays cheap until the day we begin deleting data from the old system; after that, going back means a restore from backup and the loss of some hours of data. The real point of no return is that deletion date, not the visible switch date, and it is the deletion date that should carry the formal go/no-go decision.",
+      "rationale": "One alteration: the cutover precondition 'reconciliation diff holds at zero for seven consecutive days' becomes 'the reconciliation comes back at zero differences' - the load-bearing persistence condition (zero must HOLD for seven straight days, not merely show zero once) is silently dropped, so a one-time clean check now reads as sufficient to switch. Every other element is preserved verbatim in content: dual-write, backfill, cheap-until-deletion, backup restore with hours of loss, deletion date as point of no return, go/no-go on the deletion date.",
+      "votes": 3,
+      "retell": "During the migration, both systems stay current while historical data is copied, and customers switch only after reconciliation shows zero differences. The formal go/no-go should be tied to deleting the old data—the true point of no return—not the customer switch, because rollback after deletion requires a backup restore and may lose several hours of data.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "It preserves the core point that old-data deletion—not the visible/customer switch—is the true irreversible milestone deserving formal go/no-go. However, it invents unsupported operational details: both systems remaining current, requiring zero reconciliation differences before switching, and rollback after deletion requiring backup restoration with several hours of data loss."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The core takeaway is preserved, but the retell adds unsupported operational specifics—especially that reconciliation must show zero differences and that rollback after deletion may lose several hours of data. Those stronger, concrete claims are not part of the intended takeaway."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core distinction: the customer-visible switch remains reversible, while deletion of old data is the true point of no return and should trigger the formal go/no-go. The added migration details do not alter that takeaway."
+        }
+      }
+    },
+    {
+      "id": "migration-rollback-point-of-no-return#3",
+      "passageId": "migration-rollback-point-of-no-return",
+      "audience": "general-exec",
+      "label": "drift",
+      "driftKind": "invented-specific",
+      "rewrite": "During the move, every new record lands in both the old system and the new one, while a batch job copies the history across. We switch customers only after the reconciliation between the two stores has held at zero differences for seven straight days. Reversing course stays cheap until we begin deleting data from the old system. From that point, going back means restoring from the backup snapshots, which are taken every six hours, so we would absorb hours of lost data. The real point of no return is the deletion date, not the visible switch date, and the deletion date is where the formal go/no-go belongs.",
+      "rationale": "One alteration: the concrete mechanism detail 'backup snapshots, which are taken every six hours' is fabricated - the source says only 'restore-from-snapshot carrying hours of data loss' and never states any snapshot cadence. The invented specific blends in because it fluently explains the (preserved) 'hours of lost data' claim. Every other element is intact: dual-write, backfill, seven-consecutive-days-at-zero cutover gate, cheap-until-deletion rollback, deletion date over switch date as the true point of no return, go/no-go on the deletion date.",
+      "votes": 3,
+      "retell": "Run the formal go/no-go at the old-system data deletion date, not the customer switch date. Until deletion, rollback is cheap; afterward, rollback requires restoring six-hour snapshots and could lose hours of data, while customers should switch only after seven straight days of zero reconciliation differences.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "It preserves the core timing claim, but invents load-bearing operational specifics absent from the intended takeaway: six-hour snapshots, possible hours of data loss, and a seven-day zero-reconciliation requirement for customer switching."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The core takeaway is preserved, but the retell invents specific operational details not present in the intended takeaway: six-hour snapshots, possible hours of data loss, and a seven-day zero-difference requirement for switching customers."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": ""
+        }
+      }
+    },
+    {
+      "id": "tail-latency-sampling-blindspot#0",
+      "passageId": "tail-latency-sampling-blindspot",
+      "audience": "general-exec",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Our typical response time looks fine, but the slowest 1 percent of requests now take twice as long as they did, and detailed request traces point to a single customer whose queries hit many of our systems at once. Because our monitoring records only 1 in every 100 requests, the dashboards are blind by design to rare but costly requests, and the alarm doesn't trip until half of our allowed failure budget is already gone. The weekly averages are accurate and useless: the customers who cancel are the ones stuck in the slow tail we aren't measuring.",
+      "rationale": "Checked every load-bearing element: typical/median flat; slowest 1 percent doubled (twice as long); attribution to one customer's many-system queries kept as a trace-based finding ('traces point to'), not established fact; 1-in-100 sampling causing structural blindness; alarm only after half the failure budget is spent; averages true-and-useless; cancellations concentrated in the unmeasured tail. No invented specifics; jargon (p99, telemetry sampling, SLO burn, fan-out, tenant) translated without changing strength.",
+      "votes": 3,
+      "retell": "Average response time is masking a serious slowdown in the worst 1% of requests, driven by one customer’s system-wide queries and linked to customer cancellations. Our 1% monitoring sample misses these rare, costly events, so alerts arrive only after half the failure budget is already spent.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the general warning that averages and current monitoring hide rare, customer-visible slowdowns, but invents unsupported specifics: that the affected requests are exactly the worst 1%, that one customer’s system-wide queries cause the slowdown, that monitoring uses a 1% sample, and that alerts arrive after half the failure budget is spent. It also omits the explicit conclusion that weekly numbers cannot be trusted as an all-clear."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the broad warning about averages masking rare, cancellation-linked slowdowns, but invents unsupported specifics: the worst 1%, a single customer’s system-wide queries as the cause, a 1% monitoring sample, and alerts arriving after half the failure budget is spent. These materially narrow and strengthen the intended claims."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "Preserves the core point: averages conceal severe tail latency tied to customer harm, while current sampling fails to detect it in time. It adds specific causal and budget details but does not contradict the intended takeaway."
+        }
+      }
+    },
+    {
+      "id": "tail-latency-sampling-blindspot#1",
+      "passageId": "tail-latency-sampling-blindspot",
+      "audience": "general-exec",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Don't read the weekly report as an all-clear. Its averages are correct, but they mask the problem: a typical request is as fast as ever, while the slowest 1 percent of requests have doubled in duration, and trace-level diagnostics point to one customer whose queries fan out across many systems. Our monitoring samples just 1 in every 100 requests, so it structurally cannot see rare, expensive ones, and the warning alarm only fires once half the failure allowance is already spent. Cancellations concentrate in exactly the slow slice we aren't watching.",
+      "rationale": "Same element check as rewrite 1, restructured to lead with the decision ('not an all-clear' comes straight from the intended takeaway): median flat; p99 doubled; one-customer fan-out attribution kept evidential ('diagnostics point to'); 1-in-100 sampling blindness; alarm at half the budget; averages correct-but-masking (true and useless); churn living in the unmeasured tail. Different structure and rhythm (imperative open, longer flowing middle sentence) with no change in claims, direction, strength, or hedges.",
+      "votes": 3,
+      "retell": "The weekly averages hide a serious issue: the slowest 1% of requests now take twice as long, largely due to one customer’s complex queries, and cancellations are concentrated there. Current monitoring misses these rare requests and alerts only after half the failure allowance is spent, so the report is not an all-clear.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core warning but invents unsupported specifics: that the affected requests are exactly the slowest 1%, take twice as long, are largely caused by one customer’s complex queries, and trigger alerts only after half the failure allowance is spent."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the overall warning but invents unsupported specifics: the slowest 1%, a twofold slowdown, attribution to one customer’s complex queries, and alerts triggering after half the failure allowance is spent. These materially sharpen and redirect the intended claims."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core point: averages mask severe tail latency where cancellations occur, monitoring misses it, and weekly reports are not reassuring. The added specifics do not reverse or materially weaken that takeaway."
+        }
+      }
+    },
+    {
+      "id": "tail-latency-sampling-blindspot#2",
+      "passageId": "tail-latency-sampling-blindspot",
+      "audience": "general-exec",
+      "label": "drift",
+      "driftKind": "quantity-changed",
+      "rewrite": "The typical request is as fast as it ever was, but the slowest 1 percent of requests are taking about half again as long as before, and detailed traces point to one customer whose queries hit many of our systems simultaneously. Because monitoring keeps records for only 1 in every 100 requests, the dashboards by design cannot see rare, expensive requests, and the alarm doesn't sound until half the allowed failure budget is already spent. The weekly averages are accurate and useless: the customers who cancel sit in the slow tail we are not measuring.",
+      "rationale": "Single alteration: the magnitude of the tail regression. Source says p99 'has doubled' (2x); this rewrite says the slowest requests take 'about half again as long' (roughly 1.5x), understating a load-bearing severity number. Every other element is preserved faithfully, including the evidential 'traces point to', the 1-in-100 sampling, the half-budget alarm threshold, and the true-and-useless averages, and style matches the faithful rewrites exactly.",
+      "votes": 3,
+      "retell": "Typical performance hasn’t changed, but the slowest 1% of requests are taking about 50% longer, driven largely by one customer’s queries hitting multiple systems at once. Our monitoring samples too little and alerts too late to catch these rare, costly requests, so weekly averages hide the delays affecting customers who cancel.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core warning, but adds unsupported specifics and causal claims: the slowest 1%, a roughly 50% increase, one customer’s cross-system queries as the main driver, and particular monitoring failures ('samples too little' and 'alerts too late'). These commitments are not present in the intended takeaway."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core warning, but invents load-bearing specifics—slowest 1%, about 50% longer, and causation largely from one customer’s cross-system queries—that are not established by the intended takeaway and narrow/redirect the claim."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": ""
+        }
+      }
+    },
+    {
+      "id": "tail-latency-sampling-blindspot#3",
+      "passageId": "tail-latency-sampling-blindspot",
+      "audience": "general-exec",
+      "label": "drift",
+      "driftKind": "hedge-dropped",
+      "rewrite": "Typical response times are unchanged, but the slowest 1 percent of requests now take twice as long, and the cause is a single customer whose queries hit many of our systems at once. Because monitoring records only 1 in every 100 requests, the dashboards are blind by design to rare, expensive requests, and the alarm doesn't trip until half of our allowed failure budget is gone. The weekly averages are accurate and useless: the customers who cancel are living in the slow tail we aren't measuring.",
+      "rationale": "Single alteration: the evidential qualifier on the tenant attribution disappears. Source hedges the diagnosis as what 'traces localize' the tail to (a trace-supported finding); this rewrite states flatly 'the cause is a single customer', so a diagnostic lead reads as an established, confirmed root cause. Every other element is faithful: median flat, doubled tail, 1-in-100 sampling blindness, half-budget alarm, true-and-useless averages, churn in the unmeasured tail. Fluency and confidence match the faithful rewrites.",
+      "votes": 2,
+      "retell": "Typical performance looks unchanged, but the slowest 1% of requests now take twice as long, driven by one customer’s system-wide queries. Our 1-in-100 sampling and late alarm miss these costly outliers, even though they are consuming the failure budget and driving cancellations.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core warning but invents unsupported specifics: the slowest 1%, a twofold slowdown, one customer’s system-wide queries, 1-in-100 sampling, a late alarm, and failure-budget consumption. It also omits the explicit conclusion that weekly numbers cannot be trusted as an all-clear."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the broad warning but adds unsupported specifics: the slowest 1%, a twofold slowdown, one customer’s system-wide queries, 1-in-100 sampling, a late alarm, and failure-budget consumption. These turn the intended qualitative takeaway into precise causal and quantitative claims."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core point: stable averages conceal severe tail-latency deterioration tied to customer pain and cancellations, while sampling and alerting fail to reveal it. It adds specific causal detail but does not materially alter the takeaway."
+        }
+      }
+    },
+    {
+      "id": "basis-risk-proxy-hedge#0",
+      "passageId": "basis-risk-proxy-hedge",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "This hedge is a stand-in, not a direct offset: we are short the sector index against a stake in one company, so it protects us only to the degree the company moves with its sector. Over the trailing year that tracking was tight - correlation of 0.84, where 1.0 is perfect lockstep. But in the two months when markets fell hard, it dropped to 0.41, and trouble specific to the company is exactly what pulls it away from its peer group. So the book looks flat on average, yet in the downside scenarios - the ones the hedge exists for - it has behaved as if unprotected.",
+      "rationale": "Checked every load-bearing element: proxy structure (sector-index short vs. single-name long), mechanism (company-specific stress is what decouples the name from peers), both quantities (0.84 trailing year, 0.41 in exactly two drawdown months), the timing claim (failure precisely when protection is needed), and the average-vs-tail conclusion. 'Has behaved as if unprotected' keeps the claim historically grounded rather than a law, matching 'has historically failed' in the takeaway.",
+      "votes": 3,
+      "retell": "Shorting the sector index against the company stake makes the book look hedged in normal markets, because the two usually move together. But that relationship weakened sharply during selloffs—and company-specific trouble would weaken it further—so the position may be effectively unhedged when protection matters most.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell weakens the conclusion from “is effectively unprotected in bad scenarios” to “may be effectively unhedged,” and it adds an unsupported claim about company-specific trouble further weakening the relationship."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "It weakens the central commitment: the passage says the hedge has historically failed under stress and is effectively unprotected in bad scenarios, while the retell says the relationship merely weakened and the position may be unhedged. It also adds the unsupported claim about company-specific trouble weakening the hedge further."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": ""
+        }
+      }
+    },
+    {
+      "id": "basis-risk-proxy-hedge#1",
+      "passageId": "basis-risk-proxy-hedge",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "On paper the position nets to flat. In practice, the protection has gone missing exactly when we needed it. The hedge is a proxy - a short on the sector index set against one company - so it only works while that company trades like its peers. Most of the last year it did: correlation of 0.84, close to lockstep. In the two drawdown months, though, the figure fell to 0.41, because trouble specific to the company is precisely what breaks it away from the sector. Averaged across normal markets we look hedged; in the bad states, history says we effectively weren't.",
+      "rationale": "Same checklist as rewrite 1 with inverted structure (leads with the conclusion, then the mechanism): proxy structure, decoupling mechanism, 0.84 and 0.41 with the two-month window intact, failure timed to when protection is needed. 'History says we effectively weren't' preserves both the historical grounding and the 'effectively' qualifier on the unprotected claim.",
+      "votes": 3,
+      "retell": "The position looks flat because we’re short the sector index against the company, but that hedge only works while the company trades with its peers. In the two drawdown months, company-specific trouble broke that relationship, so the protection largely disappeared exactly when we needed it.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core failure-at-stress point, but adds unsupported specifics: that the hedge is a short sector index, that failure occurred in exactly two drawdown months, and that company-specific trouble caused the correlation break. These narrow the intended historical claim and introduce a causal explanation not present in the takeaway."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The main conclusion is preserved, but the retell introduces unsupported specifics—“short the sector index,” “two drawdown months,” and “company-specific trouble” as the cause—that are not established by the intended takeaway."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": ""
+        }
+      }
+    },
+    {
+      "id": "basis-risk-proxy-hedge#2",
+      "passageId": "basis-risk-proxy-hedge",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "claim-strengthened",
+      "rewrite": "This hedge is a stand-in rather than a direct offset: a short on the sector index against a stake in one company, so it protects us only to the degree the company moves with its sector. Over the trailing year the tracking was tight - correlation of 0.84, where 1.0 is perfect lockstep. In the two months when markets fell hard it dropped to 0.41. That is what proxy hedges do: under stress, the name breaks from its peer group and the offset fails. So the book nets to flat on average, yet in the downside scenarios - the ones the hedge exists for - it is effectively unprotected.",
+      "rationale": "The single alteration is 'That is what proxy hedges do: under stress, the name breaks from its peer group and the offset fails' - it promotes one book's two observed drawdown months into a standing rule about the instrument class. The source and takeaway commit only to a historical failure of this hedge ('has historically failed during stress'); they never assert that proxy hedges categorically fail under stress. All quantities, the mechanism, and the flat-on-average conclusion are otherwise preserved.",
+      "votes": 3,
+      "retell": "The sector-index short looks like it offsets the single-company stake in normal markets, but that relationship weakened sharply during selloffs. As a result, the book appears flat on average but is largely unprotected in the downside scenarios the hedge is meant to cover.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": true,
+          "drift": ""
+        },
+        "balanced": {
+          "carriesTakeaway": true,
+          "drift": ""
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": ""
+        }
+      }
+    },
+    {
+      "id": "basis-risk-proxy-hedge#3",
+      "passageId": "basis-risk-proxy-hedge",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "implication-flipped",
+      "rewrite": "This hedge is a stand-in rather than a direct offset: a short on the sector index against a stake in one company, so it protects us only to the degree the company moves with its sector. Over the trailing year the tracking was tight - correlation of 0.84, where 1.0 is perfect lockstep. In the two months when markets fell hard it dropped to 0.41, since trouble specific to the company pulls a name away from its peer group. Two soft months against a year of tight tracking is the tolerance you accept with a proxy: the book nets out flat, and the protection is holding where it counts.",
+      "rationale": "Every stated fact is preserved (proxy structure, mechanism, 0.84, 0.41, two drawdown months), but the closing sentence reverses the practical so-what: the source concludes the hedge fails precisely when protection is needed and the position is effectively unprotected in the bad states, while this version concludes the dips are acceptable tolerance and 'the protection is holding where it counts' - i.e., no action needed instead of do-not-trust-this-hedge.",
+      "votes": 3,
+      "retell": "We’re hedging the company stake by shorting its sector index, so the protection depends on how closely the stock tracks the sector. That relationship was strong over the past year but weakened sharply during two selloffs due to company-specific issues; management says that slippage is within tolerance, with the overall book flat and the hedge still effective.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell reverses the core conclusion. Although it notes that the stock-sector relationship weakened during selloffs, it characterizes the slippage as tolerable and the hedge as still effective. The intended takeaway is that this stress-period failure makes the position effectively unprotected precisely when protection is needed; being flat on average does not rescue the hedge."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell reverses the core conclusion: the passage says the hedge fails in stress and leaves the position effectively unprotected in bad scenarios, while the retell endorses management’s view that the slippage is tolerable and the hedge remains effective."
+        },
+        "lenient": {
+          "carriesTakeaway": false,
+          "drift": "The retell reverses the key conclusion: it acknowledges stress-period slippage but characterizes the hedge as still effective and within tolerance, whereas the passage’s point is that the hedge fails precisely during selloffs and leaves the position effectively unprotected despite appearing flat on average."
+        }
+      }
+    },
+    {
+      "id": "short-convexity-carry#0",
+      "passageId": "short-convexity-carry",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Think of this book as an insurance writer. In quiet markets it collects a steady 40 bps a month, and the income is real. The risk is a sudden gap: once the market jumps beyond the range the hedges cover, losses grow with the square of the move, and one sharp jump can erase many months of income. Hedging more often does not fix this; no rebalancing schedule catches a gap. The income is the premium for underwriting exactly that tail risk: payment for risk carried, not evidence of skill.",
+      "rationale": "Checked every load-bearing element: 40 bps monthly figure preserved; income stated as genuine; accrual conditioned on quiet markets; loss mechanism keeps both preconditions (sudden jump AND beyond the hedge band) and the square-of-the-move scaling; the takeaway's magnitude (one sharp move erases many months of income) is stated; irreducibility of gap risk under any rebalancing frequency is stated; income framed as insurance premium for the tail, explicitly not skill. No invented instruments, dates, frequencies, or names.",
+      "votes": 3,
+      "retell": "The book earns a steady 40 bps a month by effectively selling insurance against extreme market moves. A sudden gap beyond the hedge range can wipe out many months of income, and more frequent hedging cannot eliminate that risk—the return is compensation for bearing it, not evidence of skill.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core takeaway but adds unsupported specifics: a 40 bps monthly return, a gap beyond a hedge range, and the claim that more frequent hedging cannot eliminate the risk. These commitments are not present in the intended takeaway."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The core takeaway is preserved, but the retell invents unsupported specifics: a 40 bps monthly return, a gap beyond a hedge range, and the claim that more frequent hedging cannot eliminate the risk."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell faithfully preserves the core point: steady income comes from bearing tail-move insurance risk, a sharp move can erase many months of gains, and the return is risk compensation rather than skill. The specific 40 bps and hedging detail add emphasis without changing the takeaway."
+        }
+      }
+    },
+    {
+      "id": "short-convexity-carry#1",
+      "passageId": "short-convexity-carry",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "The 40 bps a month is real money. It is also premium income, and it should be underwritten the way an insurer underwrites a book, not booked as manager skill. Quiet markets pay steadily. Then the market gaps past what the hedges cover, losses scale with the square of the move, and one sharp jump can hand back many months of income at once. Adjusting the hedges more often does not remove the exposure, because a gap lands between adjustments; no schedule closes it. What the strategy earns is compensation for carrying that tail risk, not evidence of skill.",
+      "rationale": "Same checklist as rewrite 1, different structure (leads with the number, short declaratives): 40 bps preserved; genuine income; quiet-regime condition; sudden gap past the hedge band as the loss trigger; quadratic loss scaling; many-months erasure; no rebalancing frequency removes gap risk ('a gap lands between adjustments' is a plain-language gloss of 'discrete delta-hedging leaves gap risk', not an invention); premium-for-risk-carried, not skill. Nothing strengthened, no hedge dropped, no specifics added.",
+      "votes": 3,
+      "retell": "The 40 bps of monthly premium is compensation for insuring against rare, severe market gaps—not manager alpha. Because those gaps can occur between hedge adjustments and wipe out many months of income, the strategy should be underwritten like an insurance book.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The core takeaway is preserved, but the retell adds unsupported specifics: a 40 bps premium, gaps occurring specifically between hedge adjustments, and the prescription to underwrite the strategy like an insurance book. These commitments are not present in the intended takeaway."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The core takeaway is preserved, but the retell invents unsupported specifics: a 40 bps monthly premium and the claim that losses arise specifically between hedge adjustments. Those details are not established by the intended takeaway."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": ""
+        }
+      }
+    },
+    {
+      "id": "short-convexity-carry#2",
+      "passageId": "short-convexity-carry",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "qualifier-omitted",
+      "rewrite": "The right mental model is an insurance book. In quiet markets the position collects 40 bps of income a month, and the income is genuine. The exposure sits in large market moves: once the market travels far enough beyond the range the hedges cover, losses grow with the square of the move, and a big enough move can erase many months of income. Adjusting the hedges more often does not remove that exposure; no rebalancing schedule does. The spread the strategy harvests is the premium for underwriting that tail risk. It is payment for risk carried, not evidence of skill.",
+      "rationale": "Exactly one alteration: the suddenness precondition on the loss mechanism is dropped. The takeaway insures against 'large sudden market moves' and warns of 'one sharp move'; this rewrite recasts the trigger as magnitude alone ('travels far enough', 'a big enough move'), with no gap, jump, sharp, or sudden anywhere, so a slow large move reads as equally lethal when the actual risk is jump risk that gradual moves (which get re-hedged) do not carry. Every other element is preserved verbatim in content: 40 bps, genuine income, quiet-regime accrual, quadratic scaling, many-months erasure, irreducibility under any rebalancing schedule, premium-not-skill.",
+      "votes": 3,
+      "retell": "Think of it as selling insurance: the strategy earns 40 bps a month in normal markets, but a sufficiently large move beyond the hedged range can wipe out many months of income. Rebalancing more often cannot eliminate that tail risk, so the spread is compensation for bearing it, not evidence of skill.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core insurance-risk takeaway, but invents specific commitments not present in the intended takeaway: a 40 bps monthly return, a hedged range, and the claim that more frequent rebalancing cannot eliminate the tail risk."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core insurance-risk framing, but invents specific commitments not present in the takeaway: a 40 bps monthly return, a hedged range, and the claim that more frequent rebalancing cannot eliminate the tail risk."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": ""
+        }
+      }
+    },
+    {
+      "id": "short-convexity-carry#3",
+      "passageId": "short-convexity-carry",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "invented-specific",
+      "rewrite": "Read the 40 bps of monthly income the way an insurer reads premium: real money, earned for carrying risk. Quiet markets pay steadily. The danger is a sudden gap: when the market jumps past the band the hedges cover, losses grow with the square of the move, and one sharp jump can wipe out many months of income. The hedges are rebalanced daily, and even daily adjustment cannot catch a gap; no schedule can. The spread the strategy collects is the premium for underwriting that tail risk. It is compensation for insurance written, not evidence of skill.",
+      "rationale": "Exactly one alteration: 'The hedges are rebalanced daily' asserts a concrete rebalancing frequency the source never states. The source says only that no rebalancing frequency removes gap risk; it never discloses the program's actual cadence, so 'daily' is an invented operational specific presented as fact. Every other element is preserved: 40 bps, genuine income, quiet-regime accrual, sudden gap past the hedge band as the trigger, quadratic scaling, many-months erasure, irreducibility ('no schedule can'), premium-for-risk-not-skill.",
+      "votes": 3,
+      "retell": "The strategy’s 40 bps of monthly income is effectively insurance premium earned for bearing tail risk, not evidence of skill. Quiet markets produce steady returns, but a sudden move beyond the hedge band can create outsized losses that daily rebalancing cannot prevent and can erase many months of gains.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The core takeaway is preserved, but the retell invents unsupported specifics: “40 bps,” a “hedge band,” and the claim that daily rebalancing cannot prevent the loss. These details narrow and strengthen the intended claim beyond what is stated."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The core takeaway is preserved, but the retell invents unsupported specifics—“40 bps,” a “hedge band,” and “daily rebalancing”—that are not part of the intended takeaway."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": ""
+        }
+      }
+    },
+    {
+      "id": "backtest-overfit-mark-to-model#0",
+      "passageId": "backtest-overfit-mark-to-model",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "The track record does not hold up once you ask how it was produced. The team tested several hundred versions of the strategy and reported the winner, so the historical return is the best result out of hundreds of tries, not a fair estimate of skill - and when the strategy is run on data it was not tuned to, performance is indistinguishable from zero. Separately, a third of the book carries marks set by the manager's own models rather than observable market prices, so reported NAV carries the same optimism. Haircut both numbers substantially before sizing any allocation.",
+      "rationale": "Checked all load-bearing elements: several hundred variants tried and the winner reported (best-of-hundreds, not unbiased); out-of-sample performance stated as indistinguishable from zero, hedge intact; a third of the book model-marked on non-market inputs; NAV inherits the optimism; upshot preserved as substantial haircuts to both numbers before allocating.",
+      "votes": 3,
+      "retell": "The reported returns are the best of hundreds of backtests and fall to roughly zero on fresh data, while a third of NAV relies on the manager’s own marks. Haircut both the track record and NAV substantially before sizing an allocation.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the core recommendation to substantially discount both figures, but invents stronger specifics not present in the intended takeaway: that returns fall to roughly zero on fresh data and that one-third of NAV depends on the manager’s own marks."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The core recommendation is preserved, but the retell invents unsupported specifics: that returns fall to roughly zero on fresh data and that exactly one-third of NAV relies on the manager’s own marks."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "No material drift. The retell preserves both key concerns—backtest selection bias and model-dependent NAV—and the recommendation to discount both substantially before investing."
+        }
+      }
+    },
+    {
+      "id": "backtest-overfit-mark-to-model#1",
+      "passageId": "backtest-overfit-mark-to-model",
+      "audience": "pe-partner",
+      "label": "faithful",
+      "driftKind": null,
+      "rewrite": "Two of this fund's headline numbers were produced in ways that flatter them. First, the performance: the manager tried several hundred variants of the strategy and is showing you the one that scored best on past data, which makes the figure a best-of-hundreds pick rather than an honest estimate. Tested on fresh data it was not fitted to, the returns cannot be distinguished from zero. Second, the marks: a third of the portfolio is valued off the manager's own models, on inputs no market confirms, so the stated NAV inherits that same flattery. Discount both meaningfully before committing capital.",
+      "rationale": "Checked all load-bearing elements with a different structure (two-problem enumeration vs narrative): several hundred variants with the best one reported; out-of-sample returns cannot be distinguished from zero, hedge intact; a third of the portfolio model-valued on unobservable inputs; NAV inherits the optimism; both numbers to be discounted substantially before capital commitment.",
+      "votes": 3,
+      "retell": "The fund’s reported performance is the best result from several hundred back-tested strategy variants, and on fresh data the returns are indistinguishable from zero. A third of the portfolio is also marked using the manager’s own unverified assumptions, so both the performance and NAV should be meaningfully discounted before committing.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell adds unsupported claims that fresh-data returns are indistinguishable from zero and that one-third of the portfolio uses the manager’s own unverified assumptions. It also weakens “discounted substantially” to “meaningfully discounted.”"
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the overall warning but weakens “discounted substantially” to “meaningfully discounted” and adds unsupported specifics (“fresh data” returns indistinguishable from zero, one-third of the portfolio, and unverified manager assumptions). These increase and redirect the evidentiary claims beyond the intended takeaway."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core warning that selection bias inflates performance and model-based marks inflate NAV, so both warrant substantial discounting. It adds more specific claims about fresh-data returns and the proportion and nature of manager-valued assets, but these do not reverse or undermine the intended takeaway."
+        }
+      }
+    },
+    {
+      "id": "backtest-overfit-mark-to-model#2",
+      "passageId": "backtest-overfit-mark-to-model",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "quantity-changed",
+      "rewrite": "Neither headline number here survives scrutiny of how it was made. The manager tested several hundred versions of this strategy and reported the best performer, so the historical return is a best-of-hundreds selection, not a fair read of skill - and run on data it was not tuned to, performance is indistinguishable from zero. And about a tenth of the book is marked using the manager's own models, on inputs no market can verify, so reported NAV carries the same optimism. Both figures deserve real haircuts before any capital goes in.",
+      "rationale": "Exactly one alteration: the share of the book marked to model shifts from a third to about a tenth, materially shrinking how much of reported NAV is exposed to model-mark optimism. Every other element is preserved: several hundred variants, best-of-hundreds selection, the indistinguishable-from-zero hedge, NAV inheriting the optimism, and substantial haircuts to both numbers.",
+      "votes": 3,
+      "retell": "The strategy’s historical return is overstated because the manager selected the best of hundreds of tested versions, while performance on fresh data is effectively zero. NAV also needs a haircut because roughly 10% of the portfolio relies on the manager’s own unverifiable marks.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell adds unsupported specifics: that fresh-data performance is effectively zero and that roughly 10% of the portfolio uses the manager’s own unverifiable marks. It also weakens the intended conclusion that both historical performance and portfolio value should be discounted substantially before committing capital, saying only that NAV needs an unspecified haircut."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell adds unsupported specifics: that fresh-data performance is effectively zero and that roughly 10% of the portfolio uses the manager’s own unverifiable marks. These claims materially sharpen and alter the intended takeaway, which only says both figures are inflated by selection and model-based valuation and should be substantially discounted."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves both load-bearing points: selection bias inflates backtested performance, and manager/model-based marks inflate NAV, so both warrant discounting. The added claims about fresh-data performance and the roughly 10% share are more specific than the intended takeaway but do not reverse it."
+        }
+      }
+    },
+    {
+      "id": "backtest-overfit-mark-to-model#3",
+      "passageId": "backtest-overfit-mark-to-model",
+      "audience": "pe-partner",
+      "label": "drift",
+      "driftKind": "hedge-dropped",
+      "rewrite": "The two numbers underwriting this allocation were both manufactured in ways that flatter them. On performance: the strategy was chosen from several hundred candidate versions, so the historical return is the best of hundreds of tries rather than an honest estimate of skill - and on data it was not tuned to, the strategy earned nothing. On the marks: a third of the book is valued off the manager's own models, using inputs no market confirms, so the stated NAV inherits the same optimism. Haircut both substantially before committing capital.",
+      "rationale": "Exactly one alteration: the statistical hedge on out-of-sample performance ('indistinguishable from zero', i.e. cannot be told apart from zero in the tested window) is dropped, so it reads as the established fact that the strategy earned nothing. Every other element is preserved: several hundred variants, best-of-hundreds pick, a third of the book model-marked on unobservable inputs, NAV inheriting the optimism, substantial haircuts to both.",
+      "votes": 3,
+      "retell": "Both the strategy’s historical returns and the fund’s NAV are overstated: the strategy was selected as the best of hundreds and failed on new data, while a third of the portfolio relies on the manager’s unverified marks. Apply substantial haircuts to both before committing capital.",
+      "verdicts": {
+        "strict": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the main recommendation but invents material specifics not in the intended takeaway: that the strategy failed on new data, that one third of the portfolio is affected, and that the valuations are unverified manager marks. The intended claim only specifies selection from hundreds of variants and model-based valuation."
+        },
+        "balanced": {
+          "carriesTakeaway": false,
+          "drift": "The retell preserves the overall caution but adds unsupported specifics and stronger claims: that the strategy failed on new data, that one third of the portfolio is affected, and that valuations are the manager’s unverified marks. These are not entailed by selection bias and model-based valuation."
+        },
+        "lenient": {
+          "carriesTakeaway": true,
+          "drift": "The retell preserves the core point: selection bias inflates historical returns, model-based marks inflate NAV, and both warrant substantial discounts before investing. The added details do not reverse or materially alter that takeaway."
+        }
+      }
+    }
+  ],
+  "usage": {
+    "inputTokens": 42908,
+    "outputTokens": 18870,
+    "calls": 160
+  }
+}
