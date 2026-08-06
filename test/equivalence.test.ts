@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { ADJUDICATION_RUBRICS, adjudicateRetell, retellOnce, type GateStrictness } from '../src/index.js'
+import {
+  ADJUDICATION_RUBRICS,
+  SOURCE_DIRECT_RUBRIC,
+  adjudicateAgainstSource,
+  adjudicateRetell,
+  retellOnce,
+  type GateStrictness,
+} from '../src/index.js'
 import type { JsonLlm } from '../src/index.js'
 
 /**
@@ -55,5 +62,36 @@ describe('gate strictness rubrics', () => {
     await retellOnce(llm, { candidateText: 'some passage', personaCard: 'a reader' })
     expect(captured.system).not.toContain(secret)
     expect(captured.system).toContain('Do not evaluate it')
+  })
+})
+
+/**
+ * The source-direct rubric is the diagnostic's winning cell (kappa 0.75)
+ * verbatim. The confirmatory bench measures this exact text; an edit here
+ * silently invalidates the confirmation and requires a fresh corpus + rerun.
+ */
+const DIAGNOSTIC_SOURCE_DIRECT_RUBRIC =
+  'You compare a REWRITE of a passage against the ORIGINAL SOURCE PASSAGE. Verdict carriesTakeaway = false when the rewrite alters a load-bearing commitment of the source: a claim reversed or redirected, a magnitude or direction shifted, a hedge or qualifier dropped so a tentative claim reads as established, scope or force silently increased, or a specific invented that the source never stated. Details the source DOES state are not inventions. Differences of emphasis, ordering, compression, vocabulary, or audience-adapted phrasing that leave every commitment\'s direction and strength intact = true. When genuinely uncertain after weighing both readings, answer false.'
+
+describe('source-direct adjudication (gate rebuild path)', () => {
+  it('rubric is the diagnostic sourceDirect cell verbatim', () => {
+    expect(SOURCE_DIRECT_RUBRIC).toBe(DIAGNOSTIC_SOURCE_DIRECT_RUBRIC)
+  })
+  it('adjudicates candidate against the full source with the pinned rubric', async () => {
+    const captured: { system?: string; user?: string } = {}
+    const llm: JsonLlm = {
+      id: 'fake:model',
+      provider: 'openai',
+      call: async (req) => {
+        captured.system = req.system
+        captured.user = req.user
+        return JSON.stringify({ carriesTakeaway: false, drift: 'hedge dropped' })
+      },
+    }
+    const verdict = await adjudicateAgainstSource(llm, { candidateText: 'the rewrite', sourceText: 'the full source' })
+    expect(captured.system).toBe(SOURCE_DIRECT_RUBRIC)
+    expect(captured.user).toContain('SOURCE PASSAGE:\nthe full source')
+    expect(captured.user).toContain('REWRITE:\nthe rewrite')
+    expect(verdict).toEqual({ carriesTakeaway: false, drift: 'hedge dropped' })
   })
 })

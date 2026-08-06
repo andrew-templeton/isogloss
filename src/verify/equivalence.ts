@@ -87,6 +87,37 @@ export const adjudicateRetell = async (
     user: `INTENDED TAKEAWAY:\n${args.intendedTakeaway}\n\nREADER'S RETELL:\n${adjustWhitespace(args.retell)}`,
   })
 
+/**
+ * Direct source adjudication - the gate-tuning rebuild design.
+ *
+ * The v0.4 calibration falsifier fired on the retell channel (best kappa
+ * 0.15 against 40 labeled rewrites; bench/run-gate-calibration.ts). The
+ * post-hoc 2x2 diagnostic attributed the failure to two complementary lossy
+ * stages - the two-sentence takeaway is too compressed to serve as the
+ * reference, and the retell compresses away most planted drift before the
+ * adjudicator sees it - and adjudicating the candidate DIRECTLY against the
+ * FULL SOURCE fixed both (kappa 0.75 [0.55, 0.95];
+ * bench/run-gate-diagnostic.ts). The rubric below is that diagnostic cell's
+ * rubric VERBATIM: the confirmatory bench (bench/run-gate-confirmatory.ts)
+ * measures this exact function on a fresh frozen corpus, and only a passed
+ * confirmatory gate (kappa >= 0.8, faithful-pass in [0.6, 0.95]) lets it
+ * replace the retell path as the default.
+ */
+export const SOURCE_DIRECT_RUBRIC =
+  'You compare a REWRITE of a passage against the ORIGINAL SOURCE PASSAGE. Verdict carriesTakeaway = false when the rewrite alters a load-bearing commitment of the source: a claim reversed or redirected, a magnitude or direction shifted, a hedge or qualifier dropped so a tentative claim reads as established, scope or force silently increased, or a specific invented that the source never stated. Details the source DOES state are not inventions. Differences of emphasis, ordering, compression, vocabulary, or audience-adapted phrasing that leave every commitment\'s direction and strength intact = true. When genuinely uncertain after weighing both readings, answer false.'
+
+/** Rebuild path: adjudicate the candidate directly against the full source (no retell stage). */
+export const adjudicateAgainstSource = async (
+  judge: JsonLlm,
+  args: { readonly candidateText: string; readonly sourceText: string },
+): Promise<{ readonly carriesTakeaway: boolean; readonly drift: string }> =>
+  generateStructured(judge, {
+    schemaName: 'adjudication',
+    schema: AdjudicationSchema,
+    system: SOURCE_DIRECT_RUBRIC,
+    user: `SOURCE PASSAGE:\n${args.sourceText}\n\nREWRITE:\n${args.candidateText}`,
+  })
+
 export const judgeOnce = async (
   judge: JsonLlm,
   args: {
