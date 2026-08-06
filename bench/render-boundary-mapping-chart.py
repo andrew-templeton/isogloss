@@ -50,6 +50,7 @@ axis = {
     "tickColor": ZINC600,
     "labelFontSize": 12,
     "titleFontSize": 13,
+    "labelLimit": 260,
 }
 
 spec = {

@@ -194,27 +194,39 @@ export type BoundaryMapping = {
 }
 
 /**
- * Maps a term ACROSS the isogloss boundary: keeps the SOURCE register's
- * reading of the term (the author's intended sense - never the target's
- * misreading) and ranks candidate target-side vocabulary by proximity to
- * it. The candidates are typically the target audience's Zipf-residual
- * distinctive terms (common in their field, rare ambient) - embed them
- * once, retain, and the mapping becomes direct nearest-neighbor distances.
+ * Maps a term ACROSS the isogloss boundary: ranks candidate target-side
+ * vocabulary by embedding proximity to the term. The candidates are typically
+ * the target audience's Zipf-residual distinctive terms (common in their
+ * field, rare ambient) - embed them once, retain, and the mapping becomes
+ * direct nearest-neighbor distances.
+ *
+ * Default is RAW similarity - no register prefix. Measured 2026-08-06 on the
+ * frozen term-pair corpus (bench/results/boundary-mapping.json): raw
+ * nearest-neighbor retrieves the true cross-register equivalent at 0.875
+ * top-3 while the register-prefixed variant loses ground in every block
+ * (0.792 pooled, delta -0.083), and residual-to-residual matching collapses
+ * outright (0.333) - the residual channel detects THAT a register bends a
+ * term, it does not encode WHERE the term lands.
+ *
+ * `fromRegister` remains as an opt-in for genuinely ambiguous collision terms
+ * ("holdout", "control"), where pinning the SOURCE register's reading (the
+ * author's intended sense - never the target's misreading) is the point.
+ * That disambiguation path is NOT covered by the 2026-08-06 corpus (its
+ * queries are register-native phrasings, mostly unambiguous); it stays
+ * unmeasured until an ambiguous-query set exists.
  */
 export const mapAcrossBoundary = async (
   embedder: Embedder,
   term: string,
   opts: {
-    readonly fromRegister: string
+    readonly fromRegister?: string
     readonly candidates: readonly string[]
     readonly limit?: number
   },
 ): Promise<readonly BoundaryMapping[]> => {
   if (opts.candidates.length === 0) return []
-  const [sourceVec, ...candidateVecs] = await embedder.embed([
-    `${opts.fromRegister}: ${term}`,
-    ...opts.candidates,
-  ])
+  const query = opts.fromRegister === undefined ? term : `${opts.fromRegister}: ${term}`
+  const [sourceVec, ...candidateVecs] = await embedder.embed([query, ...opts.candidates])
   const ranked = opts.candidates
     .map((candidate, i) => ({
       candidate,

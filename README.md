@@ -22,7 +22,7 @@ So "make this readable for X" decomposes into measurable operations:
 - **Plan**: route each finding through a closed treatment menu - `substitute` (audience owns the concept under other words), `introduce-then-use` (a load-bearing coinage: `pre-agreed checkpoints ("gates")`), `hover-gloss` (zero marginal cost when the surface supports hover - but never for collision terms, since the reader who misreads confidently has no reason to hover), `inline-gloss`, `link-out`. The plan is the cheapest edit set that clears the constraints - hence *lowest-energy*.
 - **Rephrase**: an LLM rewrite conditioned on the plan, with the audience's native vocabulary injected as the sanctioned replacement lexicon and a hard ban list (rewriting at scale otherwise re-introduces the stylistic signature of LLM prose). The producer sees the author's intended takeaway; the judges never do.
 - **Verify** (two-sided, both required, never traded off against each other):
-  - **Fidelity** - a blinded judge *plays the target reader*, retells the candidate in two sentences without seeing the source or the intent, and a separate adjudication compares the retell to the frozen intended takeaway. All judges must affirm (dissent = revise, the cheap error). Judges should come from a **different provider** than the producer: same-family judges share the producer's blind spots.
+  - **Fidelity** - a blinded judge *plays the target reader*, retells the candidate in two sentences without seeing the source or the intent, and a separate adjudication compares the retell to the frozen intended takeaway. All judges must affirm (dissent = revise, the cheap error). Judges should come from a **different provider** than the producer: same-family judges share the producer's blind spots. Calibrated against 40 labeled drift/faithful rewrites, this retell design **failed its pre-registered gate** (best kappa 0.15) - the diagnosis and the measured rebuild are in [the calibration section](#can-the-gate-see-labeled-drift-calibration).
   - **Legibility** - deterministic: flagged-term and collision counts down, non-native token rate down, no overloaded folds.
 
 ## Worked example
@@ -107,6 +107,33 @@ An adversarial review of the program correctly noted the tournament cannot separ
 
 The kill condition half-fired and half-held, which is the informative outcome: the measurement-and-plan layer alone gets you the audited vocabulary shift, and the gate-and-revise loop is what makes the takeaway *land* - it beats its own ungated twin 16-4 on the dimension it exists for. This also resolves the tournament's puzzle (isogloss's judged fidelity sitting at zero): against arms that move differently the fidelity read was confounded by movement itself; against its identical-movement twin, the gate's contribution is unambiguous.
 
+### Can the gate see labeled drift? (calibration)
+
+The ablation is a *relative* claim - the gate beats its ungated twin. v0.4 asks the absolute one: given rewrites with **known** drift labels, does the gate's verdict agree with the labels?
+
+The corpus: 40 rewrites over 8 source passages - 20 faithful, 20 each carrying one planted drift across six kinds (quantity changed, hedge dropped, claim strengthened, implication flipped, qualifier omitted, invented specific) - authored by Claude-family agents blind to the instrument, attacked by three adversarial refuter passes, and frozen + committed **before** any scoring. Judge: `openai:gpt-5.6-sol` (label author and instrument from different providers). One retell per item (the retell is strictness-independent), then three adjudication rubrics - `strict` (the shipped v0.2 text, verbatim), `balanced`, `lenient` - score the *same* retell. Pre-registered unlock: some rubric reaches Cohen's kappa >= 0.8 against the frozen labels with a faithful-pass rate in [0.6, 0.95]. Pre-registered falsifier: best kappa < 0.5. Full data in [`bench/results/gate-calibration.json`](./bench/results/gate-calibration.json); reproduce with `bench/run-gate-calibration.ts`.
+
+![Gate calibration](./assets/gate-calibration.svg)
+
+**The falsifier fired.** No rubric on the retell channel separates strictness from accuracy - the dial trades pass rates without buying agreement:
+
+| rubric | kappa [95% CI] | faithful rewrites passed | labeled drift caught |
+|---|---|---|---|
+| strict (shipped) | -0.05 [-0.25, +0.10] | 5% | 90% |
+| balanced | 0.00 [-0.25, +0.25] | 20% | 80% |
+| lenient | 0.15 [0.00, +0.30] | 100% | 15% |
+
+The shipped rubric sits *below chance*: it rejects 95% of faithful rewrites while catching 90% of drift, which is what a coin that almost always says "fail" looks like. A post-hoc 2x2 diagnostic (exploratory, on the now-spent corpus - it can attribute the failure but cannot pass any gate) crossed the **reference** the adjudicator compares against (frozen two-sentence takeaway vs full source) with the **channel** (retell vs direct adjudication of the candidate):
+
+| kappa | retell channel | direct adjudication |
+|---|---|---|
+| vs frozen takeaway | 0.00 | 0.25 |
+| vs full source | 0.05 | **0.75** [0.55, 0.95] |
+
+Two lossy stages, and they are complementary: the takeaway reference is so compressed that faithful source details read as inventions against it, and the retell channel compresses away most of the planted drift before the adjudicator ever sees it. Fixing either alone leaves kappa near zero; fixing both - adjudicate the candidate **directly against the full source** - reaches kappa 0.75 at a 90% faithful-pass rate ([`bench/results/gate-diagnostic.json`](./bench/results/gate-diagnostic.json); `bench/run-gate-diagnostic.ts`). That cell is the rebuild design. Because it is post-hoc on a spent corpus it confirms nothing by itself: the tree's gate-tuning node holds the confirmatory bar (fresh frozen corpus, kappa >= 0.8, faithful-pass in [0.6, 0.95]) and its falsifier stays live.
+
+Until that lands, read `verifyEquivalence` as measuring "does a compressed retell match a compressed takeaway" - a strict-but-noisy proxy biased toward false rejection. The bias is the cheap direction (a wrongly-rejected rewrite costs a revise, not a published drift), but it is not free: the tournament's 10/10 first-pass revision rate is consistent with exactly this over-rejection. The rubrics ship as `ADJUDICATION_RUBRICS` with a `strictness` option on `verifyEquivalence`, and the two stages are exported separately (`retellOnce`, `adjudicateRetell`) so the direct-adjudication rebuild is a composition, not a fork.
+
 ## The frontier dial
 
 The tournament made the fidelity-legibility trade visible; the dial picks your point on it. `lambda` in `[0,1]` (five named presets) sets how much semantic movement the rewrite spends buying legibility:
@@ -189,6 +216,7 @@ import {
   frontierPolicy, frontierPresets,           // the fidelity-legibility dial
   rephrase, scanBanned, scanFrozen,          // audience-grounded rewriting
   verifyEquivalence, legibilityDelta,        // the two-sided gate
+  retellOnce, adjudicateRetell,              // its stages, separable (see gate calibration)
   openAiLlm, anthropicLlm, usageLedger,      // structured-output adapters + token accounting
   openAiEmbedder, sweepCollisions,           // embedding layer (see below)
   mapAcrossBoundary, semanticLoss,
@@ -298,15 +326,29 @@ The n=64 experiment settles it. Four register-pair blocks (lawyer/scientist, exe
 
 ### Translation across the boundary
 
-When a collision is confirmed, `mapAcrossBoundary` does the translation: it keeps the **source** register's reading of the term (the author's intended sense - never the target's misreading) and ranks the target audience's candidate vocabulary by embedding proximity:
+When a collision is confirmed, `mapAcrossBoundary` does the translation: rank the target audience's candidate vocabulary by embedding proximity to the term. v0.4 measured **which geometry should do the ranking**, on a frozen corpus of 48 cross-register concept pairs plus hard negatives (4 register-pair blocks, zero content-word overlap between paired phrasings - `sequester the jury` / `blind the raters` - authored blind to the instrument, committed before scoring). Four arms cut from one embedding batch; pre-registered falsifier: raw nearest-neighbor >= the shipped register-prefixed arm. Full data in [`bench/results/boundary-mapping.json`](./bench/results/boundary-mapping.json); reproduce with `bench/run-boundary-mapping.ts`.
+
+![Boundary mapping](./assets/boundary-mapping.svg)
+
+| arm | top-3 [95% CI] | top-1 |
+|---|---|---|
+| raw nearest-neighbor | **0.875** [0.771, 0.958] | 0.500 |
+| prefixed source (the v0.3 default) | 0.792 [0.688, 0.896] | 0.458 |
+| prefixed both sides | 0.813 [0.708, 0.917] | 0.500 |
+| residual-to-residual | 0.333 [0.208, 0.458] | 0.167 |
+
+**The falsifier fired**: raw similarity beat the register prefix in every block (paired top-3 delta -0.083, CI [-0.188, 0.000]). And the residual arm - matching the registers' *bend directions* instead of the terms - collapses to a third of raw, which completes the story the calibration experiment started: the residual channel detects **that** a register bends a term (cross-register distance, AUC 0.875-0.898 above) but not **where the concept lands** in the other register. Concept identity travels in the raw vector; the register pull is a detector, not a map.
+
+So v0.4 flips the default: `mapAcrossBoundary` ranks by raw similarity, and `fromRegister` is an opt-in disambiguator:
 
 ```ts
 const ranked = await mapAcrossBoundary(embedder, 'holdout', {
-  fromRegister: 'an ML engineer',
   candidates: audienceConceptCloud(peAudience),   // their owned concepts + native lexicon
 })
 // -> [{ candidate: 'validation on withheld data', similarity: 0.71 }, ...]
 ```
+
+One honest limit: the corpus's queries were full unambiguous phrasings, so the bench never tested a genuinely ambiguous bare term (`holdout` alone, which needs the author's intended sense pinned). The prefix survives for that case - explicitly unmeasured until an ambiguous-query corpus exists.
 
 ### The retained lexicon (direct distances, no re-embedding)
 
@@ -319,7 +361,7 @@ const vectors = await embedLexicon(embedder, distinctive.map((d) => d.term), {
 })
 ```
 
-After that, every mapping or collision check against this audience is vector arithmetic on disk - no API calls. And the cost ceiling is a non-issue at any scale that matters: the entire wordfreq `large_en` vocabulary is 321,180 words; at roughly 1.3 tokens per word that is ~420k embedding tokens, about **$0.05** at current large-embedding prices to embed *every English word* once. A per-audience lexicon of a few hundred terms is a rounding error, which is why "embed the residual terms and retain them" is the default recipe, not an optimization.
+After that, every mapping or collision check against this audience is vector arithmetic on disk - no API calls. The retained vectors are **raw** term embeddings, not register residuals - the boundary-mapping measurement above is why: raw similarity is what carries concept identity across registers, so raw vectors are what the lexicon must store. And the cost ceiling is a non-issue at any scale that matters: the entire wordfreq `large_en` vocabulary is 321,180 words; at roughly 1.3 tokens per word that is ~420k embedding tokens, about **$0.05** at current large-embedding prices to embed *every English word* once. A per-audience lexicon of a few hundred terms is a rounding error, which is why "embed the distinctive terms and retain them" is the default recipe, not an optimization.
 
 ### Semantic loss, directly
 
@@ -346,6 +388,8 @@ const lines = manifoldPlanLines(report)   // treatment plan, foreign concepts ab
 
 Concepts that land **near** an owned concept get substituted toward it (`distributional shift -> the customer mix changes`). Concepts that land **foreign** (residual above threshold) cannot be substituted - they must be *introduced*, and the report names the nearest owned concept to introduce them through. That is the difference between translating a sentence and teaching a chapter, made numeric.
 
+v0.4 measured the substitution question directly. Over 80 labeled cross-register pairs from the frozen term-pair corpus (true equivalents as positives, adjacent-concept hard negatives as negatives), a cosine threshold chosen **leave-one-block-out** - picked on three register-pair blocks, applied to the held-out fourth, so the threshold never sees its own test data - classifies concept equivalence at **0.825 accuracy** [0.738, 0.900], pooled AUC 0.869. The pre-registered gate (>= 0.8 on >= 20 pairs) is met, with the caveats recorded in the tree rather than smoothed over: the CI straddles the bar, the hardest block (clinician/statistician) folds at 0.70, and the node's falsifier - surface synonymy that passes the threshold but fails the fidelity gate downstream - is not exercised by this bench and stays live. Full data in [`bench/results/concept-equivalence.json`](./bench/results/concept-equivalence.json); reproduce with `bench/run-concept-equivalence.ts`.
+
 ## The ambient baseline (what "normal English" means here)
 
 Every legibility judgment is relative to an ambient-English frequency table. v0.2 changes the default:
@@ -367,7 +411,7 @@ The tree lives at [`tree/tech-tree.ts`](./tree/tech-tree.ts) as data with rules,
 
 - Every node carries a **measurable unlock gate** (what evidence advances it) and a **falsifier** (what evidence kills it). A node without a falsifier is not admitted.
 - Statuses are evidence-backed: `measured` requires bench results in-repo, `shipped` requires unit tests, and a structural validator enforces the honesty constraint - nothing built may rest on a planned foundation ([`test/tree.test.ts`](./test/tree.test.ts)).
-- Falsifiers here actually run. Three have fired or been exercised and are recorded in the nodes rather than erased: the DiD sub-claim of collision geometry died at the n=64 gate (demoted to a diagnostic); the frontier sweep inverted the naive expectation that verbatim maximizes fidelity (a standing re-test); and the gate-ablation kill test ran and *did not* fire (the gate survives on judged fidelity - see the ablation section above).
+- Falsifiers here actually run. Five have fired or been exercised and are recorded in the nodes rather than erased: the DiD sub-claim of collision geometry died at the n=64 gate (demoted to a diagnostic); the frontier sweep inverted the naive expectation that verbatim maximizes fidelity (a standing re-test); the gate-ablation kill test ran and *did not* fire (the gate survives on judged fidelity); the gate-calibration falsifier **fired** (no retell-channel rubric reaches kappa 0.5 against labeled drift - the node dropped back to `building` with a direct-adjudication rebuild gate); and the boundary-mapping falsifier **fired** (raw similarity beats the register prefix, so the shipped default flipped to raw and the node records the loss).
 - Measured statuses are pinned to the provider model ids in their evidence files; a deprecated or revised model demotes the node to `shipped` until the bench is re-run.
 - The tree has survived one adversarial review (2026-08-05: twelve attack classes, self-refutation protocol, verdict admissible) and the seven surviving findings - trophy-gates, apex edges the done-criterion never exercised, a vacuously-passable clause behind a saturated gate, label provenance, evidence staleness, embedder-version decay, dangling anchors - were fixed in the artifact rather than argued with.
 
@@ -378,7 +422,7 @@ The diagram is rendered from the data by [`tree/render.ts`](./tree/render.ts); e
 - Collision terms are the highest-severity class and are invisible to frequency math by construction. The shipped presets carry hand-curated lists; the embedding sweep is the scalable screen (cross-register and first-order-bend statistics confirmed at n=64; DiD demoted to a diagnostic by the same experiment), and a persona-model sweep remains the highest-precision source.
 - v0 plans greedily per finding. The global minimum-energy formulation (joint edit selection under fold constraints) is an open problem, deliberately documented rather than hand-waved.
 - Fold caps (~4 novel quanta) are calibrated priors, not laws: ship them advisory, then re-fit from persona-battery overload evidence on your own corpus.
-- One judge is a demo; production use wants two judges from two providers (AND-gate) plus a calibration battery of known-equivalent and known-divergent pairs before the gate is trusted.
+- One judge is a demo; production use wants two judges from two providers (AND-gate). The calibration battery of known-faithful and known-drifted pairs now exists, and the shipped retell design failed it (best kappa 0.15 against labeled drift); the measured fix - adjudicate directly against the full source, kappa 0.75 on the diagnostic - awaits its confirmatory run on fresh data. Until then, trust the gate as a strict noisy filter, not a truth oracle.
 - The tournament's legibility judge role-plays the target audience; that is a proxy for real readers, not a measurement of them. The BT abilities rank *judge-preference*, and the fidelity dimension is anchored to a frozen human-written takeaway to keep the proxy honest.
 
 ## License

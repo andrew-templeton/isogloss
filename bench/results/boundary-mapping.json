@@ -1,0 +1,688 @@
+{
+  "embedder": "openai:text-embedding-3-large",
+  "corpus": "bench/term-pairs.json (frozen + committed before this run)",
+  "design": "per register-A phrasing, retrieve the register-B equivalent from the block candidate pool (true B terms + hard negatives); 4 arms from one embedding batch",
+  "queries": 48,
+  "candidatesPerBlock": {
+    "lawyer-scientist": 20,
+    "exec-mleng": 20,
+    "structeng-swarch": 20,
+    "clinician-statistician": 20
+  },
+  "preRegistered": {
+    "unlockCriterion": "prefixedSource pooled top-3 >= 0.8 AND paired top-3 delta (prefixedSource - rawNN) > 0 with stratified bootstrap CI excluding 0",
+    "falsifierCriterion": "rawNN pooled top-3 >= prefixedSource pooled top-3",
+    "unlockMet": false,
+    "falsifierFired": true
+  },
+  "perArm": {
+    "rawNN": {
+      "top1": 0.5,
+      "top3": 0.875,
+      "top3Ci": {
+        "lo": 0.7708333333333334,
+        "hi": 0.9583333333333334
+      },
+      "meanRank": 2.5833333333333335
+    },
+    "prefixedSource": {
+      "top1": 0.4583333333333333,
+      "top3": 0.7916666666666666,
+      "top3Ci": {
+        "lo": 0.6875,
+        "hi": 0.8958333333333334
+      },
+      "meanRank": 2.9791666666666665
+    },
+    "prefixedBoth": {
+      "top1": 0.5,
+      "top3": 0.8125,
+      "top3Ci": {
+        "lo": 0.7083333333333334,
+        "hi": 0.9166666666666666
+      },
+      "meanRank": 2.4166666666666665
+    },
+    "residual": {
+      "top1": 0.16666666666666666,
+      "top3": 0.3333333333333333,
+      "top3Ci": {
+        "lo": 0.20833333333333334,
+        "hi": 0.4583333333333333
+      },
+      "meanRank": 8.3125
+    }
+  },
+  "deltas": {
+    "prefixedSource-minus-rawNN": {
+      "top3Delta": -0.08333333333333337,
+      "ci": {
+        "lo": -0.1875,
+        "hi": 0
+      }
+    },
+    "prefixedBoth-minus-rawNN": {
+      "top3Delta": -0.0625,
+      "ci": {
+        "lo": -0.16666666666666674,
+        "hi": 0.04166666666666663
+      }
+    },
+    "residual-minus-rawNN": {
+      "top3Delta": -0.5416666666666667,
+      "ci": {
+        "lo": -0.6875,
+        "hi": -0.37500000000000006
+      }
+    }
+  },
+  "perBlock": {
+    "lawyer-scientist": {
+      "rawNN": {
+        "top1": 0.6666666666666666,
+        "top3": 0.9166666666666666
+      },
+      "prefixedSource": {
+        "top1": 0.5833333333333334,
+        "top3": 0.8333333333333334
+      },
+      "prefixedBoth": {
+        "top1": 0.75,
+        "top3": 1
+      },
+      "residual": {
+        "top1": 0.25,
+        "top3": 0.4166666666666667
+      }
+    },
+    "exec-mleng": {
+      "rawNN": {
+        "top1": 0.6666666666666666,
+        "top3": 1
+      },
+      "prefixedSource": {
+        "top1": 0.5833333333333334,
+        "top3": 0.9166666666666666
+      },
+      "prefixedBoth": {
+        "top1": 0.5,
+        "top3": 0.9166666666666666
+      },
+      "residual": {
+        "top1": 0.16666666666666666,
+        "top3": 0.3333333333333333
+      }
+    },
+    "structeng-swarch": {
+      "rawNN": {
+        "top1": 0.25,
+        "top3": 0.75
+      },
+      "prefixedSource": {
+        "top1": 0.3333333333333333,
+        "top3": 0.6666666666666666
+      },
+      "prefixedBoth": {
+        "top1": 0.25,
+        "top3": 0.75
+      },
+      "residual": {
+        "top1": 0.25,
+        "top3": 0.4166666666666667
+      }
+    },
+    "clinician-statistician": {
+      "rawNN": {
+        "top1": 0.4166666666666667,
+        "top3": 0.8333333333333334
+      },
+      "prefixedSource": {
+        "top1": 0.3333333333333333,
+        "top3": 0.75
+      },
+      "prefixedBoth": {
+        "top1": 0.5,
+        "top3": 0.5833333333333334
+      },
+      "residual": {
+        "top1": 0,
+        "top3": 0.16666666666666666
+      }
+    }
+  },
+  "rows": [
+    {
+      "blockId": "lawyer-scientist",
+      "termA": "rebuttable presumption",
+      "termB": "the null hypothesis",
+      "ranks": {
+        "rawNN": 2,
+        "prefixedSource": 2,
+        "prefixedBoth": 2,
+        "residual": 3
+      }
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "termA": "distinguishable on the facts",
+      "termB": "outside the scope conditions",
+      "ranks": {
+        "rawNN": 3,
+        "prefixedSource": 4,
+        "prefixedBoth": 2,
+        "residual": 11
+      }
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "termA": "chain of custody",
+      "termB": "sample provenance",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 17
+      }
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "termA": "but-for causation",
+      "termB": "the counterfactual",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 1
+      }
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "termA": "reply brief",
+      "termB": "response to reviewers",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 13
+      }
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "termA": "sequester the jury",
+      "termB": "blind the raters",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 2,
+        "prefixedBoth": 2,
+        "residual": 6
+      }
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "termA": "leading the witness",
+      "termB": "demand characteristics",
+      "ranks": {
+        "rawNN": 19,
+        "prefixedSource": 20,
+        "prefixedBoth": 1,
+        "residual": 20
+      }
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "termA": "bellwether trial",
+      "termB": "pilot study",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 7
+      }
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "termA": "filed under seal",
+      "termB": "under embargo",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 1
+      }
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "termA": "corroborating testimony",
+      "termB": "independent replication",
+      "ranks": {
+        "rawNN": 2,
+        "prefixedSource": 3,
+        "prefixedBoth": 1,
+        "residual": 12
+      }
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "termA": "rules of admissibility",
+      "termB": "inclusion criteria",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 2
+      }
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "termA": "redact the record",
+      "termB": "de-identify the dataset",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 1
+      }
+    },
+    {
+      "blockId": "exec-mleng",
+      "termA": "changing market conditions",
+      "termB": "distribution shift",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 13
+      }
+    },
+    {
+      "blockId": "exec-mleng",
+      "termA": "pilot program",
+      "termB": "canary rollout",
+      "ranks": {
+        "rawNN": 2,
+        "prefixedSource": 2,
+        "prefixedBoth": 2,
+        "residual": 3
+      }
+    },
+    {
+      "blockId": "exec-mleng",
+      "termA": "north star KPI",
+      "termB": "objective function",
+      "ranks": {
+        "rawNN": 2,
+        "prefixedSource": 1,
+        "prefixedBoth": 3,
+        "residual": 17
+      }
+    },
+    {
+      "blockId": "exec-mleng",
+      "termA": "gaming the numbers",
+      "termB": "reward hacking",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 2,
+        "prefixedBoth": 1,
+        "residual": 9
+      }
+    },
+    {
+      "blockId": "exec-mleng",
+      "termA": "fighting the last war",
+      "termB": "overfitting",
+      "ranks": {
+        "rawNN": 3,
+        "prefixedSource": 8,
+        "prefixedBoth": 3,
+        "residual": 1
+      }
+    },
+    {
+      "blockId": "exec-mleng",
+      "termA": "the do-nothing option",
+      "termB": "baseline model",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 3,
+        "prefixedBoth": 5,
+        "residual": 9
+      }
+    },
+    {
+      "blockId": "exec-mleng",
+      "termA": "risk appetite",
+      "termB": "error budget",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 20
+      }
+    },
+    {
+      "blockId": "exec-mleng",
+      "termA": "after-action review",
+      "termB": "blameless postmortem",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 15
+      }
+    },
+    {
+      "blockId": "exec-mleng",
+      "termA": "one quarter doesn't make a trend",
+      "termB": "statistically underpowered",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 2
+      }
+    },
+    {
+      "blockId": "exec-mleng",
+      "termA": "gut feel",
+      "termB": "the prior",
+      "ranks": {
+        "rawNN": 2,
+        "prefixedSource": 1,
+        "prefixedBoth": 2,
+        "residual": 15
+      }
+    },
+    {
+      "blockId": "exec-mleng",
+      "termA": "key-man risk",
+      "termB": "bus factor",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 8
+      }
+    },
+    {
+      "blockId": "exec-mleng",
+      "termA": "beyond our wheelhouse",
+      "termB": "out-of-distribution",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 3,
+        "prefixedBoth": 2,
+        "residual": 1
+      }
+    },
+    {
+      "blockId": "structeng-swarch",
+      "termA": "factor of safety",
+      "termB": "headroom",
+      "ranks": {
+        "rawNN": 5,
+        "prefixedSource": 6,
+        "prefixedBoth": 6,
+        "residual": 5
+      }
+    },
+    {
+      "blockId": "structeng-swarch",
+      "termA": "progressive collapse",
+      "termB": "cascading failure",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 1
+      }
+    },
+    {
+      "blockId": "structeng-swarch",
+      "termA": "alternate load path",
+      "termB": "failover",
+      "ranks": {
+        "rawNN": 6,
+        "prefixedSource": 8,
+        "prefixedBoth": 4,
+        "residual": 3
+      }
+    },
+    {
+      "blockId": "structeng-swarch",
+      "termA": "structural fuse",
+      "termB": "circuit breaker",
+      "ranks": {
+        "rawNN": 3,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 20
+      }
+    },
+    {
+      "blockId": "structeng-swarch",
+      "termA": "ductile behavior",
+      "termB": "graceful degradation",
+      "ranks": {
+        "rawNN": 2,
+        "prefixedSource": 2,
+        "prefixedBoth": 2,
+        "residual": 1
+      }
+    },
+    {
+      "blockId": "structeng-swarch",
+      "termA": "fracture-critical member",
+      "termB": "single point of failure",
+      "ranks": {
+        "rawNN": 2,
+        "prefixedSource": 2,
+        "prefixedBoth": 2,
+        "residual": 4
+      }
+    },
+    {
+      "blockId": "structeng-swarch",
+      "termA": "demand-capacity ratio",
+      "termB": "utilization",
+      "ranks": {
+        "rawNN": 2,
+        "prefixedSource": 4,
+        "prefixedBoth": 2,
+        "residual": 4
+      }
+    },
+    {
+      "blockId": "structeng-swarch",
+      "termA": "independent check",
+      "termB": "code review",
+      "ranks": {
+        "rawNN": 2,
+        "prefixedSource": 1,
+        "prefixedBoth": 2,
+        "residual": 3
+      }
+    },
+    {
+      "blockId": "structeng-swarch",
+      "termA": "basis of design",
+      "termB": "architecture decision record",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 2,
+        "prefixedBoth": 4,
+        "residual": 20
+      }
+    },
+    {
+      "blockId": "structeng-swarch",
+      "termA": "site investigation",
+      "termB": "technical spike",
+      "ranks": {
+        "rawNN": 5,
+        "prefixedSource": 5,
+        "prefixedBoth": 2,
+        "residual": 17
+      }
+    },
+    {
+      "blockId": "structeng-swarch",
+      "termA": "forensic investigation",
+      "termB": "blameless postmortem",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 1
+      }
+    },
+    {
+      "blockId": "structeng-swarch",
+      "termA": "structural health monitoring",
+      "termB": "observability",
+      "ranks": {
+        "rawNN": 2,
+        "prefixedSource": 3,
+        "prefixedBoth": 2,
+        "residual": 10
+      }
+    },
+    {
+      "blockId": "clinician-statistician",
+      "termA": "good rule-out test",
+      "termB": "high true-positive rate",
+      "ranks": {
+        "rawNN": 2,
+        "prefixedSource": 2,
+        "prefixedBoth": 1,
+        "residual": 9
+      }
+    },
+    {
+      "blockId": "clinician-statistician",
+      "termA": "number needed to treat",
+      "termB": "reciprocal of the risk difference",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 2,
+        "prefixedBoth": 6,
+        "residual": 4
+      }
+    },
+    {
+      "blockId": "clinician-statistician",
+      "termA": "high index of suspicion",
+      "termB": "prior odds",
+      "ranks": {
+        "rawNN": 3,
+        "prefixedSource": 3,
+        "prefixedBoth": 4,
+        "residual": 12
+      }
+    },
+    {
+      "blockId": "clinician-statistician",
+      "termA": "does it change management",
+      "termB": "practical significance",
+      "ranks": {
+        "rawNN": 2,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 19
+      }
+    },
+    {
+      "blockId": "clinician-statistician",
+      "termA": "where we set the cutoff",
+      "termB": "the chosen operating point",
+      "ranks": {
+        "rawNN": 2,
+        "prefixedSource": 5,
+        "prefixedBoth": 1,
+        "residual": 2
+      }
+    },
+    {
+      "blockId": "clinician-statistician",
+      "termA": "case-mix adjustment",
+      "termB": "conditioning on covariates",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 4
+      }
+    },
+    {
+      "blockId": "clinician-statistician",
+      "termA": "would have gotten better anyway",
+      "termB": "the untreated counterfactual",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 7
+      }
+    },
+    {
+      "blockId": "clinician-statistician",
+      "termA": "my patients aren't trial patients",
+      "termB": "transportability to the target population",
+      "ranks": {
+        "rawNN": 3,
+        "prefixedSource": 4,
+        "prefixedBoth": 7,
+        "residual": 17
+      }
+    },
+    {
+      "blockId": "clinician-statistician",
+      "termA": "clinical decision rule",
+      "termB": "fitted prediction model",
+      "ranks": {
+        "rawNN": 4,
+        "prefixedSource": 3,
+        "prefixedBoth": 5,
+        "residual": 4
+      }
+    },
+    {
+      "blockId": "clinician-statistician",
+      "termA": "stopped early for benefit",
+      "termB": "crossed the efficacy boundary",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 1,
+        "prefixedBoth": 1,
+        "residual": 11
+      }
+    },
+    {
+      "blockId": "clinician-statistician",
+      "termA": "can't-miss diagnosis",
+      "termB": "asymmetric loss function",
+      "ranks": {
+        "rawNN": 20,
+        "prefixedSource": 19,
+        "prefixedBoth": 18,
+        "residual": 11
+      }
+    },
+    {
+      "blockId": "clinician-statistician",
+      "termA": "lost to follow-up",
+      "termB": "right-censored observation",
+      "ranks": {
+        "rawNN": 1,
+        "prefixedSource": 2,
+        "prefixedBoth": 3,
+        "residual": 3
+      }
+    }
+  ],
+  "usage": {
+    "inputTokens": 1377,
+    "outputTokens": 0,
+    "calls": 4
+  }
+}

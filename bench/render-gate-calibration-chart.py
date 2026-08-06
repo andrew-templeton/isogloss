@@ -64,6 +64,7 @@ spec = {
             "right: the trade each rubric makes.",
         ],
     },
+    "resolve": {"scale": {"color": "independent"}, "legend": {"color": "independent"}},
     "hconcat": [
         {
             "width": 300,
@@ -82,7 +83,7 @@ spec = {
                     "mark": {"type": "rule", "strokeWidth": 2},
                     "encoding": {
                         "y": {"field": "rubric", "type": "nominal", "sort": ORDER, "title": None, "axis": {"labelFontSize": 13}},
-                        "x": {"field": "lo", "type": "quantitative", "title": "Cohen's kappa vs frozen labels", "scale": {"domain": [-0.2, 1.0]}},
+                        "x": {"field": "lo", "type": "quantitative", "title": "Cohen's kappa vs frozen labels", "scale": {"domain": [-0.35, 1.0]}},
                         "x2": {"field": "hi"},
                         "color": {
                             "field": "best",
@@ -96,7 +97,7 @@ spec = {
                     "mark": {"type": "point", "filled": True, "size": 110},
                     "encoding": {
                         "y": {"field": "rubric", "type": "nominal", "sort": ORDER, "title": None},
-                        "x": {"field": "kappa", "type": "quantitative", "scale": {"domain": [-0.2, 1.0]}},
+                        "x": {"field": "kappa", "type": "quantitative", "scale": {"domain": [-0.35, 1.0]}},
                         "color": {
                             "field": "best",
                             "type": "nominal",

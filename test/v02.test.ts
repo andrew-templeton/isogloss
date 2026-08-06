@@ -153,6 +153,18 @@ describe('embedding collision signature', () => {
     expect(ranked).toHaveLength(2)
     expect(ranked[0]?.similarity ?? 0).toBeGreaterThan(ranked[1]?.similarity ?? 1)
   })
+
+  it('defaults to raw similarity - no register prefix (the measured winner)', async () => {
+    const vectors: Record<string, number[]> = {
+      'distributional shift': [0.9, 0.1, 0],
+      'the customer mix changes': [1, 0, 0],
+      'seasonality': [0, 1, 0],
+    }
+    const ranked = await mapAcrossBoundary(stubEmbedder(vectors), 'distributional shift', {
+      candidates: ['the customer mix changes', 'seasonality'],
+    })
+    expect(ranked[0]?.candidate).toBe('the customer mix changes')
+  })
 })
 
 describe('semantic loss', () => {

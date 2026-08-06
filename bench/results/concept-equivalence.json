@@ -1,0 +1,614 @@
+{
+  "embedder": "openai:text-embedding-3-large",
+  "corpus": "bench/term-pairs.json (frozen + committed before this run)",
+  "design": "binary equivalence via cosine threshold; leave-one-block-out threshold selection (chosen on 3 blocks, applied to the held-out 4th)",
+  "pairs": 80,
+  "balance": {
+    "positives": 48,
+    "negatives": 32
+  },
+  "preRegistered": {
+    "unlockCriterion": "pooled leave-one-block-out accuracy >= 0.8 on >= 20 labeled concept pairs",
+    "unlockMet": true,
+    "falsifierNote": "the tree falsifier (surface synonymy failing the fidelity gate downstream) is not exercised by this bench"
+  },
+  "loboAccuracy": 0.825,
+  "loboAccuracyCi": {
+    "lo": 0.7375,
+    "hi": 0.9
+  },
+  "pooledAuc": 0.869140625,
+  "folds": [
+    {
+      "held": "lawyer-scientist",
+      "threshold": 0.24045605849500595,
+      "accuracy": 0.9,
+      "n": 20
+    },
+    {
+      "held": "exec-mleng",
+      "threshold": 0.2657085489452172,
+      "accuracy": 0.85,
+      "n": 20
+    },
+    {
+      "held": "structeng-swarch",
+      "threshold": 0.2618745050384934,
+      "accuracy": 0.85,
+      "n": 20
+    },
+    {
+      "held": "clinician-statistician",
+      "threshold": 0.24096122746200455,
+      "accuracy": 0.7,
+      "n": 20
+    }
+  ],
+  "rows": [
+    {
+      "blockId": "lawyer-scientist",
+      "x": "rebuttable presumption",
+      "y": "the null hypothesis",
+      "equivalent": true,
+      "similarity": 0.3197332351156035
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "distinguishable on the facts",
+      "y": "outside the scope conditions",
+      "equivalent": true,
+      "similarity": 0.2721404971353155
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "chain of custody",
+      "y": "sample provenance",
+      "equivalent": true,
+      "similarity": 0.3823550100081428
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "but-for causation",
+      "y": "the counterfactual",
+      "equivalent": true,
+      "similarity": 0.536427045433926
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "reply brief",
+      "y": "response to reviewers",
+      "equivalent": true,
+      "similarity": 0.4154738646179645
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "sequester the jury",
+      "y": "blind the raters",
+      "equivalent": true,
+      "similarity": 0.30728906764497677
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "leading the witness",
+      "y": "demand characteristics",
+      "equivalent": true,
+      "similarity": 0.11374347401093718
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "bellwether trial",
+      "y": "pilot study",
+      "equivalent": true,
+      "similarity": 0.31075141991093364
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "filed under seal",
+      "y": "under embargo",
+      "equivalent": true,
+      "similarity": 0.4387621160867545
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "corroborating testimony",
+      "y": "independent replication",
+      "equivalent": true,
+      "similarity": 0.28144225304625453
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "rules of admissibility",
+      "y": "inclusion criteria",
+      "equivalent": true,
+      "similarity": 0.3775748771901431
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "redact the record",
+      "y": "de-identify the dataset",
+      "equivalent": true,
+      "similarity": 0.42206675444045083
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "rebuttable presumption",
+      "y": "reviewer two",
+      "equivalent": false,
+      "similarity": 0.22435403946939367
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "distinguishable on the facts",
+      "y": "failure to reject the null",
+      "equivalent": false,
+      "similarity": 0.25899070503436744
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "chain of custody",
+      "y": "confounding variable",
+      "equivalent": false,
+      "similarity": 0.17860396123901484
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "but-for causation",
+      "y": "re-identification risk",
+      "equivalent": false,
+      "similarity": 0.1779966580963071
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "reply brief",
+      "y": "outlier exclusion",
+      "equivalent": false,
+      "similarity": 0.15374932977849376
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "sequester the jury",
+      "y": "open-label design",
+      "equivalent": false,
+      "similarity": 0.15145583976809227
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "leading the witness",
+      "y": "test-retest reliability",
+      "equivalent": false,
+      "similarity": 0.1921740150884875
+    },
+    {
+      "blockId": "lawyer-scientist",
+      "x": "bellwether trial",
+      "y": "literature review",
+      "equivalent": false,
+      "similarity": 0.1865022988663312
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "changing market conditions",
+      "y": "distribution shift",
+      "equivalent": true,
+      "similarity": 0.38438991415352464
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "pilot program",
+      "y": "canary rollout",
+      "equivalent": true,
+      "similarity": 0.33147811590296267
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "north star KPI",
+      "y": "objective function",
+      "equivalent": true,
+      "similarity": 0.3025177932536576
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "gaming the numbers",
+      "y": "reward hacking",
+      "equivalent": true,
+      "similarity": 0.3583521494890416
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "fighting the last war",
+      "y": "overfitting",
+      "equivalent": true,
+      "similarity": 0.26447240932186794
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "the do-nothing option",
+      "y": "baseline model",
+      "equivalent": true,
+      "similarity": 0.3209743989857852
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "risk appetite",
+      "y": "error budget",
+      "equivalent": true,
+      "similarity": 0.33898309473264826
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "after-action review",
+      "y": "blameless postmortem",
+      "equivalent": true,
+      "similarity": 0.3512755843288213
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "one quarter doesn't make a trend",
+      "y": "statistically underpowered",
+      "equivalent": true,
+      "similarity": 0.322708973783213
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "gut feel",
+      "y": "the prior",
+      "equivalent": true,
+      "similarity": 0.24952418977542246
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "key-man risk",
+      "y": "bus factor",
+      "equivalent": true,
+      "similarity": 0.30498327096656397
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "beyond our wheelhouse",
+      "y": "out-of-distribution",
+      "equivalent": true,
+      "similarity": 0.3600782020903182
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "changing market conditions",
+      "y": "underfitting",
+      "equivalent": false,
+      "similarity": 0.2166964070412653
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "pilot program",
+      "y": "reward shaping",
+      "equivalent": false,
+      "similarity": 0.23376922135839553
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "north star KPI",
+      "y": "activation function",
+      "equivalent": false,
+      "similarity": 0.1959923570615765
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "gaming the numbers",
+      "y": "distributed training",
+      "equivalent": false,
+      "similarity": 0.19085067103663295
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "fighting the last war",
+      "y": "policy rollouts",
+      "equivalent": false,
+      "similarity": 0.1259416792053911
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "the do-nothing option",
+      "y": "metric learning",
+      "equivalent": false,
+      "similarity": 0.13556322343341054
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "risk appetite",
+      "y": "out-of-vocabulary tokens",
+      "equivalent": false,
+      "similarity": 0.11939489874795058
+    },
+    {
+      "blockId": "exec-mleng",
+      "x": "after-action review",
+      "y": "error analysis",
+      "equivalent": false,
+      "similarity": 0.3184945554484422
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "factor of safety",
+      "y": "headroom",
+      "equivalent": true,
+      "similarity": 0.315618077698518
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "progressive collapse",
+      "y": "cascading failure",
+      "equivalent": true,
+      "similarity": 0.5862184878708313
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "alternate load path",
+      "y": "failover",
+      "equivalent": true,
+      "similarity": 0.39872815577118526
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "structural fuse",
+      "y": "circuit breaker",
+      "equivalent": true,
+      "similarity": 0.3274085079294277
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "ductile behavior",
+      "y": "graceful degradation",
+      "equivalent": true,
+      "similarity": 0.33928402849491973
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "fracture-critical member",
+      "y": "single point of failure",
+      "equivalent": true,
+      "similarity": 0.4149779958219063
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "demand-capacity ratio",
+      "y": "utilization",
+      "equivalent": true,
+      "similarity": 0.38366181859183507
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "independent check",
+      "y": "code review",
+      "equivalent": true,
+      "similarity": 0.4026179385389005
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "basis of design",
+      "y": "architecture decision record",
+      "equivalent": true,
+      "similarity": 0.36273700648220364
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "site investigation",
+      "y": "technical spike",
+      "equivalent": true,
+      "similarity": 0.2443452051563177
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "forensic investigation",
+      "y": "blameless postmortem",
+      "equivalent": true,
+      "similarity": 0.40452405368192207
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "structural health monitoring",
+      "y": "observability",
+      "equivalent": true,
+      "similarity": 0.344946319402217
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "factor of safety",
+      "y": "load balancer",
+      "equivalent": false,
+      "similarity": 0.21989103161354426
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "progressive collapse",
+      "y": "graceful shutdown",
+      "equivalent": false,
+      "similarity": 0.33406025994540084
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "alternate load path",
+      "y": "failure domain",
+      "equivalent": false,
+      "similarity": 0.4126190291513488
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "structural fuse",
+      "y": "health check",
+      "equivalent": false,
+      "similarity": 0.2375772497676914
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "ductile behavior",
+      "y": "capacity planning",
+      "equivalent": false,
+      "similarity": 0.1599310215225506
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "fracture-critical member",
+      "y": "error budget",
+      "equivalent": false,
+      "similarity": 0.18952337382165882
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "demand-capacity ratio",
+      "y": "code freeze",
+      "equivalent": false,
+      "similarity": 0.17991909533476275
+    },
+    {
+      "blockId": "structeng-swarch",
+      "x": "independent check",
+      "y": "load shedding",
+      "equivalent": false,
+      "similarity": 0.15950640794729587
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "good rule-out test",
+      "y": "high true-positive rate",
+      "equivalent": true,
+      "similarity": 0.4179075279832567
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "number needed to treat",
+      "y": "reciprocal of the risk difference",
+      "equivalent": true,
+      "similarity": 0.41824489448627133
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "high index of suspicion",
+      "y": "prior odds",
+      "equivalent": true,
+      "similarity": 0.3093713773017846
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "does it change management",
+      "y": "practical significance",
+      "equivalent": true,
+      "similarity": 0.19726654632182666
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "where we set the cutoff",
+      "y": "the chosen operating point",
+      "equivalent": true,
+      "similarity": 0.432640137846464
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "case-mix adjustment",
+      "y": "conditioning on covariates",
+      "equivalent": true,
+      "similarity": 0.3985117266632429
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "would have gotten better anyway",
+      "y": "the untreated counterfactual",
+      "equivalent": true,
+      "similarity": 0.3451125051278355
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "my patients aren't trial patients",
+      "y": "transportability to the target population",
+      "equivalent": true,
+      "similarity": 0.24333486722232048
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "clinical decision rule",
+      "y": "fitted prediction model",
+      "equivalent": true,
+      "similarity": 0.32396556487435296
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "stopped early for benefit",
+      "y": "crossed the efficacy boundary",
+      "equivalent": true,
+      "similarity": 0.4318548010047385
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "can't-miss diagnosis",
+      "y": "asymmetric loss function",
+      "equivalent": true,
+      "similarity": 0.17790285518463778
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "lost to follow-up",
+      "y": "right-censored observation",
+      "equivalent": true,
+      "similarity": 0.4427133244472906
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "good rule-out test",
+      "y": "false positive rate",
+      "equivalent": false,
+      "similarity": 0.4391223930575051
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "number needed to treat",
+      "y": "posterior odds",
+      "equivalent": false,
+      "similarity": 0.3245432613972603
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "high index of suspicion",
+      "y": "left truncation",
+      "equivalent": false,
+      "similarity": 0.25927660075511894
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "does it change management",
+      "y": "risk ratio",
+      "equivalent": false,
+      "similarity": 0.1770705300562412
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "where we set the cutoff",
+      "y": "statistical significance",
+      "equivalent": false,
+      "similarity": 0.23043815579795945
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "case-mix adjustment",
+      "y": "area under the ROC curve",
+      "equivalent": false,
+      "similarity": 0.21814512119822754
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "would have gotten better anyway",
+      "y": "residual confounding",
+      "equivalent": false,
+      "similarity": 0.2590497144054138
+    },
+    {
+      "blockId": "clinician-statistician",
+      "x": "my patients aren't trial patients",
+      "y": "futility boundary",
+      "equivalent": false,
+      "similarity": 0.13865470684384476
+    }
+  ],
+  "usage": {
+    "inputTokens": 566,
+    "outputTokens": 0,
+    "calls": 4
+  }
+}

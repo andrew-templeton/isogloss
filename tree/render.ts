@@ -65,7 +65,10 @@ const layout = (): { placed: Placed[]; width: number; height: number } => {
   const width = MARGIN * 2 + tierIds.length * NODE_W + (tierIds.length - 1) * COL_GAP
 
   const measure = (n: TechNode): { h: number; gateLines: string[] } => {
-    const gateLines = wrap(`Gate: ${n.unlockGate}`, 40, 9)
+    // Never truncate a gate: the v0.4 fired-falsifier nodes carry long
+    // verdict-bearing text, and an ellipsis would hide exactly the part
+    // that records what happened. Nodes grow instead.
+    const gateLines = wrap(`Gate: ${n.unlockGate}`, 40, 26)
     return { h: 46 + gateLines.length * 11 + 10, gateLines }
   }
 
@@ -131,23 +134,59 @@ const render = (): string => {
   // through the top or bottom corridor instead (lane-offset so corridor
   // edges don't overdraw each other).
   const PAD = 6
-  const hitsAnyNode = (x1: number, y1: number, x2: number, y2: number, skip: Set<string>): boolean => {
-    const mx = (x1 + x2) / 2
-    // cubic bezier M x1 y1 C mx y1, mx y2, x2 y2 sampled densely
-    for (let i = 1; i < 40; i += 1) {
-      const t = i / 40
-      const u = 1 - t
-      const px = u * u * u * x1 + 3 * u * u * t * mx + 3 * u * t * t * mx + t * t * t * x2
-      const py = u * u * u * y1 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y2
-      for (const b of placed) {
-        if (skip.has(b.id)) continue
-        if (px > b.x - PAD && px < b.x + b.w + PAD && py > b.y - PAD && py < b.y + b.h + PAD) {
-          return true
+  type Pt = readonly [number, number]
+  type Segment = { readonly kind: 'C'; readonly pts: readonly [Pt, Pt, Pt, Pt] } | { readonly kind: 'L'; readonly pts: readonly [Pt, Pt] }
+  const pointHits = (px: number, py: number, skip: Set<string>): boolean => {
+    for (const b of placed) {
+      if (skip.has(b.id)) continue
+      if (px > b.x - PAD && px < b.x + b.w + PAD && py > b.y - PAD && py < b.y + b.h + PAD) return true
+    }
+    return false
+  }
+  // Every candidate route - default bezier AND corridor detours - is sampled
+  // against every node box. v0.3 only tested the default bezier; once nodes
+  // grew to fit untruncated gate text, untested corridor entry/exit segments
+  // started clipping nodes in the target's column.
+  const pathHits = (segments: readonly Segment[], skip: Set<string>): boolean => {
+    for (const seg of segments) {
+      for (let i = 1; i < 24; i += 1) {
+        const t = i / 24
+        const u = 1 - t
+        let px: number
+        let py: number
+        if (seg.kind === 'C') {
+          const [p0, p1, p2, p3] = seg.pts
+          px = u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0]
+          py = u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]
+        } else {
+          const [p0, p1] = seg.pts
+          px = p0[0] + (p1[0] - p0[0]) * t
+          py = p0[1] + (p1[1] - p0[1]) * t
         }
+        if (pointHits(px, py, skip)) return true
       }
     }
     return false
   }
+  const toPathD = (segments: readonly Segment[]): string => {
+    const first = segments[0] as Segment
+    const start = first.pts[0]
+    const cmds = segments.map((seg) =>
+      seg.kind === 'C'
+        ? `C ${seg.pts[1][0]} ${seg.pts[1][1]}, ${seg.pts[2][0]} ${seg.pts[2][1]}, ${seg.pts[3][0]} ${seg.pts[3][1]}`
+        : `L ${seg.pts[1][0]} ${seg.pts[1][1]}`,
+    )
+    return `M ${start[0]} ${start[1]} ${cmds.join(' ')}`
+  }
+  const defaultRoute = (x1: number, y1: number, x2: number, y2: number): Segment[] => {
+    const mx = (x1 + x2) / 2
+    return [{ kind: 'C', pts: [[x1, y1], [mx, y1], [mx, y2], [x2, y2]] }]
+  }
+  const corridorRoute = (x1: number, y1: number, x2: number, y2: number, cy: number, bend: number): Segment[] => [
+    { kind: 'C', pts: [[x1, y1], [x1 + bend, y1], [x1 + bend, cy], [x1 + bend * 2, cy]] },
+    { kind: 'L', pts: [[x1 + bend * 2, cy], [x2 - bend * 2, cy]] },
+    { kind: 'C', pts: [[x2 - bend * 2, cy], [x2 - bend, cy], [x2 - bend, y2], [x2, y2]] },
+  ]
   const stackTop = Math.min(...placed.map((p) => p.y))
   const stackBottom = Math.max(...placed.map((p) => p.y + p.h))
   let topLanes = 0
@@ -162,26 +201,36 @@ const render = (): string => {
       const x2 = n.x
       const y2 = n.y + n.h / 2
       const dashed = n.status === 'planned' ? ' stroke-dasharray="4 3"' : ''
-      let d: string
-      if (!hitsAnyNode(x1, y1, x2, y2, new Set([from.id, n.id]))) {
-        const mx = (x1 + x2) / 2
-        d = `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`
-      } else {
-        const useTop = (y1 + y2) / 2 < (stackTop + stackBottom) / 2
-        const cy = useTop
-          ? stackTop - 14 - (topLanes += 1) * 7
-          : stackBottom + 14 + (bottomLanes += 1) * 7
-        maxEdgeY = Math.max(maxEdgeY, cy)
-        const bend = 36
-        d = [
-          `M ${x1} ${y1}`,
-          `C ${x1 + bend} ${y1}, ${x1 + bend} ${cy}, ${x1 + bend * 2} ${cy}`,
-          `L ${x2 - bend * 2} ${cy}`,
-          `C ${x2 - bend} ${cy}, ${x2 - bend} ${y2}, ${x2} ${y2}`,
-        ].join(' ')
+      const skip = new Set([from.id, n.id])
+
+      let route = defaultRoute(x1, y1, x2, y2)
+      if (pathHits(route, skip)) {
+        const preferTop = (y1 + y2) / 2 < (stackTop + stackBottom) / 2
+        const corridors: ('top' | 'bottom')[] = preferTop ? ['top', 'bottom'] : ['bottom', 'top']
+        let found: { segments: Segment[]; corridor: 'top' | 'bottom'; cy: number } | undefined
+        outer: for (const corridor of corridors) {
+          const lane = corridor === 'top' ? topLanes : bottomLanes
+          const cy = corridor === 'top' ? stackTop - 14 - (lane + 1) * 7 : stackBottom + 14 + (lane + 1) * 7
+          for (const bend of [36, 60, 90]) {
+            const candidate = corridorRoute(x1, y1, x2, y2, cy, bend)
+            if (!pathHits(candidate, skip)) {
+              found = { segments: candidate, corridor, cy }
+              break outer
+            }
+          }
+        }
+        if (found === undefined) {
+          // Least-bad fallback: bottom corridor, widest bend, own lane.
+          const cy = stackBottom + 14 + (bottomLanes + 1) * 7
+          found = { segments: corridorRoute(x1, y1, x2, y2, cy, 90), corridor: 'bottom', cy }
+        }
+        if (found.corridor === 'top') topLanes += 1
+        else bottomLanes += 1
+        maxEdgeY = Math.max(maxEdgeY, found.cy)
+        route = found.segments
       }
       parts.push(
-        `<path d="${d}" fill="none" stroke="${EDGE}" stroke-width="1.4"${dashed}/>`,
+        `<path d="${toPathD(route)}" fill="none" stroke="${EDGE}" stroke-width="1.4"${dashed}/>`,
         `<circle cx="${x2}" cy="${y2}" r="2.4" fill="${EDGE}"/>`,
       )
     }
