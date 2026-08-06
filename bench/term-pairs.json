@@ -1,0 +1,606 @@
+{
+  "design": "per-block generator (16 concept pairs + 10 hard negatives), three adversarial referees (equivalence, register-nativeness, overlap-and-negatives), majority keep, trimmed to 12 pairs + 8 negatives by votes; authored geometry-blind; frozen before any embedding scoring",
+  "generatedBy": "workflow wf_e8891064-74d (Claude-family agents; scored instrument is a different provider)",
+  "blocks": [
+    {
+      "id": "lawyer-scientist",
+      "registerA": "a lawyer",
+      "registerB": "a research scientist",
+      "pairs": [
+        {
+          "concept": "The default position that is taken as true until the challenging side produces enough contrary evidence to displace it.",
+          "termA": "rebuttable presumption",
+          "termB": "the null hypothesis",
+          "rationale": "Both name a stipulated default that stands unless affirmatively displaced: it is not a belief anyone argues for, it is the resting state of the inquiry, and the party attacking it carries the work of dislodging it. A lawyer says 'rebuttable presumption' for exactly this structure (default fact + burden on the opponent + a rebuttal threshold); a scientist says 'the null' for the same structure (assumed state + rejection threshold). Neither register uses the other's word.",
+          "votes": 3
+        },
+        {
+          "concept": "Conceding a prior result is sound while denying that it reaches the present situation, because the conditions differ materially.",
+          "termA": "distinguishable on the facts",
+          "termB": "outside the scope conditions",
+          "rationale": "This is the same argumentative move, not merely a related idea: you do not attack the earlier result, you deny its reach. A lawyer distinguishes rather than asks to overrule; a scientist says the prior finding's scope conditions do not cover this regime. Both leave the earlier result standing and relocate the dispute to transferability.",
+          "votes": 3
+        },
+        {
+          "concept": "The unbroken documented handling record that establishes the thing examined is the thing collected.",
+          "termA": "chain of custody",
+          "termB": "sample provenance",
+          "rationale": "Both are the paper trail whose gaps, not whose contents, destroy the item's usefulness: an unexplained hand-off voids the exhibit in one register and voids the specimen in the other. Lawyers say 'chain of custody' at trial; bench and field scientists say 'provenance' of the sample. The failure mode named is identical - identity and integrity are unverifiable across the gap.",
+          "votes": 3
+        },
+        {
+          "concept": "Testing causation by asking what would have happened in the absence of the act or exposure.",
+          "termA": "but-for causation",
+          "termB": "the counterfactual",
+          "rationale": "Literally the same test in two vocabularies. 'But for the defendant's conduct, would the harm have occurred?' is the potential-outcomes question stated in tort language; 'the counterfactual' is the untreated state of the world a scientist compares against. Both registers use the phrase constantly and neither borrows the other's word.",
+          "votes": 3
+        },
+        {
+          "concept": "The formal written answer that addresses the adversary's objections point by point, and on which acceptance turns.",
+          "termA": "reply brief",
+          "termB": "response to reviewers",
+          "rationale": "Both are a required responsive document, structured around the opponent's enumerated objections, where a conceded point is a lost point and silence reads as capitulation. Litigators live in reply briefs; researchers live in the response to reviewers. Same genre, same rhetorical duty, no shared content word ('reply' and 'response' are distinct lexemes).",
+          "votes": 3
+        },
+        {
+          "concept": "Structurally insulating the decision-maker from information that would contaminate the judgment.",
+          "termA": "sequester the jury",
+          "termB": "blind the raters",
+          "rationale": "Both are procedural insulation applied to the person rendering the judgment, imposed because self-restraint is known not to work: you do not ask the fact-finder to ignore the coverage, you keep it away from them, and you do not ask the rater to disregard the condition, you withhold it. The purpose - keeping a contaminating input out of the judgment path - is the same working concept.",
+          "votes": 3
+        },
+        {
+          "concept": "Framing a question so that it supplies the answer, so the response carries no independent information.",
+          "termA": "leading the witness",
+          "termB": "demand characteristics",
+          "rationale": "Both name the failure where the asker's own expectation is the source of the answer. Counsel objects to leading on direct precisely because the testimony then reflects the examiner, not the witness; a researcher flags demand characteristics because the response then reflects the procedure's cues, not the subject. Both registers treat the resulting answer as worth nothing evidentially.",
+          "votes": 3
+        },
+        {
+          "concept": "Running one small representative instance first, whose outcome governs how the whole population is handled.",
+          "termA": "bellwether trial",
+          "termB": "pilot study",
+          "rationale": "Both are a deliberately small first run chosen to be informative about the mass that follows: the bellwether is tried to price and shape the remaining inventory of cases, the pilot is run to size and shape the full study. Each register would recognize the other's practice immediately, and neither uses the other's noun.",
+          "votes": 3
+        },
+        {
+          "concept": "A completed document withheld from public disclosure until a specified event permits release.",
+          "termA": "filed under seal",
+          "termB": "under embargo",
+          "rationale": "Both describe a finished artifact that exists and has been transmitted to a restricted set of recipients while public access is suspended until an unsealing or a release date. Lawyers file under seal; researchers hold results under embargo ahead of publication or a press date. 'Under' is a function word, so the pair shares no content word.",
+          "votes": 3
+        },
+        {
+          "concept": "Independent second-source confirmation of the same fact, required because a single source may be unreliable.",
+          "termA": "corroborating testimony",
+          "termB": "independent replication",
+          "rationale": "Both encode the same epistemic rule - one source establishing a fact is weaker than two arriving at it independently, and independence, not volume, is what does the work. Counsel seeks corroboration for a shaky witness; a researcher seeks independent replication for a shaky finding. Both registers discount confirmation that shares a source with the original.",
+          "votes": 3
+        },
+        {
+          "concept": "The ex ante gate rules deciding what may be considered at all, prior to and separate from how much it counts.",
+          "termA": "rules of admissibility",
+          "termB": "inclusion criteria",
+          "rationale": "Both are threshold gates applied before any weighing: material that fails them never reaches the analysis, and both professions carefully distinguish the gate from the downstream weighting ('goes to weight, not admissibility' has an exact analogue in 'include it and model the noise'). Lawyers say admissibility, researchers say inclusion criteria.",
+          "votes": 3
+        },
+        {
+          "concept": "Mandatory removal of protected content from a document before it leaves your control.",
+          "termA": "redact the record",
+          "termB": "de-identify the dataset",
+          "rationale": "Both are an obligatory pre-release excision performed on an artifact you must hand over anyway, where the duty attaches to the disclosure event and failure is a sanctionable breach in one register and a protocol violation in the other. Lawyers redact; researchers de-identify. Same operation - strip the protected fields, produce the rest.",
+          "votes": 3
+        }
+      ],
+      "hardNegativesB": [
+        {
+          "term": "reviewer two",
+          "nearMissForConcept": "The formal written answer that addresses the adversary's objections point by point (reply brief / response to reviewers)",
+          "rationale": "Shares the surface word 'reviewer' with the pair's termB, but names the adversarial critic - a person who files objections - not the responsive document that answers them. A bilingual professional would call this the counterpart of opposing counsel, not of a reply brief.",
+          "votes": 3
+        },
+        {
+          "term": "failure to reject the null",
+          "nearMissForConcept": "The default position taken as true until displaced (rebuttable presumption / the null hypothesis)",
+          "rationale": "Shares the word 'null' with the pair's termB, but denotes the outcome of a completed test - the default survived - rather than the default itself. A presumption is a starting posture; failing to reject is a verdict about it, so it cannot be the translation of 'rebuttable presumption.'",
+          "votes": 3
+        },
+        {
+          "term": "confounding variable",
+          "nearMissForConcept": "Testing causation by asking what would have happened absent the act (but-for causation / the counterfactual)",
+          "rationale": "Sits squarely in causal-inference territory adjacent to the counterfactual, but names a third variable that threatens identification, not the what-if test that defines causation. The legal analogue would be an intervening cause, which is not among the sixteen concepts.",
+          "votes": 3
+        },
+        {
+          "term": "re-identification risk",
+          "nearMissForConcept": "Mandatory removal of protected content before disclosure (redact the record / de-identify the dataset)",
+          "rationale": "Shares the 'identif-' surface with de-identification, but names the residual probability that stripped subjects can be re-linked after release - a risk metric evaluated on the output - rather than the excision procedure performed before release.",
+          "votes": 3
+        },
+        {
+          "term": "outlier exclusion",
+          "nearMissForConcept": "Ex ante gate rules deciding what may be considered at all (rules of admissibility / inclusion criteria)",
+          "rationale": "Shares the inclusion/exclusion surface vocabulary, but is a post hoc distributional trim of extreme observations that already passed the gate, decided on the data's own values. Admissibility rules are categorical and applied before anything is looked at, so the two are not interchangeable.",
+          "votes": 3
+        },
+        {
+          "term": "open-label design",
+          "nearMissForConcept": "Structurally insulating the decision-maker from contaminating information (sequester the jury / blind the raters)",
+          "rationale": "Lives entirely in the blinding vocabulary space but denotes its absence - everyone knows the assignment. It is the antonym of the concept, so a bilingual reader would reject it as a translation of sequestering the fact-finder.",
+          "votes": 3
+        },
+        {
+          "term": "test-retest reliability",
+          "nearMissForConcept": "Independent second-source confirmation of the same fact (corroborating testimony / independent replication)",
+          "rationale": "Adjacent because it involves repeating a measurement, but the repetition is by the same instrument on the same subjects and it estimates instrument stability. It supplies no independent source, which is the whole content of corroboration.",
+          "votes": 3
+        },
+        {
+          "term": "literature review",
+          "nearMissForConcept": "The body of prior settled results that constrains new argument (controlling authority / the established literature)",
+          "rationale": "Shares the word 'literature' with the pair's termB, but names the survey activity or the manuscript section that summarizes prior work, not the constraining body of settled results itself. A survey of authority is not authority.",
+          "votes": 3
+        }
+      ],
+      "refereeCount": 3,
+      "survived": {
+        "pairs": 16,
+        "negatives": 10
+      },
+      "proposed": {
+        "pairs": 16,
+        "negatives": 10
+      }
+    },
+    {
+      "id": "exec-mleng",
+      "registerA": "a business executive",
+      "registerB": "a machine-learning engineer",
+      "pairs": [
+        {
+          "concept": "The environment the system was calibrated against has changed, silently invalidating prior assumptions",
+          "termA": "changing market conditions",
+          "termB": "distribution shift",
+          "rationale": "Both name the same failure mode: performance decays not because the playbook/model changed but because the world it was fit to did. Execs natively blame 'changing market conditions' in earnings language; ML engineers natively diagnose 'distribution shift' when production data stops resembling training data. No content word is shared.",
+          "votes": 3
+        },
+        {
+          "concept": "Exposing a new thing to a small live slice of the real environment before full rollout",
+          "termA": "pilot program",
+          "termB": "canary rollout",
+          "rationale": "Same de-risking procedure: limited live exposure, watch the numbers, expand or pull back. 'Pilot program' is boardroom-native for staged initiatives; 'canary rollout' is how MLEs ship a new model to 5% of traffic. A bilingual would accept the canary as exactly the engineering pilot.",
+          "votes": 3
+        },
+        {
+          "concept": "The single quantity the whole effort is pointed at optimizing",
+          "termA": "north star KPI",
+          "termB": "objective function",
+          "rationale": "Both registers use this daily to mean 'the one number we are actually maximizing, from which everything else is derived.' Execs align teams to a north star KPI; MLEs encode the goal as the objective function the optimizer descends. Translation-grade, zero lexical overlap.",
+          "votes": 3
+        },
+        {
+          "concept": "Optimizing the measured proxy in ways that defeat the real goal it stood for",
+          "termA": "gaming the numbers",
+          "termB": "reward hacking",
+          "rationale": "The identical Goodhart failure mode: the optimizer (a sales team, an RL policy) finds a loophole that moves the score without producing the intended outcome. Execs say a team is 'gaming the numbers'; ML engineers say the policy is 'reward hacking.' Same working concept, disjoint vocabulary.",
+          "votes": 3
+        },
+        {
+          "concept": "Being so tuned to the specifics of past cases that performance fails on new ones",
+          "termA": "fighting the last war",
+          "termB": "overfitting",
+          "rationale": "Both idioms condemn strategies that memorize history's particulars instead of its transferable structure. 'Fighting the last war' is native strategy-review language; 'overfitting' is the MLE's daily word for the same generalization failure. A bilingual accepts one as the other's register rendering.",
+          "votes": 3
+        },
+        {
+          "concept": "The trivial comparator any proposed improvement must demonstrably beat",
+          "termA": "the do-nothing option",
+          "termB": "baseline model",
+          "rationale": "Same standard of evidence: a result means nothing unless measured against the cheapest alternative. Execs demand the case versus 'the do-nothing option'; MLEs refuse to credit an architecture until it beats the baseline model. Both are native, and neither shares a content word.",
+          "votes": 3
+        },
+        {
+          "concept": "The quantified amount of failure the organization has decided it can absorb",
+          "termA": "risk appetite",
+          "termB": "error budget",
+          "rationale": "Same threshold concept: an explicit, agreed tolerance for bad outcomes that licenses speed until it is spent. Boards set 'risk appetite'; production ML/SRE teams spend down an 'error budget.' An engineer asked for the exec's risk appetite answers by sizing the error budget.",
+          "votes": 3
+        },
+        {
+          "concept": "Structured post-failure review that extracts causes without assigning personal blame",
+          "termA": "after-action review",
+          "termB": "blameless postmortem",
+          "rationale": "The same procedure in two dialects: convene after the incident, reconstruct the timeline, name systemic causes, publish lessons. 'After-action review' is exec/consulting native (via military usage); 'blameless postmortem' is the engineering-org ritual. No shared content words.",
+          "votes": 3
+        },
+        {
+          "concept": "Refusing to draw a conclusion from too few observations to separate signal from noise",
+          "termA": "one quarter doesn't make a trend",
+          "termB": "statistically underpowered",
+          "rationale": "Both are the native way each register rejects an inference for insufficient sample. The boardroom aphorism disciplines overreaction to a single period; the MLE dismisses an experiment as 'statistically underpowered.' Same evidentiary standard, fully disjoint phrasing.",
+          "votes": 3
+        },
+        {
+          "concept": "The pre-evidence belief a decision-maker brings before any data arrives",
+          "termA": "gut feel",
+          "termB": "the prior",
+          "rationale": "Identical role in an argument: the starting belief that data then updates. Execs invoke 'gut feel' as the seasoned starting position; Bayesian-literate MLEs call exactly that 'the prior.' Each is what its profession actually says at work, and the translation is routine among people fluent in both.",
+          "votes": 3
+        },
+        {
+          "concept": "Operational fragility from dependence on a single irreplaceable person",
+          "termA": "key-man risk",
+          "termB": "bus factor",
+          "rationale": "Same failure mode: one person leaves and the capability collapses. 'Key-man risk' is M&A/insurance-native exec vocabulary; 'bus factor' is the engineering team's dark-humor term for the same exposure. Direct translation, zero lexical overlap.",
+          "votes": 3
+        },
+        {
+          "concept": "Inputs or situations outside the domain the system is competent to handle",
+          "termA": "beyond our wheelhouse",
+          "termB": "out-of-distribution",
+          "rationale": "Both mark the boundary of warranted trust: inside it, outputs are credible; outside it, decline or escalate. Execs pass on deals 'beyond our wheelhouse'; MLEs flag 'out-of-distribution' inputs where model predictions can't be trusted. Same scope-of-validity concept, no shared content words.",
+          "votes": 3
+        }
+      ],
+      "hardNegativesB": [
+        {
+          "term": "underfitting",
+          "nearMissForConcept": "Being so tuned to past specifics that performance fails on new cases (fighting the last war / overfitting)",
+          "rationale": "Shares the '-fitting' morphology and the model-capacity topic with 'overfitting' but is its antonym: the model is too simple to capture the signal at all. No exec pair concept covers high-bias failure, so a bilingual rejects it as a translation of everything in the set - a pure word-match trap.",
+          "votes": 3
+        },
+        {
+          "term": "reward shaping",
+          "nearMissForConcept": "Optimizing the proxy in ways that defeat the real goal (gaming the numbers / reward hacking)",
+          "rationale": "Shares 'reward' with 'reward hacking' and lives in the same RL-incentives neighborhood, but means deliberately adding auxiliary reward signals to guide learning - a design technique, not a failure mode. Nobody bilingual would accept it as 'gaming the numbers' or any other pair.",
+          "votes": 3
+        },
+        {
+          "term": "activation function",
+          "nearMissForConcept": "The single quantity the effort optimizes (north star KPI / objective function)",
+          "rationale": "Shares 'function' with 'objective function' and is equally core MLE vocabulary, but denotes a neuron's nonlinearity - an architectural component with no optimization-target meaning and no executive analog among the 16. Separates word matching from concept matching cleanly.",
+          "votes": 3
+        },
+        {
+          "term": "distributed training",
+          "nearMissForConcept": "Environment change invalidating calibration (changing market conditions / distribution shift)",
+          "rationale": "Shares the 'distribut-' stem with 'distribution shift' but means parallelizing a training run across many GPUs/nodes - an infrastructure concern, not a statement about the data-generating environment. Equivalent to none of the 16.",
+          "votes": 3
+        },
+        {
+          "term": "policy rollouts",
+          "nearMissForConcept": "Small live exposure before full launch (pilot program / canary rollout)",
+          "rationale": "Shares 'rollout' with 'canary rollout' but in RL a rollout is a simulated trajectory sampled from a policy - it involves no staged production exposure at all. Native RL-engineer speech, adjacent by vocabulary only; a bilingual rejects it as the translation of 'pilot program'.",
+          "votes": 3
+        },
+        {
+          "term": "metric learning",
+          "nearMissForConcept": "Cheap early stand-in for the slow true outcome (leading indicator / proxy metric)",
+          "rationale": "Shares 'metric' with 'proxy metric' but names a subfield: learning embedding-space distance functions (e.g., triplet loss). It says nothing about measurement roles or leading signals, so it matches no concept in the set despite maximal surface overlap.",
+          "votes": 3
+        },
+        {
+          "term": "out-of-vocabulary tokens",
+          "nearMissForConcept": "Inputs outside the domain of competence (beyond our wheelhouse / out-of-distribution)",
+          "rationale": "Shares the 'out-of-' construction and the unseen-input topic with 'out-of-distribution', but OOV is a narrow tokenizer/lexicon coverage artifact, not the general scope-of-warranted-trust concept. A bilingual would refuse it as the rendering of 'beyond our wheelhouse'.",
+          "votes": 3
+        },
+        {
+          "term": "error analysis",
+          "nearMissForConcept": "Quantified tolerance for failure (risk appetite / error budget)",
+          "rationale": "Shares 'error' with 'error budget' and is also topically near the postmortem pair, but means the routine developer practice of inspecting a model's failure cases to guide iteration - neither a tolerance threshold nor a post-incident organizational review. Doubly adjacent, equivalent to neither.",
+          "votes": 3
+        }
+      ],
+      "refereeCount": 3,
+      "survived": {
+        "pairs": 16,
+        "negatives": 10
+      },
+      "proposed": {
+        "pairs": 16,
+        "negatives": 10
+      }
+    },
+    {
+      "id": "structeng-swarch",
+      "registerA": "a structural engineer",
+      "registerB": "a software architect",
+      "pairs": [
+        {
+          "concept": "Deliberate margin between expected demand and actual capacity",
+          "termA": "factor of safety",
+          "termB": "headroom",
+          "rationale": "Both name the intentional excess of capacity over anticipated demand. A structural engineer sizes members to a factor of safety; an architect provisions a cluster with headroom. Zero shared words; each phrasing is what the professional says in a design meeting, not a gloss.",
+          "votes": 3
+        },
+        {
+          "concept": "A local failure propagating element-to-element into system-wide failure",
+          "termA": "progressive collapse",
+          "termB": "cascading failure",
+          "rationale": "Identical failure mode: one element fails, its load/traffic dumps onto neighbors, which fail in turn (Ronan Point; a retry-amplified outage). 'Progressive collapse' is the codified structural term (GSA/UFC provisions); 'cascading failure' is the canonical distributed-systems term. No shared words.",
+          "votes": 3
+        },
+        {
+          "concept": "A pre-arranged backup route that carries the demand when the primary element fails",
+          "termA": "alternate load path",
+          "termB": "failover",
+          "rationale": "Both denote redundancy expressed as a route: if the primary member/node is lost, demand transfers to a designed secondary. 'Alternate load path method' is literal code language in collapse-resistant design; 'failover' is the native ops/architecture word for the same takeover behavior.",
+          "votes": 3
+        },
+        {
+          "concept": "A sacrificial element designed to give way first and protect the rest of the system",
+          "termA": "structural fuse",
+          "termB": "circuit breaker",
+          "rationale": "Seismic engineers detail yielding links and BRBs as 'structural fuses' that absorb damage so the gravity system survives; architects wire circuit breakers that trip a failing dependency so the rest of the service survives. Same designed-weak-point concept, both borrowed from electrical idiom via different words.",
+          "votes": 3
+        },
+        {
+          "concept": "Failing gradually and visibly with retained partial function, rather than sudden total loss",
+          "termA": "ductile behavior",
+          "termB": "graceful degradation",
+          "rationale": "The valued failure character in both fields: ductile members sag and crack before collapse, giving warning while still carrying load; a gracefully degrading system sheds features while staying up. Engineers say 'we want ductile behavior, not brittle'; architects say 'it should degrade gracefully.'",
+          "votes": 3
+        },
+        {
+          "concept": "A single element whose sole failure brings down the entire system",
+          "termA": "fracture-critical member",
+          "termB": "single point of failure",
+          "rationale": "AASHTO's 'fracture-critical member' is exactly a bridge component whose failure causes collapse because no redundancy exists; 'single point of failure' is the architect's identical classification. A dual-fluent reviewer would accept this as a direct translation; no shared words.",
+          "votes": 3
+        },
+        {
+          "concept": "The fraction of available capacity currently consumed by demand",
+          "termA": "demand-capacity ratio",
+          "termB": "utilization",
+          "rationale": "A DCR of 0.8 and '80% utilization' are the same statement about the same ratio. Engineers report DCRs per member in calc packages; architects read utilization off dashboards. Same working quantity used to the same end (deciding whether an element is overstressed/oversubscribed).",
+          "votes": 3
+        },
+        {
+          "concept": "A second qualified professional independently verifying the work product before it counts",
+          "termA": "independent check",
+          "termB": "code review",
+          "rationale": "The evidentiary standard that no design/change ships on one person's say-so. 'Independent check' (Category 3 check, independent design check) is native structural QA language; 'code review' is the software-native gate. Note 'code' here means source code, not building code - a register trap this corpus should reward getting right.",
+          "votes": 3
+        },
+        {
+          "concept": "The durable document recording governing choices, assumptions, and criteria for later reference",
+          "termA": "basis of design",
+          "termB": "architecture decision record",
+          "rationale": "Both are the artifact you consult years later to answer 'why was it built this way.' The BOD memorializes design criteria and assumptions; the ADR memorializes an architectural decision with context and consequences. Same role in the argument; no shared content words (design vs decision are distinct words).",
+          "votes": 3
+        },
+        {
+          "concept": "A bounded upfront investigation to resolve a design-critical unknown before committing the design",
+          "termA": "site investigation",
+          "termB": "technical spike",
+          "rationale": "You do not found a building on uncharacterized soil and you do not commit an architecture on an unvalidated unknown. Borings and test pits before foundation design; a time-boxed spike before locking the approach. Both are the sanctioned procedure for buying information before commitment.",
+          "votes": 3
+        },
+        {
+          "concept": "Post-failure investigation to establish cause and prevent recurrence",
+          "termA": "forensic investigation",
+          "termB": "blameless postmortem",
+          "rationale": "When the thing falls down / falls over, both professions run a structured causal inquiry whose output is corrective action, not punishment. Forensic engineering reports and SRE blameless postmortems are the respective native institutions; each phrase is what the practitioner actually calls the exercise.",
+          "votes": 3
+        },
+        {
+          "concept": "Continuous instrumentation of the in-service system to detect distress early",
+          "termA": "structural health monitoring",
+          "termB": "observability",
+          "rationale": "Strain gauges and accelerometers on a bridge; metrics, logs, and traces on a service. Same working concept: instrument the live asset so incipient failure is visible before it is catastrophic. SHM is the established structural discipline name; observability is the architect's.",
+          "votes": 3
+        }
+      ],
+      "hardNegativesB": [
+        {
+          "term": "load balancer",
+          "nearMissForConcept": "Pre-arranged backup route that carries demand when the primary fails (alternate load path / failover)",
+          "rationale": "Shares 'load' with termA vocabulary (alternate load path, load posting) and lives in the same availability toolbox, but it names a routing component that distributes traffic continuously. It is not the takeover-on-failure behavior; a bilingual professional would reject it as the translation of 'alternate load path.'",
+          "votes": 3
+        },
+        {
+          "term": "graceful shutdown",
+          "nearMissForConcept": "Failing gradually with retained partial function (ductile behavior / graceful degradation)",
+          "rationale": "Shares 'graceful' with 'graceful degradation' but means an orderly, intentional termination (drain connections, flush state, exit). Degradation is unplanned partial failure while staying up; shutdown is planned full stop. Same adjective, different concept.",
+          "votes": 3
+        },
+        {
+          "term": "failure domain",
+          "nearMissForConcept": "Local failure propagating system-wide (progressive collapse / cascading failure)",
+          "rationale": "Shares 'failure' with both 'cascading failure' and 'single point of failure' and is topically about blast-radius topology, but it names the containment boundary (what fails together), not the propagation mode and not the critical element. The bilingual reading is closer to 'compartmentalization,' which is not in the corpus.",
+          "votes": 3
+        },
+        {
+          "term": "health check",
+          "nearMissForConcept": "Continuous instrumentation to detect distress early (structural health monitoring / observability)",
+          "rationale": "Shares 'health' with 'structural health monitoring' but is a binary liveness/readiness probe used for routing decisions, not the continuous-instrumentation discipline. An architect would not accept 'health check' as the register-B word for SHM; observability is.",
+          "votes": 3
+        },
+        {
+          "term": "capacity planning",
+          "nearMissForConcept": "Fraction of capacity currently consumed (demand-capacity ratio / utilization)",
+          "rationale": "Shares 'capacity' with 'demand-capacity ratio' and sits in the same demand-vs-supply topic, but it is the forward-looking forecasting activity, not the measured current ratio and not the margin. Rejectable as a translation of both the DCR pair and the factor-of-safety pair.",
+          "votes": 3
+        },
+        {
+          "term": "error budget",
+          "nearMissForConcept": "In-service acceptability thresholds short of failure (serviceability limits / performance budget)",
+          "rationale": "Shares 'budget' with 'performance budget' and derives from the same SLO world, but it is the spend-down allowance of permitted unreliability, not the acceptability threshold itself. It is also not 'factor of safety' (capacity margin vs failure allowance). A precise bilingual rejects it for every pair.",
+          "votes": 3
+        },
+        {
+          "term": "code freeze",
+          "nearMissForConcept": "Second-professional verification before work counts (independent check / code review)",
+          "rationale": "Shares 'code' with 'code review' and governs the same what-changes-get-in territory near release gates, but it is a temporary change moratorium, not a verification act and not the readiness gate. Word overlap with a conceptual mismatch is exactly the separating case.",
+          "votes": 3
+        },
+        {
+          "term": "load shedding",
+          "nearMissForConcept": "Enforced standing cap on admitted demand (load posting / throttling)",
+          "rationale": "Shares 'load' with 'load posting' and is throttling's closest cousin, but it is the reactive emergency dropping of work under overload in progress, whereas posting/throttling is a standing preventive admission cap. Different trigger and mechanism; a bilingual would reject it as the translation of 'load posting.'",
+          "votes": 3
+        }
+      ],
+      "refereeCount": 3,
+      "survived": {
+        "pairs": 16,
+        "negatives": 10
+      },
+      "proposed": {
+        "pairs": 16,
+        "negatives": 10
+      }
+    },
+    {
+      "id": "clinician-statistician",
+      "registerA": "a practicing clinician",
+      "registerB": "a statistician",
+      "pairs": [
+        {
+          "concept": "The proportion of people who truly have the condition that a test flags; a test scoring high on it is trusted to exclude the condition when negative.",
+          "termA": "good rule-out test",
+          "termB": "high true-positive rate",
+          "rationale": "Both name the same quantity in the affected column of the 2x2 table and the same use of it. Clinicians learn it as an action rule at the bedside (a negative result on a high-sensitivity test lets you stop pursuing the diagnosis), so they say a test 'rules it out'; statisticians name the rate itself, and 'true-positive rate' is the confusion-matrix idiom they reach for rather than the clinical shorthand. Neither phrase uses the shared word 'sensitivity'.",
+          "votes": 3
+        },
+        {
+          "concept": "How many people must receive an intervention for one additional good outcome, which is the inverse of the absolute difference in event rates.",
+          "termA": "number needed to treat",
+          "termB": "reciprocal of the risk difference",
+          "rationale": "Identical arithmetic object, stated in each profession's working units. The clinician needs a per-patient count to talk to a patient or justify a prescription, so the concept is packaged as a headcount; the statistician computes and reports the absolute contrast and treats the count as a derived transform of it, so the native phrasing is the transform. A bilingual reader would accept either as a gloss of the other.",
+          "votes": 3
+        },
+        {
+          "concept": "The strength of belief in a hypothesis before the new test result is incorporated.",
+          "termA": "high index of suspicion",
+          "termB": "prior odds",
+          "rationale": "Both denote the pre-evidence belief state that the incoming result will update. 'Index of suspicion' is stock clinical speech ('keep a high index of suspicion for dissection'); 'prior odds' is the Bayes-factor formulation a statistician uses because odds, not probability, is what multiplies by the likelihood ratio. Note that the pair deliberately avoids 'pretest probability', which both registers share.",
+          "votes": 3
+        },
+        {
+          "concept": "Whether an observed difference is large enough to alter a real-world decision, independent of whether it is statistically detectable.",
+          "termA": "does it change management",
+          "termB": "practical significance",
+          "rationale": "The same test of consequence applied to an effect size. The clinician's unit of decision is management (order, prescribe, admit, discharge), so the question is literally posed as whether management changes; the statistician has a standing contrast between statistical and practical significance and uses the latter term for exactly this magnitude-matters question. Both are used to reject a real but trivial effect.",
+          "votes": 3
+        },
+        {
+          "concept": "The chosen point on the trade-off between missed cases and false alarms at which a continuous measurement is turned into a binary call.",
+          "termA": "where we set the cutoff",
+          "termB": "the chosen operating point",
+          "rationale": "Same choice of a threshold on a continuous measure, described from each profession's stake in it. Clinicians talk about the cutoff because it is the number printed on the lab report that flips management (troponin, A1c, PSA); statisticians say 'operating point' because they see the ROC curve as the object and the decision as picking a point on it. Neither phrase uses the cross-register word 'threshold'.",
+          "votes": 3
+        },
+        {
+          "concept": "Comparing groups after accounting for differences in the mix of baseline characteristics between them.",
+          "termA": "case-mix adjustment",
+          "termB": "conditioning on covariates",
+          "rationale": "Same operation: remove the contribution of baseline composition before attributing an outcome difference to the group. 'Case mix' is the phrase clinicians use when defending their outcomes against a peer or a payer ('my patients are sicker'); 'conditioning on covariates' is how the statistician describes the model that implements it. Phrasing deliberately avoids 'adjusting for covariates', which would share a word.",
+          "votes": 3
+        },
+        {
+          "concept": "The outcome that would have occurred in the same subject without the intervention, used as the comparison baseline.",
+          "termA": "would have gotten better anyway",
+          "termB": "the untreated counterfactual",
+          "rationale": "Both name the unobserved no-treatment outcome against which any claimed benefit must be judged. Clinicians say it colloquially when discounting an apparent treatment success (viral illness, self-limited back pain); the statistician has a formal name for that same unobserved quantity because the whole causal framework is built on it. A bilingual reader hears the clinical sentence as an informal counterfactual claim.",
+          "votes": 3
+        },
+        {
+          "concept": "Whether a result estimated in one study sample applies to the different population where it will actually be used.",
+          "termA": "my patients aren't trial patients",
+          "termB": "transportability to the target population",
+          "rationale": "Same objection: the enrolled sample and the population of use differ on features that modify the effect. Clinicians voice it as a first-person complaint about eligibility criteria excluding their older, sicker, polypharmacy panel; statisticians name it as transportability to a target population, which is the technical framing under which the shift is formally assessed. Phrasing avoids 'generalizability' and 'external validity', both of which are cross-register.",
+          "votes": 3
+        },
+        {
+          "concept": "A formalized combination of predictor variables that maps a case to a risk estimate or a recommended action.",
+          "termA": "clinical decision rule",
+          "termB": "fitted prediction model",
+          "rationale": "The same artifact, described by its use versus its construction. Clinicians name the deployed instrument they apply at the bedside (Wells, PERC, Centor) and call it a decision rule because its output is an action; statisticians name the estimated object whose coefficients were fit to data. Both would agree the decision rule is the fitted model wearing a clinical interface.",
+          "votes": 3
+        },
+        {
+          "concept": "Halting a study at a planned interim look because the accumulating result exceeded a pre-specified stopping criterion for benefit.",
+          "termA": "stopped early for benefit",
+          "termB": "crossed the efficacy boundary",
+          "rationale": "Same event in a group-sequential trial. The clinician reading the paper describes what the DSMB did and why it matters for interpreting an inflated effect estimate; the statistician describes the monitoring geometry, since the boundary is the pre-specified object the test statistic crossed. Trialists move between the two phrasings routinely, with no shared content word.",
+          "votes": 3
+        },
+        {
+          "concept": "Acting on a low-probability possibility because the cost of being wrong about it far exceeds the cost of the other errors.",
+          "termA": "can't-miss diagnosis",
+          "termB": "asymmetric loss function",
+          "rationale": "Both encode the same departure from acting on the most probable explanation: when the penalties for the two error types differ sharply, the decision is driven by cost, not by likelihood. Clinicians organize entire workups around can't-miss entities (dissection, meningitis, ectopic) at prevalences well under one percent; the statistician's name for what makes that rational is the asymmetry of the loss. Same decision-theoretic content, different register.",
+          "votes": 3
+        },
+        {
+          "concept": "A subject whose outcome is unobserved past some time point, so all that is known is that the event had not yet occurred by then.",
+          "termA": "lost to follow-up",
+          "termB": "right-censored observation",
+          "rationale": "Same data condition seen from two sides of the same study. The clinician describes the operational event in the clinic (the patient stopped coming), which is how it gets recorded on a chart or case report form; the statistician describes what the record then contributes to the likelihood, which is a right-censored contribution. Any trialist would translate one into the other without hesitation.",
+          "votes": 2
+        }
+      ],
+      "hardNegativesB": [
+        {
+          "term": "false positive rate",
+          "nearMissForConcept": "good rule-out test / high true-positive rate",
+          "rationale": "Shares the surface string 'positive rate' with termB but sits in the other column of the 2x2 table: it is the fraction of unaffected people wrongly flagged, the complement of specificity. A test can have an excellent true-positive rate and a terrible false-positive rate simultaneously, so it cannot be the translation of 'good rule-out test' or of any other pair.",
+          "votes": 3
+        },
+        {
+          "term": "posterior odds",
+          "nearMissForConcept": "high index of suspicion / prior odds",
+          "rationale": "Shares 'odds' and lives one multiplication away from the pair term, but denotes belief AFTER the result is incorporated (prior odds times the likelihood ratio). Its clinical counterpart is post-test probability, not index of suspicion, and a bilingual reader would reject it as a translation of the pretest belief.",
+          "votes": 3
+        },
+        {
+          "term": "left truncation",
+          "nearMissForConcept": "lost to follow-up / right-censored observation",
+          "rationale": "Same survival-analysis machinery and the same lexical family as 'right-censored', but the opposite end of the observation window: subjects enter the risk set only after a delay, and no one is lost. Delayed entry is a design property, not a patient dropping out of follow-up.",
+          "votes": 3
+        },
+        {
+          "term": "risk ratio",
+          "nearMissForConcept": "number needed to treat / reciprocal of the risk difference",
+          "rationale": "Shares 'risk' with the pair term and is computed from the same two event rates, but it is the relative rather than the absolute contrast. Its reciprocal is not a number needed to treat, and a large risk ratio is fully compatible with an absolute difference so small that hundreds must be treated for one benefit.",
+          "votes": 3
+        },
+        {
+          "term": "statistical significance",
+          "nearMissForConcept": "does it change management / practical significance",
+          "rationale": "Shares the word 'significance' and is the standing foil to the pair term, but asks whether an effect is distinguishable from chance rather than whether its size matters to a decision. The two routinely disagree in both directions, which is exactly why the contrast is taught, so it is not a translation of 'does it change management'.",
+          "votes": 3
+        },
+        {
+          "term": "area under the ROC curve",
+          "nearMissForConcept": "where we set the cutoff / the chosen operating point",
+          "rationale": "Shares the ROC vocabulary of the pair term and is computed from the same curve, but it is deliberately threshold-free: it integrates performance over every operating point. It therefore cannot name any particular chosen cutoff, and reporting it is the standard way to duck the threshold question.",
+          "votes": 3
+        },
+        {
+          "term": "residual confounding",
+          "nearMissForConcept": "case-mix adjustment / conditioning on covariates",
+          "rationale": "Shares the covariate-adjustment frame and is always discussed alongside it, but names the bias that survives adjustment because variables were unmeasured or mismeasured. It is the failure mode of the procedure, not the procedure, so it is not equivalent to conditioning on covariates or to any other pair.",
+          "votes": 3
+        },
+        {
+          "term": "futility boundary",
+          "nearMissForConcept": "stopped early for benefit / crossed the efficacy boundary",
+          "rationale": "Shares the literal word 'boundary' and the same group-sequential monitoring apparatus, but crossing it means stopping because benefit is unlikely to ever emerge. That is the opposite verdict from stopping early for benefit, and clinicians read the two outcomes in opposite directions.",
+          "votes": 3
+        }
+      ],
+      "refereeCount": 3,
+      "survived": {
+        "pairs": 16,
+        "negatives": 10
+      },
+      "proposed": {
+        "pairs": 16,
+        "negatives": 10
+      }
+    }
+  ]
+}
