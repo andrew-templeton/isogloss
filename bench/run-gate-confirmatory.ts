@@ -26,12 +26,19 @@
  * - Neither: kappa in [0.5, 0.8) is a live-but-unconfirmed result; the node
  *   stays `building` and the next iteration must state what changes.
  *
- * Corpus: bench/drift-pairs-v2.json (self-contained: passages + items).
+ * Corpus: ISOGLOSS_CORPUS env (default bench/drift-pairs-v2.json; each corpus
+ * is self-contained: passages + items). The v2 run landed in the pre-registered
+ * middle branch (kappa 0.60 [0.43, 0.77]) and a mechanical label audit proved
+ * faithful-class label noise, so v2 is SPENT; the v3 corpus regenerates with a
+ * mechanical commitment-differ referee. Criteria below are UNCHANGED for the
+ * v3 run per the middle-branch rule (stated 2026-08-06 before v3 generation).
+ * Results land at results/gate-confirmatory[-vN].json, derived from the
+ * corpus filename.
  * Judge: ISOGLOSS_JUDGES env (cross-provider from the corpus authors).
  * Stats: Cohen's kappa, label-stratified bootstrap 95% CI (LCG 0xc0ffee,
  * 2000 reps), per-kind catch rates.
  *
- * Run: OPENAI_API_KEY=... ISOGLOSS_JUDGES=openai:<model> npx tsx bench/run-gate-confirmatory.ts
+ * Run: OPENAI_API_KEY=... ISOGLOSS_JUDGES=openai:<model> [ISOGLOSS_CORPUS=bench/drift-pairs-v3.json] npx tsx bench/run-gate-confirmatory.ts
  */
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
@@ -122,7 +129,12 @@ const main = async (): Promise<void> => {
   const ledger = usageLedger()
   const judge = llmFromSpec(judgeSpec, ledger.onUsage)
 
-  const corpus = JSON.parse(await readFile(new URL('./drift-pairs-v2.json', import.meta.url), 'utf8')) as {
+  const corpusFile = process.env['ISOGLOSS_CORPUS']?.replace(/^bench\//, '') ?? 'drift-pairs-v2.json'
+  const versionSuffix = /-(v\d+)\.json$/.exec(corpusFile)?.[1]
+  const resultsName = versionSuffix === undefined || versionSuffix === 'v2'
+    ? 'gate-confirmatory.json'
+    : `gate-confirmatory-${versionSuffix}.json`
+  const corpus = JSON.parse(await readFile(new URL(`./${corpusFile}`, import.meta.url), 'utf8')) as {
     passages: Passage[]
     items: Item[]
   }
@@ -156,7 +168,7 @@ const main = async (): Promise<void> => {
 
   const out = {
     judge: judgeSpec,
-    corpus: 'bench/drift-pairs-v2.json (fresh domains, frozen + committed before this run)',
+    corpus: `bench/${corpusFile} (fresh domains, frozen + committed before this run)`,
     design:
       'confirmatory run of the shipped adjudicateAgainstSource (rubric verbatim from the diagnostic sourceDirect cell) - one direct adjudication per item, candidate vs full source, no retell stage',
     items: rows.length,
@@ -178,7 +190,7 @@ const main = async (): Promise<void> => {
   }
 
   await mkdir(new URL('./results/', import.meta.url), { recursive: true })
-  await writeFile(new URL('./results/gate-confirmatory.json', import.meta.url), JSON.stringify(out, null, 1))
+  await writeFile(new URL(`./results/${resultsName}`, import.meta.url), JSON.stringify(out, null, 1))
   console.log(
     JSON.stringify(
       { kappa, ci, faithfulPassRate, driftCatchRate, unlockMet, falsifierFired, items: rows.length },
