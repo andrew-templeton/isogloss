@@ -394,6 +394,39 @@ Concepts that land **near** an owned concept get substituted toward it (`distrib
 
 v0.4 measured the substitution question directly. Over 80 labeled cross-register pairs from the frozen term-pair corpus (true equivalents as positives, adjacent-concept hard negatives as negatives), a cosine threshold chosen **leave-one-block-out** - picked on three register-pair blocks, applied to the held-out fourth, so the threshold never sees its own test data - classifies concept equivalence at **0.825 accuracy** [0.738, 0.900], pooled AUC 0.869. The pre-registered gate (>= 0.8 on >= 20 pairs) is met, with the caveats recorded in the tree rather than smoothed over: the CI straddles the bar, the hardest block (clinician/statistician) folds at 0.70, and the node's falsifier - surface synonymy that passes the threshold but fails the fidelity gate downstream - is not exercised by this bench and stays live. Full data in [`bench/results/concept-equivalence.json`](./bench/results/concept-equivalence.json); reproduce with `bench/run-concept-equivalence.ts`.
 
+## The diagram treatment
+
+The lexical layer's answer to every problem is another word. That answer runs out exactly where the manifold says it should: above the foreign-concept residual there is no owned concept to substitute *toward*, so the only remaining prose move is `introduce-then-use`, which spends inline budget in a fold that is usually already over cap.
+
+A figure is the treatment with the opposite cost sign, and that is the whole argument for it:
+
+| treatment | effect on a fold's quanta |
+|---|---|
+| `substitute` | neutral - one term swapped for another |
+| `hover-gloss` | free, but passive (the reader must choose to look) |
+| `inline-gloss`, `introduce-then-use` | **spends** budget to teach |
+| `diagram` | **reduces** it - several novel terms and numbers collapse into one glance |
+
+Two boundaries keep this from being a license to decorate. **Terms never route to a figure; concepts do** - a word is not a diagram, so `routeTerm` is untouched and `routeConcept` carries the new treatments. And **the router decides a figure is owed, not what it shows**: residual geometry measures distance, distance says nothing about shape, so the producer picks from a closed seven-kind menu (`sequence`, `loop`, `threshold`, `magnitude`, `state-space`, `partition`, `mapping`) and a concept with none of those shapes gets prose instead. Keeping that line explicit is what stops the deterministic layer from laundering a taste call as a measurement.
+
+One asymmetry worth stating, because it inverts the collision rule: a foreign concept **may** be left to a hover, where a collision may not. A collision is misread *confidently*, so the reader has no reason to hover; a foreign concept leaves the reader knowing they are lost, which is the state that produces a hover. The exception is load-bearing concepts - hover is opt-in, and a reader who declines it cannot follow the argument at all, so those route to a mid-prose figure or to prose, never to hover.
+
+isogloss emits a figure **spec**, never markup:
+
+```bash
+export ISOGLOSS_EMBEDDER=openai:<embedding-model>
+npx isogloss shift doc.md --audience pe-partner --takeaway "..." --diagrams
+```
+
+```
+concepts: 11 extracted, weighted residual 0.418; 3 routed to a figure (residual > 0.6)
+  [figure:threshold] posterior recalibration -> the floor, and what happens either side of it
+```
+
+The root export stays pure computation, so rendering is the caller's choice; `diagramPlacements` turns specs into fold-accounting placements, dropping any whose anchor phrase is absent from the rewrite rather than defaulting it to offset zero.
+
+**Status: `shipped`, not `measured` - the bench is written and has not been run.** The honest reason to distrust the fold numbers until it has: diagram credit is an accounting rule this layer introduced, so "overloaded folds went down" is definitionally available and is not evidence of anything by itself. `bench/run-diagram-ablation.ts` therefore pre-registers the circularity kill as its primary condition - if folds improve while blind judged legibility does not, the layer fails - alongside a decoration kill and a drift-vector kill (a figure can invent a threshold value more confidently than a sentence can, and "figures are held to the prose fidelity standard" is currently instruction text, not enforcement). Every request without a figure plan goes out byte-for-byte as it did before this layer existed, so no result in `bench/results/` describes a different instrument than the one that produced it.
+
 ## The ambient baseline (what "normal English" means here)
 
 Every legibility judgment is relative to an ambient-English frequency table. v0.2 changes the default:

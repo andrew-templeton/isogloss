@@ -20,6 +20,13 @@
 import type { AudienceModel } from '../audience/schema.js'
 import type { Embedder } from './../embeddings/embedder.js'
 import { cosineSimilarity } from './../embeddings/embedder.js'
+import {
+  routeConcept,
+  isDiagramTreatment,
+  DEFAULT_FOREIGN_ABOVE,
+  type ConceptFinding,
+  type RoutedConcept,
+} from '../channels/routing.js'
 
 export type ConceptMapping = {
   readonly concept: string
@@ -103,19 +110,67 @@ export const conceptManifoldReport = async (
 }
 
 /**
+ * Projects the manifold report into the structural findings the routing layer
+ * consumes. `loadBearing` names the concepts whose absence breaks the
+ * document's argument - `extractConcepts` reports this per concept, and it is
+ * the input that decides whether a foreign concept may be left to a hover.
+ */
+export const conceptFindings = (
+  report: ManifoldReport,
+  opts: { readonly loadBearing?: ReadonlySet<string> } = {},
+): readonly ConceptFinding[] =>
+  report.mappings.map((m) => ({
+    concept: m.concept,
+    nearestOwnedConcept: m.nearestAudienceConcept,
+    residual: m.residual,
+    loadBearing: opts.loadBearing?.has(m.concept) ?? false,
+  }))
+
+/**
  * Renders the manifold mappings as treatment-plan lines for the rephrase
  * prompt: high-residual concepts get flagged as needing introduction,
  * low-residual ones get their nearest audience concept as the sanctioned
  * substitution target.
+ *
+ * Pass `audience` to route through the channel-aware layer, which is what
+ * turns a foreign concept into a diagram directive on surfaces that support
+ * figures. Omitting it reproduces the pre-diagram output byte-for-byte, which
+ * is deliberate: every measurement taken before the diagram layer existed used
+ * that text, and a silently changed prompt would invalidate all of them.
  */
 export const manifoldPlanLines = (
   report: ManifoldReport,
-  opts: { readonly foreignAbove?: number } = {},
+  opts: {
+    readonly foreignAbove?: number
+    readonly audience?: AudienceModel
+    readonly loadBearing?: ReadonlySet<string>
+  } = {},
 ): readonly string[] => {
-  const foreignAbove = opts.foreignAbove ?? 0.6
-  return report.mappings.map((m) =>
-    m.residual > foreignAbove
-      ? `- concept "${m.concept}" is foreign to this audience (residual ${m.residual.toFixed(2)}); introduce it via its nearest owned concept "${m.nearestAudienceConcept}" before relying on it`
-      : `- concept "${m.concept}" maps onto owned concept "${m.nearestAudienceConcept}" (residual ${m.residual.toFixed(2)}); prefer phrasing anchored there`,
-  )
+  const foreignAbove = opts.foreignAbove ?? DEFAULT_FOREIGN_ABOVE
+  const audience = opts.audience
+  if (audience === undefined) {
+    return report.mappings.map((m) =>
+      m.residual > foreignAbove
+        ? `- concept "${m.concept}" is foreign to this audience (residual ${m.residual.toFixed(2)}); introduce it via its nearest owned concept "${m.nearestAudienceConcept}" before relying on it`
+        : `- concept "${m.concept}" maps onto owned concept "${m.nearestAudienceConcept}" (residual ${m.residual.toFixed(2)}); prefer phrasing anchored there`,
+    )
+  }
+  const loadBearingOpt = opts.loadBearing === undefined ? {} : { loadBearing: opts.loadBearing }
+  return conceptFindings(report, loadBearingOpt).map((f) => {
+    const routed = routeConcept(f, audience, { foreignAbove })
+    return `- concept "${routed.concept}" -> ${routed.treatment}: ${routed.rationale}`
+  })
+}
+
+/** The concepts a plan wants a figure for, in document order. */
+export const diagramConcepts = (
+  report: ManifoldReport,
+  audience: AudienceModel,
+  opts: { readonly foreignAbove?: number; readonly loadBearing?: ReadonlySet<string> } = {},
+): readonly RoutedConcept[] => {
+  const foreignAboveOpt = opts.foreignAbove === undefined ? {} : { foreignAbove: opts.foreignAbove }
+  const loadBearingOpt = opts.loadBearing === undefined ? {} : { loadBearing: opts.loadBearing }
+  return conceptFindings(report, loadBearingOpt)
+    .map((f) => routeConcept(f, audience, foreignAboveOpt))
+    .filter((r) => isDiagramTreatment(r.treatment))
 }

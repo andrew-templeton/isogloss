@@ -13,7 +13,7 @@ import { fromText, zipfOfMax } from '../distribution/frequency.js'
 import { tokenize, bigrams, type TokenSpan } from '../distribution/tokenize.js'
 import { standingOf, type TermFinding } from '../distribution/residual.js'
 import { routeTerm, type RoutedTerm } from '../channels/routing.js'
-import { foldReport, type Fold } from '../folds/quanta.js'
+import { foldReport, type Fold, type DiagramPlacement } from '../folds/quanta.js'
 import type { AudienceModel } from '../audience/schema.js'
 import { nativeTermSet, collisionMap } from '../audience/schema.js'
 import { frontierPolicy, type FrontierPoint } from '../frontier/frontier.js'
@@ -52,6 +52,11 @@ export const buildPlan = (
     readonly audienceTable?: FrequencyTable
     /** Operating point on the fidelity-legibility frontier. Default 'balanced'. */
     readonly frontier?: FrontierPoint
+    /**
+     * Figures placed in this text, for fold-budget credit. Omit to measure the
+     * prose alone - which is what every call before the diagram layer did.
+     */
+    readonly diagrams?: readonly DiagramPlacement[]
   } = {},
 ): RewritePlan => {
   const source = fromText(text)
@@ -107,6 +112,7 @@ export const buildPlan = (
   const folds = foldReport(text, nonNative, {
     foldWords: audience.foldWords,
     cap: audience.quantaPerFold,
+    ...(opts.diagrams === undefined ? {} : { diagrams: opts.diagrams }),
   })
 
   const totalTokens = tokens.length

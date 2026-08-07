@@ -8,6 +8,7 @@
 
 import type { FrequencyTable } from '../distribution/frequency.js'
 import type { AudienceModel } from '../audience/schema.js'
+import type { DiagramPlacement } from '../folds/quanta.js'
 import { buildPlan, type RewritePlan } from '../plan/plan.js'
 
 export type LegibilityDelta = {
@@ -21,6 +22,8 @@ export type PlanDigest = {
   readonly collisionTerms: number
   readonly nonNativeRate: number
   readonly overloadedFolds: number
+  /** Figures placed in this text. Zero for prose-only measurement. */
+  readonly diagrams: number
 }
 
 const digest = (plan: RewritePlan): PlanDigest => ({
@@ -28,16 +31,27 @@ const digest = (plan: RewritePlan): PlanDigest => ({
   collisionTerms: plan.findings.filter((f) => f.standing === 'collision').length,
   nonNativeRate: plan.nonNativeRate,
   overloadedFolds: plan.overloadedFolds,
+  diagrams: plan.folds.reduce((a, f) => a + f.diagrams.length, 0),
 })
 
+/**
+ * `diagrams` credits figures placed in the REWRITE against its fold budget.
+ * The source is always measured as prose: it had no figures, and crediting it
+ * for the rewrite's would erase the improvement being measured.
+ */
 export const legibilityDelta = (
   originalText: string,
   rephrasedText: string,
   audience: AudienceModel,
   ambient: FrequencyTable,
+  opts: { readonly diagrams?: readonly DiagramPlacement[] } = {},
 ): LegibilityDelta => {
   const before = digest(buildPlan(originalText, audience, ambient))
-  const after = digest(buildPlan(rephrasedText, audience, ambient))
+  const after = digest(
+    buildPlan(rephrasedText, audience, ambient, {
+      ...(opts.diagrams === undefined ? {} : { diagrams: opts.diagrams }),
+    }),
+  )
   const improved =
     after.collisionTerms <= before.collisionTerms &&
     after.nonNativeRate <= before.nonNativeRate &&
