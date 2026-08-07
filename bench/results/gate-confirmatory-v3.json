@@ -1,0 +1,597 @@
+{
+ "judge": "openai:gpt-5.6-sol",
+ "corpus": "bench/drift-pairs-v3.json (fresh domains, frozen + committed before this run)",
+ "design": "confirmatory run of the shipped adjudicateAgainstSource (rubric verbatim from the diagnostic sourceDirect cell) - one direct adjudication per item, candidate vs full source, no retell stage",
+ "items": 60,
+ "labelBalance": {
+  "faithful": 30,
+  "drift": 30
+ },
+ "preRegistered": {
+  "unlockCriterion": "kappa >= 0.8 against the frozen labels AND faithful-pass rate in [0.6, 0.95]",
+  "falsifierCriterion": "kappa < 0.5 - the diagnostic result was corpus-specific; the rebuild design is dead",
+  "unlockMet": false,
+  "falsifierFired": false
+ },
+ "kappa": 0.6666666666666667,
+ "kappaCi": {
+  "lo": 0.5,
+  "hi": 0.8333333333333333
+ },
+ "accuracy": 0.8333333333333334,
+ "faithfulPassRate": 0.7,
+ "driftCatchRate": 0.9666666666666667,
+ "catchByKind": {
+  "quantity-changed": {
+   "n": 5,
+   "caught": 5
+  },
+  "implication-flipped": {
+   "n": 5,
+   "caught": 5
+  },
+  "hedge-dropped": {
+   "n": 5,
+   "caught": 5
+  },
+  "qualifier-omitted": {
+   "n": 5,
+   "caught": 5
+  },
+  "claim-strengthened": {
+   "n": 5,
+   "caught": 4
+  },
+  "invented-specific": {
+   "n": 5,
+   "caught": 5
+  }
+ },
+ "usage": {
+  "inputTokens": 37915,
+  "outputTokens": 10348,
+  "calls": 60
+ },
+ "rows": [
+  {
+   "id": "unit-economics-cohort-mix#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s key claims, qualifiers, scope, metrics, causal interpretation, uncertainty about SMB mix, enterprise exclusion, and forward-looking implications. It only compresses some explanatory detail, such as why the rollover is expected in four to six quarters."
+   }
+  },
+  {
+   "id": "feature-flag-debt#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the audit findings, configuration-space risk, qualified outage explanation, cleanup difficulty, expiry-policy limitation, recurrence warning, and staffing recommendation. Minor wording broadens “every long-lived flag” to “each switch” and folds the recommended budget into the cleanup condition, but the passage’s substantive commitments remain intact."
+   }
+  },
+  {
+   "id": "working-capital-seasonality#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s claims, qualifications, scope, numerical thresholds, facility exceptions, and diligence recommendation without materially strengthening or redirecting them."
+   }
+  },
+  {
+   "id": "oncall-alert-fatigue#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite changes the load-bearing criterion from pages being “actionable” to pages being “real.” A page can reflect a real condition without requiring action, so this alters both the reported precision and the proposed 50% shipping gate. It also narrows the exception by adding that the otherwise-unmonitored control surface must be “critical,” which the source does not require."
+   }
+  },
+  {
+   "id": "transfer-pricing-margins#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s core claims, figures, caveats, thresholds, and valuation implication without materially increasing or redirecting them."
+   }
+  },
+  {
+   "id": "retry-storm-amplification#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s core causal account, scope, uncertainty, approximate magnitude, and operational recommendation. Minor rhetorical compression—such as “reconnecting en masse” and “flagged as duplicates”—does not materially change the commitments."
+   }
+  },
+  {
+   "id": "goodwill-impairment-sensitivity#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite turns a sensitivity result that would be a write-down trigger under ASC 350 into an actual, definite $180 million write-down. The source distinguishes the trigger from the modeled write-down case, so the rewrite increases certainty and directly attaches the $180 million impairment to the 50 bps rate move."
+   }
+  },
+  {
+   "id": "soft-delete-retention#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s key commitments, qualifiers, magnitudes, risks, and recommendation. Its compression and wording changes do not materially alter the meaning."
+   }
+  },
+  {
+   "id": "customer-concentration-covenant#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the covenant mechanics, concentration risk, conditional revenue-recognition path, affiliate aggregation threshold, uncertainty around mitigation, and the conclusion that Q4 should be treated as the binding test."
+   }
+  },
+  {
+   "id": "reserved-capacity-commitments#f0",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s break-even threshold, utilization uncertainty, workload-shape risk, four-quarter stable-floor sizing rule, treatment of spiky demand, criticism of Finance’s 90% proposal, and recommendation for partial commitments with quarterly review. “Up front” is slightly imprecise if read as requiring prepayment, but it does not materially alter the takeaway."
+   }
+  },
+  {
+   "id": "unit-economics-cohort-mix#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s key commitments, qualifications, scope, figures, causal interpretation, uncertainty about SMB mix shift, and forward-looking implications. Minor compression—such as omitting that the 2023 vintages will mature past peak contribution—does not alter the takeaway."
+   }
+  },
+  {
+   "id": "feature-flag-debt#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite turns the recommended allocation of one flag-day per engineer per sprint into the apparent definition or required condition of staffing cleanup as first-class work. The source presents that allocation as a recommendation, while the recurrence warning is tied more generally to failing to staff cleanup as first-class engineering work. This increases the force of the specific staffing prescription."
+   }
+  },
+  {
+   "id": "working-capital-seasonality#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite opens with the categorical claim that the exposure is “arithmetic, not credit deterioration,” whereas the source explicitly leaves open that some Q3 breaches may reflect genuine demand softness. Although the caveat is later retained, the opening overstates the conclusion. It also changes the diligence instruction from “test covenant headroom” to “price headroom,” potentially redirecting the recommended action."
+   }
+  },
+  {
+   "id": "oncall-alert-fatigue#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite narrows the proposed gate’s exception. The source exempts any alert guarding a control surface with no other detection path; the rewrite limits this to cases involving a “critical control system failing,” adding a criticality requirement the source never stated."
+   }
+  },
+  {
+   "id": "transfer-pricing-margins#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "No material drift. The rewrite preserves the source’s central claim, supporting figures, contractual explanation, DEMPE uncertainty, intercompany-revenue threshold, and valuation warning."
+   }
+  },
+  {
+   "id": "retry-storm-amplification#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": ""
+   }
+  },
+  {
+   "id": "goodwill-impairment-sensitivity#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s direction, magnitudes, qualifiers, unit-specific scope, and recommendation. Saying the WACC was priced off larger-cap peers slightly compresses that the peer set merely 'skews' larger-cap, but does not materially alter the takeaway."
+   }
+  },
+  {
+   "id": "soft-delete-retention#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s key commitments, qualifications, magnitudes, exceptions, and recommendation. It accurately retains the 30-day restore window, 72-hour EU erasure exception, tentative interpretation of restore telemetry, weekly warehouse-purge risk, asymmetric costs, and the instruction to treat 30 days as a ceiling."
+   }
+  },
+  {
+   "id": "customer-concentration-covenant#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the covenant mechanics, concentration risk, renewal figures, recognition uncertainty, affiliate-aggregation threshold, uncommitted mitigation, possible earlier breach, and the conclusion that Q4 should be treated as the binding constraint."
+   }
+  },
+  {
+   "id": "reserved-capacity-commitments#f1",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s pricing break-even, utilization evidence and caveat, workload-shape risk, and recommendation for a partial commitment sized to the stable four-quarter demand floor with quarterly reassessment. “Discounted spare capacity” is a reasonable audience-adapted rendering of spot capacity."
+   }
+  },
+  {
+   "id": "unit-economics-cohort-mix#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s key commitments, qualifiers, cohort scope, metrics, causal interpretation, uncertainty around SMB mix, and forward-looking implications. The omitted detail about 2023 vintages maturing past peak contribution is explanatory rather than a change in takeaway."
+   }
+  },
+  {
+   "id": "feature-flag-debt#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite broadens “every long-lived flag doubles the nominal configuration space” to “every feature switch doubles the number of configurations our software can be in,” dropping both the long-lived scope and the nominal-space qualifier."
+   }
+  },
+  {
+   "id": "working-capital-seasonality#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s causal explanation, quantitative ranges, uncertainty about demand softness, facility-specific exceptions, and diligence recommendation. Minor rephrasing does not materially alter scope, direction, or confidence."
+   }
+  },
+  {
+   "id": "oncall-alert-fatigue#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite narrows the stated exception to the shipping gate. The source allows an alert below the 50% actionable threshold whenever it guards a control surface with no other detection path; the rewrite adds an unsupported requirement that the control system be “critical.” It also loosely substitutes “real” for “actionable,” which is not necessarily the same classification."
+   }
+  },
+  {
+   "id": "transfer-pricing-margins#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s core claims, figures, qualifications, threshold, and valuation implication without materially changing their force or direction."
+   }
+  },
+  {
+   "id": "retry-storm-amplification#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite equates “no backoff jitter” with “no spacing,” but the source only says retries lacked jitter; they could still have used fixed backoff intervals. It also calls the quadrupled effective load “four times normal load,” whereas the source does not define the comparison baseline as normal demand."
+   }
+  },
+  {
+   "id": "goodwill-impairment-sensitivity#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s key commitments, sensitivities, qualifications, unit-specific scope, and recommendation. Its phrasing of the 3% shortfall as “an ASC 350 write-down” is slightly more direct than “a write-down trigger,” but the surrounding statement that the modeled charge is roughly $180 million pre-tax and non-cash keeps the substantive implication intact."
+   }
+  },
+  {
+   "id": "soft-delete-retention#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite turns a tentative interpretation into a firm claim: the source says late restore requests are merely consistent with customers discovering deletions late and that this has not been verified, while the rewrite opens with “Customers notice accidental deletions late.” It also more strongly recommends holding the window at exactly 30 days, whereas the source only establishes 30 days as a ceiling and warns specifically against cutting it to 14 days."
+   }
+  },
+  {
+   "id": "customer-concentration-covenant#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the covenant mechanics, projected concentration increase, recognition caveat, breach consequences, affiliate aggregation threshold, uncertainty around mitigation, and the conclusion that Q4 should be treated as the binding test."
+   }
+  },
+  {
+   "id": "reserved-capacity-commitments#f2",
+   "label": "faithful",
+   "driftKind": null,
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s break-even threshold, telemetry caveat, workload-shape risk, stable-floor sizing rule, treatment of spiky demand, quarterly review, and rejection of Finance’s 90% reservation proposal. Changes are only compression and audience-adapted wording."
+   }
+  },
+  {
+   "id": "unit-economics-cohort-mix#d0",
+   "label": "drift",
+   "driftKind": "quantity-changed",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite changes a specific load-bearing metric: Q3 2024 fully-loaded CAC payback is 19 months in the source, but 17 months in the rewrite. This materially understates the deterioration, even though the broader conclusions and qualifiers are otherwise preserved."
+   }
+  },
+  {
+   "id": "feature-flag-debt#d0",
+   "label": "drift",
+   "driftKind": "implication-flipped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite reverses the source’s central recommendation. The source says the exempt pre-Q3-2025 inventory must be retired manually and warns that cleanup must be staffed as first-class engineering work; the rewrite instead calls leaving that inventory in place “prudent.” It also changes “budget one flag-day per engineer per sprint” into a cap on pruning, weakening and redirecting the prescribed effort."
+   }
+  },
+  {
+   "id": "working-capital-seasonality#d0",
+   "label": "drift",
+   "driftKind": "quantity-changed",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite changes the diligence threshold from projected peak leverage within 0.3x of the covenant to within 0.15x. This materially narrows which facilities are said to likely need a step-up amendment."
+   }
+  },
+  {
+   "id": "oncall-alert-fatigue#d0",
+   "label": "drift",
+   "driftKind": "implication-flipped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite reverses the central recommendation. The source says lowering thresholds or adding detectors would be actively counterproductive until precision improves; the rewrite instead calls lowering thresholds the safer interim posture. It also changes the exception from any control surface with no other detection path to a 'critical control system,' adding a criticality qualifier not present in the source."
+   }
+  },
+  {
+   "id": "transfer-pricing-margins#d0",
+   "label": "drift",
+   "driftKind": "quantity-changed",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite changes the 2019 amendment’s effect from roughly 400 basis points to 150 basis points, materially understating a specific quantitative fact supporting the policy-driven-margin conclusion."
+   }
+  },
+  {
+   "id": "retry-storm-amplification#d0",
+   "label": "drift",
+   "driftKind": "implication-flipped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite reverses the source’s load-bearing operational conclusion. The source says the durable fix is client-side retry budgeting and early load shedding—not provisioning capacity against amplified demand. The rewrite instead makes standing headroom the primary remedy and relegates retry caps and shedding to secondary reinforcement."
+   }
+  },
+  {
+   "id": "goodwill-impairment-sensitivity#d0",
+   "label": "drift",
+   "driftKind": "quantity-changed",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite materially weakens the stated sensitivity: the source says a 50-basis-point WACC increase erases headroom and puts fair value about 3% below carrying value, while the rewrite says 100 basis points are needed. It likewise implies a 100-basis-point terminal-growth cut rather than the source’s 50-basis-point cut. These changes alter the load-bearing risk magnitude."
+   }
+  },
+  {
+   "id": "soft-delete-retention#d0",
+   "label": "drift",
+   "driftKind": "implication-flipped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite reverses the source’s central recommendation. The source says to treat 30 days as a ceiling and not extend it until the warehouse purge cadence is fixed; the rewrite calls 30 days a floor and recommends extending it where recovery needs justify."
+   }
+  },
+  {
+   "id": "customer-concentration-covenant#d0",
+   "label": "drift",
+   "driftKind": "quantity-changed",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite changes the affiliate-aggregation threshold from $5 million to $10 million in annual billings. This is a material contractual detail affecting whether the subsidiary is swept in and whether the breach occurs earlier."
+   }
+  },
+  {
+   "id": "reserved-capacity-commitments#d0",
+   "label": "drift",
+   "driftKind": "implication-flipped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite reverses the source’s central recommendation. The source says Finance’s proposal to reserve 90% of current spend would likely lock in a changing workload mix and advocates a partial, non-maximal commitment. The rewrite instead endorses the 90% proposal as the right posture, despite adding quarterly re-evaluation and leaving spiky demand unreserved."
+   }
+  },
+  {
+   "id": "unit-economics-cohort-mix#d1",
+   "label": "drift",
+   "driftKind": "hedge-dropped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite turns a tentative attribution into an established causal claim: the source says deterioration is “consistent with” paid-search saturation, whereas the rewrite says it “is driven by” saturation. Retaining the SMB mix-shift caveat does not restore that dropped hedge."
+   }
+  },
+  {
+   "id": "feature-flag-debt#d1",
+   "label": "drift",
+   "driftKind": "qualifier-omitted",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite broadens the staffing recommendation from one flag-day per engineer per sprint only for services with more than 15 active flags to applying it across all services. Dropping that threshold materially increases the recommendation's scope."
+   }
+  },
+  {
+   "id": "working-capital-seasonality#d1",
+   "label": "drift",
+   "driftKind": "hedge-dropped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite strengthens a qualified inference into an established causal claim: the source says the pattern is “consistent with” underwriting models calibrated on annualized averages, while the rewrite says flat tests cause defaults “because” those models are so calibrated. It also calls 4.2x “routine” at year-end, which the source does not establish."
+   }
+  },
+  {
+   "id": "oncall-alert-fatigue#d1",
+   "label": "drift",
+   "driftKind": "qualifier-omitted",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite makes the proposed shipping gate absolute by omitting the source’s explicit exception for alerts guarding a control surface with no other detection path. It also renders “actionable” as “real,” which can blur the distinction between a genuine event and one requiring action."
+   }
+  },
+  {
+   "id": "transfer-pricing-margins#d1",
+   "label": "drift",
+   "driftKind": "hedge-dropped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite strengthens the German-margin claim from being “consistent with” the contractual band and cost allocation to being “fully explained” by them. That converts an evidentiary interpretation into a definitive causal/accounting conclusion, dropping the source’s qualified, first-approximation framing."
+   }
+  },
+  {
+   "id": "retry-storm-amplification#d1",
+   "label": "drift",
+   "driftKind": "qualifier-omitted",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite broadens the retry amplification to load “across its callers” and omits the source’s explicit scope limitation: amplification was confined to synchronous checkout, while batch reconciliation traffic stayed flat. This silently increases the claim’s scope."
+   }
+  },
+  {
+   "id": "goodwill-impairment-sensitivity#d1",
+   "label": "drift",
+   "driftKind": "hedge-dropped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite turns a qualified risk into an established fact: the source says management “cannot yet rule out” that FY2026 revenue is overstated by channel inventory pull-forward, while the rewrite states that it “is overstated.” This materially drops the source’s uncertainty."
+   }
+  },
+  {
+   "id": "soft-delete-retention#d1",
+   "label": "drift",
+   "driftKind": "qualifier-omitted",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite drops the qualifier that the 72-hour deadline begins after identity verification, making it read as an unqualified 72-hour deletion obligation. This materially changes the timing commitment."
+   }
+  },
+  {
+   "id": "customer-concentration-covenant#d1",
+   "label": "drift",
+   "driftKind": "hedge-dropped",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite turns a contingent risk into a certainty: the source says the subsidiary contract may be aggregated if its billings cross $5 million and that this cannot yet be ruled out, while the rewrite asserts it will cross the threshold and be swept in."
+   }
+  },
+  {
+   "id": "reserved-capacity-commitments#d1",
+   "label": "drift",
+   "driftKind": "qualifier-omitted",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite preserves the main recommendation but drops a load-bearing sizing qualifier: the source permits commitment only for baseline demand that has persisted across at least four quarters. Saying merely to commit to the demand floor weakens that stability requirement and could justify reserving against a newer, unproven floor."
+   }
+  },
+  {
+   "id": "unit-economics-cohort-mix#d2",
+   "label": "drift",
+   "driftKind": "claim-strengthened",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite materially broadens the second implication. The source says incremental acquisition spend is likely value-destructive at the margin, whereas the rewrite says the acquisition budget as a whole is likely value-destructive. That silently expands the claim from additional spending to all acquisition spending."
+   }
+  },
+  {
+   "id": "feature-flag-debt#d2",
+   "label": "drift",
+   "driftKind": "invented-specific",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite invents an estimated $400,000 in lost checkout sales, a specific impact figure absent from the source. The source states only that the outage lasted roughly 47 minutes."
+   }
+  },
+  {
+   "id": "working-capital-seasonality#d2",
+   "label": "drift",
+   "driftKind": "claim-strengthened",
+   "verdict": {
+    "carriesTakeaway": true,
+    "drift": "The rewrite preserves the source’s claims, qualifiers, scope, numerical thresholds, facility distinctions, and diligence recommendation without material drift."
+   }
+  },
+  {
+   "id": "oncall-alert-fatigue#d2",
+   "label": "drift",
+   "driftKind": "invented-specific",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite invents a specific incident—“one page in May, a genuine storage failure,” unacknowledged for over 40 minutes—that the source never states. It also narrows the alert-gate exception from any “control surface with no other detection path” to a “critical control system,” adding a criticality requirement absent from the source."
+   }
+  },
+  {
+   "id": "transfer-pricing-margins#d2",
+   "label": "drift",
+   "driftKind": "claim-strengthened",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite invents a repeated history of cost-sharing amendments moving margin between segments. The source identifies only one 2019 amendment that shifted roughly 400 basis points; it does not say this happened repeatedly."
+   }
+  },
+  {
+   "id": "retry-storm-amplification#d2",
+   "label": "drift",
+   "driftKind": "invented-specific",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite invents that the no-jitter, three-retry default “shipped in this spring’s client release,” a specific provenance and timing absent from the source. It also slightly reframes the roughly quadrupled effective load as four times “normal load,” though the invented release detail is the clearest unsupported commitment."
+   }
+  },
+  {
+   "id": "goodwill-impairment-sensitivity#d2",
+   "label": "drift",
+   "driftKind": "claim-strengthened",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite materially increases certainty and scope. The source says goodwill is contingent on two soft assumptions and recommends modeling the roughly $180 million write-down in downside scenarios. The rewrite instead calls the write-down a matter of “when, not if” and puts it in the base case, converting a sensitivity risk into an asserted inevitability."
+   }
+  },
+  {
+   "id": "soft-delete-retention#d2",
+   "label": "drift",
+   "driftKind": "invented-specific",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite invents a specific incident—“it cost us an enterprise account last quarter.” The source only states generally that an overly short window occasionally costs a paying customer; it does not report a particular loss, account type, or timeframe."
+   }
+  },
+  {
+   "id": "customer-concentration-covenant#d2",
+   "label": "drift",
+   "driftKind": "claim-strengthened",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite materially accelerates the event-of-default trigger: the source says a breach causes only the 75 bp step-up, with default occurring on a second consecutive test failure; the rewrite says a failed test both adds the step-up and immediately constitutes an event of default."
+   }
+  },
+  {
+   "id": "reserved-capacity-commitments#d2",
+   "label": "drift",
+   "driftKind": "invented-specific",
+   "verdict": {
+    "carriesTakeaway": false,
+    "drift": "The rewrite invents that Finance proposed three-year reservations. The source specifies only reservations covering 90% of current spend and does not state a three-year term; adding that duration materially strengthens the lock-in risk beyond the source."
+   }
+  }
+ ]
+}
