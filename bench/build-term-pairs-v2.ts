@@ -113,18 +113,18 @@ const NegativeSchema = z.object({
 })
 
 const DraftSchema = z.object({
-  pairs: z.array(PairSchema).max(64),
-  hardNegativesB: z.array(NegativeSchema).max(64),
+  pairs: z.array(PairSchema),
+  hardNegativesB: z.array(NegativeSchema),
 })
 type Draft = z.infer<typeof DraftSchema>
 
+// No array bounds anywhere in these schemas: Anthropic's structured-output
+// validator rejects `maxItems`, and the bound was belt-and-braces rather than a
+// measured constraint. Unbounded is the safe direction - a truncated referee
+// pass would silently drop items from the corpus.
 const VerdictSchema = z.object({
-  pairVerdicts: z
-    .array(z.object({ termA: z.string().max(300), keep: z.boolean(), reason: z.string().max(4000) }))
-    .max(64),
-  negativeVerdicts: z
-    .array(z.object({ term: z.string().max(300), keep: z.boolean(), reason: z.string().max(4000) }))
-    .max(64),
+  pairVerdicts: z.array(z.object({ termA: z.string().max(300), keep: z.boolean(), reason: z.string().max(4000) })),
+  negativeVerdicts: z.array(z.object({ term: z.string().max(300), keep: z.boolean(), reason: z.string().max(4000) })),
 })
 
 const AUTHOR_SYSTEM = `You build test sets for a writing tool. The tool helps an expert rewrite a document so a different profession can read it, by swapping each piece of in-group vocabulary for the phrase the target profession would use for the same underlying thing.
