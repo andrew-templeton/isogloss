@@ -244,6 +244,8 @@ An audience model is reviewable JSON, not prompt prose: a persona card, native-v
 
 Audience models **compose**: lexical tables union as a weighted monoid; `mergeAudiences` is vocabulary-additive and capacity-conservative (min quanta budget, channel intersection). Build synthetic audiences from parts - a career layer + a domain layer + a register layer - instead of hand-writing each one.
 
+Collisions compose by **sense, not by surface form** (v0.5). A misreading is a relation between a term and a reader, so the same word can arrive from two source audiences carrying two different misreadings, and both are true of the merged reader: across the four shipped presets, `prior`, `holdout`, and `regression` each do exactly this (a PE partner reads `holdout` as *a party refusing to sign*, an exec as *a person refusing to cooperate*). Keying the merge on the term alone kept whichever came first and silently dropped the other, which is precisely the case merging exists to serve - a term only becomes ambiguous *across* audiences when the audiences disagree about it. `mergeAudiences` now keys on `(term, misreadAs)` (18 of 23 collisions survive a four-preset merge, against 15 before), `collisionMap` returns every sense, and `routeTerm` names all of them in the disambiguation it asks for. Plans over a single unmerged audience are unchanged. The model's `substituteWith` is also wired now: it reaches `RoutedTerm.target` structurally, not only as prose in the rationale, so a consumer can enforce the sanctioned replacement instead of hoping the rephraser reads the sentence.
+
 Shipped presets: `ambient-english`, `pe-partner`, `software-engineer`, `general-exec`.
 
 ## Audiences from a real corpus
@@ -387,10 +389,14 @@ The lexical layer asks "does the reader keep this *word*?" The manifold layer as
 const report = await conceptManifoldReport(embedder, docConcepts, audience)
 // each doc concept -> nearest audience-owned concept + residual (1 - cosine sim)
 // weightedResidual = how much of the document's mass lives off the reader's manifold
-const lines = manifoldPlanLines(report)   // treatment plan, foreign concepts above 0.6 residual
+const lines = manifoldPlanLines(report)   // treatment plan, foreign concepts above 0.75 residual
 ```
 
 Concepts that land **near** an owned concept get substituted toward it (`distributional shift -> the customer mix changes`). Concepts that land **foreign** (residual above threshold) cannot be substituted - they must be *introduced*, and the report names the nearest owned concept to introduce them through. That is the difference between translating a sentence and teaching a chapter, made numeric.
+
+**The cut is now the measured one (v0.5).** It was 0.6 residual, which is 0.40 cosine - a calibrated prior, never a measurement, and the code said so. The equivalence bench below is the measurement, and it disagrees: its four folds choose 0.2405 / 0.2657 / 0.2619 / 0.2410 similarity, a residual band of [0.734, 0.760]. At 0.6, **35 of the 48 verified equivalents in the frozen corpus score as foreign** - pairs three adversarial referees voted equivalent, routed to a figure instead of the substitution they license. `DEFAULT_FOREIGN_ABOVE` is now 0.75, the fold mean, pinned by a regression test to the band it came from.
+
+The direction is deliberate rather than conservative, because the two errors are not caught by the same things. A false `near` proposes a substitution toward a concept the reader does not own, and the fidelity gate fails closed on it downstream. A false `foreign` spends fold budget on a figure nothing asked for, and **nothing downstream can see it** - the figure is faithful, it is simply unnecessary. Shading back toward 0.6 to be safe buys protection on the guarded side and pays for it on the unguarded one. Two live caveats: the cut is measured over cross-register *term* phrasings and applied to document-concept-vs-owned-concept distance, which is a transfer assumption, not a result; and the diagram ablation has not run, so the layer whose instrument this is remains unmeasured. Re-running `run-diagram-ablation.ts` will not reproduce a pre-0.5.0 run.
 
 v0.4 measured the substitution question directly. Over 80 labeled cross-register pairs from the frozen term-pair corpus (true equivalents as positives, adjacent-concept hard negatives as negatives), a cosine threshold chosen **leave-one-block-out** - picked on three register-pair blocks, applied to the held-out fourth, so the threshold never sees its own test data - classifies concept equivalence at **0.825 accuracy** [0.738, 0.900], pooled AUC 0.869. The pre-registered gate (>= 0.8 on >= 20 pairs) is met, with the caveats recorded in the tree rather than smoothed over: the CI straddles the bar, the hardest block (clinician/statistician) folds at 0.70, and the node's falsifier - surface synonymy that passes the threshold but fails the fidelity gate downstream - is not exercised by this bench and stays live. Full data in [`bench/results/concept-equivalence.json`](./bench/results/concept-equivalence.json); reproduce with `bench/run-concept-equivalence.ts`.
 
@@ -419,9 +425,11 @@ npx isogloss shift doc.md --audience pe-partner --takeaway "..." --diagrams
 ```
 
 ```
-concepts: 11 extracted, weighted residual 0.418; 3 routed to a figure (residual > 0.6)
+concepts: <n> extracted, weighted residual <r>; <k> routed to a figure (residual > 0.75)
   [figure:threshold] posterior recalibration -> the floor, and what happens either side of it
 ```
+
+(The counts are elided rather than updated: the transcript that stood here was produced at the old 0.6 cut, and the input document it ran on was not recorded, so there is no way to re-derive real numbers for it. The format is the claim.)
 
 The root export stays pure computation, so rendering is the caller's choice; `diagramPlacements` turns specs into fold-accounting placements, dropping any whose anchor phrase is absent from the rewrite rather than defaulting it to offset zero.
 

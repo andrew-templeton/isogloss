@@ -40,6 +40,15 @@ export type Treatment =
 export type RoutedTerm = TermFinding & {
   readonly treatment: Treatment
   readonly rationale: string
+  /**
+   * The sanctioned replacement, when the audience model names one. Carried
+   * structurally as well as in the rationale prose so a consumer can enforce
+   * the substitution instead of hoping the rephraser reads the sentence.
+   * Only collisions declare one today (`CollisionTerm.substituteWith`); a
+   * jargon term routed to `substitute` has no declared target, which is why
+   * this stays optional rather than becoming part of the treatment.
+   */
+  readonly target?: string
 }
 
 export const routeTerm = (
@@ -59,17 +68,31 @@ export const routeTerm = (
     // the reader who confidently misreads has no reason to hover. What the
     // frontier changes is whether the author's term survives (disambiguated)
     // or gets replaced.
+    //
+    // Every misreading is named, not just the first. A merged audience can
+    // hold several, and a disambiguation written against one of two
+    // misreadings leaves the other reader exactly as lost. The single-sense
+    // string is unchanged, so plans over unmerged audiences read as before.
+    const reads =
+      finding.misreadings === undefined || finding.misreadings.length <= 1
+        ? `"${finding.misreadAs ?? 'something else'}"`
+        : finding.misreadings.map((m) => `"${m.misreadAs}"`).join(' or ')
+    const target = finding.substituteWith
     if (loadBearing || bias === 'preserve') {
       return {
         ...finding,
         treatment: 'introduce-then-use',
-        rationale: `audience reads this as "${finding.misreadAs ?? 'something else'}"; ${loadBearing ? 'load-bearing, so' : 'preserving the author\'s term:'} introduce with an explicit disambiguation at first use`,
+        rationale: `audience reads this as ${reads}; ${loadBearing ? 'load-bearing, so' : 'preserving the author\'s term:'} introduce with an explicit disambiguation at first use`,
       }
     }
     return {
       ...finding,
       treatment: 'substitute',
-      rationale: `audience confidently misreads this as "${finding.misreadAs ?? 'something else'}"; hover cannot save a term the reader doesn't know to distrust`,
+      ...(target !== undefined ? { target } : {}),
+      rationale:
+        target === undefined
+          ? `audience confidently misreads this as ${reads}; hover cannot save a term the reader doesn't know to distrust`
+          : `audience confidently misreads this as ${reads}; hover cannot save a term the reader doesn't know to distrust - use the audience model's sanctioned replacement "${target}"`,
     }
   }
   if (finding.standing === 'plain') {
@@ -218,11 +241,51 @@ export type RoutedConcept = ConceptFinding & {
 }
 
 /**
- * Residual above which a concept is treated as foreign. 0.6 is the value
- * `manifoldPlanLines` has always used; it is a calibrated prior, not a
- * measured cut point, and the diagram-layer bench is what would move it.
+ * Residual above which a concept is treated as foreign.
+ *
+ * 0.75, derived from the only measurement in this repo of how similar two
+ * phrasings must be to count as the same concept. `run-concept-equivalence.ts`
+ * selects a cosine cut per leave-one-block-out fold and applies it to the held
+ * out block ([`bench/results/concept-equivalence.json`]): the four folds choose
+ * 0.2405 / 0.2657 / 0.2619 / 0.2410 similarity at 0.825 pooled accuracy
+ * [0.7375, 0.900] and AUC 0.869. As residual (1 - cosine) that is a band of
+ * [0.7343, 0.7595]; 0.75 is the fold mean (0.7477) rounded, and sits inside
+ * every fold's choice.
+ *
+ * Two things this replaces and one it assumes.
+ *
+ * Replaces, first: the prior value was 0.6, which is 0.40 similarity - below
+ * all four measured cuts, and low enough that 35 of the 48 verified
+ * cross-register equivalents in the frozen corpus score under it. Those are
+ * pairs three adversarial referees voted equivalent, and the router was calling
+ * them foreign and issuing a figure instead of the substitution they license.
+ * Replaces, second: the claim that the diagram bench would move this number.
+ * It would not - that bench measures whether a figure helps once one is owed,
+ * and cannot see a concept wrongly declared to owe one.
+ *
+ * The direction is deliberate rather than conservative, because the two errors
+ * are not caught by the same things. A false `near` proposes a substitution
+ * toward a concept the reader does not own, and `verify/equivalence.ts` fails
+ * closed on it downstream (all judges must affirm). A false `foreign` spends
+ * fold budget on a figure nothing asked for, and no gate downstream can see
+ * it: the figure is faithful, it is simply unnecessary. Shading toward 0.6 to
+ * be safe buys protection on the guarded side and pays for it on the unguarded
+ * one.
+ *
+ * Assumes: that a cut measured over cross-register TERM phrasings transfers to
+ * document-concept-vs-owned-concept distance. Both are "is this the same thing
+ * under other words", both are embedded as bare noun phrases by the same
+ * embedder, but they are not the same object. Wrong if the diagram bench's
+ * blinded legibility read finds figures at 0.75 land on concepts readers
+ * already had - in which case the cut is too high and the corpus does not
+ * transfer. Measuring the cut on concept/owned-concept pairs directly is the
+ * repair, and needs a corpus that does not exist yet.
+ *
+ * Results committed before this change were produced at 0.6; `boundary-mapping`,
+ * `concept-equivalence`, and the frontier sweep do not read this constant, but
+ * any re-run of `run-diagram-ablation.ts` will differ from a pre-0.5.0 run.
  */
-export const DEFAULT_FOREIGN_ABOVE = 0.6
+export const DEFAULT_FOREIGN_ABOVE = 0.75
 
 export const routeConcept = (
   finding: ConceptFinding,

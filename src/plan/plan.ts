@@ -80,7 +80,7 @@ export const buildPlan = (
     // Only unigrams are frequency-scored in v0; bigrams surface only via
     // collision lists (multi-word terms of art must be declared, not inferred).
     const isBigram = term.includes(' ')
-    const { standing, misreadAs } = standingOf(
+    const { standing, misreadAs, misreadings, substituteWith } = standingOf(
       term,
       audienceTable,
       ambient,
@@ -98,6 +98,8 @@ export const buildPlan = (
       ambientZipf: zipfOfMax(ambient, term),
       standing,
       ...(misreadAs !== undefined ? { misreadAs } : {}),
+      ...(misreadings !== undefined ? { misreadings } : {}),
+      ...(substituteWith !== undefined ? { substituteWith } : {}),
     }
     const routed = routeTerm(finding, audience, { movementBias: policy.movementBias })
     if (routed.treatment === 'keep') continue // routed to no-op; keep the plan high-signal

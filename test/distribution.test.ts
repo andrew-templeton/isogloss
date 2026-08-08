@@ -91,8 +91,29 @@ describe('standingOf', () => {
   const audience = ambient // v0: audience table = ambient overridden by tiers
 
   it('collision list wins over everything', () => {
-    const collisions = new Map([['falsified', 'forged']])
+    const collisions = new Map([['falsified', [{ misreadAs: 'forged' }]]])
     expect(standingOf('falsified', audience, ambient, new Set(), collisions).standing).toBe('collision')
+  })
+
+  it('carries every sense of a term two audiences misread differently', () => {
+    // The merged-audience case: one word, two true misreadings. Dropping the
+    // second leaves the second reader exactly as misled as before.
+    const collisions = new Map([
+      [
+        'holdout',
+        [
+          { misreadAs: 'a patient who refuses treatment' },
+          { misreadAs: 'a validation split', substituteWith: 'reserved sample' },
+        ],
+      ],
+    ])
+    const res = standingOf('holdout', audience, ambient, new Set(), collisions)
+    expect(res.standing).toBe('collision')
+    expect(res.misreadings).toHaveLength(2)
+    // The scalar stays the first sense so pre-merge consumers are unaffected.
+    expect(res.misreadAs).toBe('a patient who refuses treatment')
+    // ...and the sanctioned replacement is found even on a later sense.
+    expect(res.substituteWith).toBe('reserved sample')
   })
 
   it('native tier whitelists rare terms', () => {

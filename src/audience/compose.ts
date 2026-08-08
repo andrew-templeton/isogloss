@@ -29,11 +29,20 @@ export const mergeAudiences = (
   const first = models[0] as AudienceModel
   const channelSets = models.map((m) => new Set(m.channels))
   const channels = first.channels.filter((c) => channelSets.every((s) => s.has(c)))
+  // Keyed by (term, misreadAs), not by term. A misreading is a relation between
+  // a term and a reader, so the same word can arrive from two source audiences
+  // with two different misreadings, and both are true of the merged reader.
+  // First-wins on the term alone silently dropped the second - which is the
+  // case merging exists to serve, since a term only becomes ambiguous across
+  // audiences when the audiences disagree about it.
   const seenCollisions = new Set<string>()
   const collisionTerms = models
     .flatMap((m) => m.collisionTerms)
     .filter((c) => {
-      const key = c.term.toLowerCase()
+      // NUL separator, not a space: collision terms are the one place bigrams are
+      // declared, so "free cash"+"flow" and "free"+"cash flow" would collide
+      // under any separator a term can itself contain.
+      const key = `${c.term.toLowerCase()}\u0000${c.misreadAs.toLowerCase()}`
       if (seenCollisions.has(key)) return false
       seenCollisions.add(key)
       return true

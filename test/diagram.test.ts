@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { parseAudienceModel, type AudienceModel } from '../src/audience/schema.js'
-import { routeConcept, isDiagramTreatment, FIGURE_KINDS } from '../src/channels/routing.js'
+import {
+  routeConcept,
+  isDiagramTreatment,
+  FIGURE_KINDS,
+  DEFAULT_FOREIGN_ABOVE,
+} from '../src/channels/routing.js'
 import { foldReport } from '../src/folds/quanta.js'
 import { buildRephrasePrompt, diagramPlacements, DiagramSpecSchema } from '../src/rephrase/rephrase.js'
 import { manifoldPlanLines, conceptFindings, diagramConcepts } from '../src/manifold/manifold.js'
@@ -15,10 +20,18 @@ const withChannels = (base: AudienceModel, channels: AudienceModel['channels']):
   channels,
 })
 
+// Both fixtures sit outside the MEASURED equivalence band, not merely either
+// side of the shipped constant. `bench/results/concept-equivalence.json` picks
+// 0.2405-0.2657 cosine per leave-one-block-out fold, i.e. residual
+// 0.7343-0.7595. FOREIGN at 0.85 residual is below every fold's similarity cut
+// (the geometry says: not the same concept); NEAR at 0.31 is far above it. A
+// fixture parked just inside the band would make these tests assert the cut's
+// exact position rather than the routing behaviour, and would silently invert
+// the next time the cut is re-measured.
 const FOREIGN = {
   concept: 'posterior recalibration',
   nearestOwnedConcept: 'forecast',
-  residual: 0.72,
+  residual: 0.85,
   loadBearing: false,
 }
 const NEAR = {
@@ -30,6 +43,16 @@ const NEAR = {
 
 describe('concept routing', () => {
   const exec = parseAudienceModel(generalExec)
+
+  it('pins the foreign-concept cut inside the measured equivalence band', () => {
+    // Regression pin, same discipline as the gate's winning-rubric pin. The
+    // four leave-one-block-out folds in bench/results/concept-equivalence.json
+    // choose 0.2405 / 0.2657 / 0.2619 / 0.2410 cosine; as residual that is
+    // [0.7343, 0.7595]. Any edit that moves this constant outside the band it
+    // was derived from should have to explain itself here first.
+    expect(DEFAULT_FOREIGN_ABOVE).toBeGreaterThanOrEqual(1 - 0.2657)
+    expect(DEFAULT_FOREIGN_ABOVE).toBeLessThanOrEqual(1 - 0.2405)
+  })
 
   it('routes near-manifold concepts to substitute, naming the owned concept as the target', () => {
     const routed = routeConcept(NEAR, exec)
@@ -81,10 +104,10 @@ describe('concept routing', () => {
 describe('manifold plan rendering', () => {
   const report: ManifoldReport = {
     mappings: [
-      { concept: FOREIGN.concept, nearestAudienceConcept: 'forecast', similarity: 0.28, residual: 0.72, weight: 1 },
+      { concept: FOREIGN.concept, nearestAudienceConcept: 'forecast', similarity: 0.15, residual: 0.85, weight: 1 },
       { concept: NEAR.concept, nearestAudienceConcept: 'customer mix', similarity: 0.69, residual: 0.31, weight: 1 },
     ],
-    weightedResidual: 0.515,
+    weightedResidual: 0.58,
     audienceConceptCount: 12,
   }
 
@@ -93,7 +116,7 @@ describe('manifold plan rendering', () => {
     // diagram layer existed used this exact prompt text.
     const lines = manifoldPlanLines(report)
     expect(lines[0]).toBe(
-      '- concept "posterior recalibration" is foreign to this audience (residual 0.72); introduce it via its nearest owned concept "forecast" before relying on it',
+      '- concept "posterior recalibration" is foreign to this audience (residual 0.85); introduce it via its nearest owned concept "forecast" before relying on it',
     )
     expect(lines[1]).toBe(
       '- concept "distributional shift" maps onto owned concept "customer mix" (residual 0.31); prefer phrasing anchored there',

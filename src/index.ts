@@ -28,6 +28,7 @@ export {
   defaultThresholds,
   type TermStanding,
   type TermFinding,
+  type CollisionSense,
   type StandingThresholds,
 } from './distribution/residual.js'
 export {
