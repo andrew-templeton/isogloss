@@ -20,8 +20,13 @@ ARM_LABELS = {
     "prefixedSource": "prefixed source (shipped)",
     "prefixedBoth": "prefixed both sides",
     "residual": "residual-to-residual",
+    "definitionQuery": "definition as query (exploratory)",
 }
 ORDER = list(ARM_LABELS.values())
+# Exploratory arms are drawn amber, not emerald: the corpus was already spent by
+# the four arms above when this one was added, so its interval is not doing the
+# same evidential work even though it is computed identically.
+EXPLORATORY = {"definitionQuery"}
 
 pool_sizes = list(results["candidatesPerBlock"].values())
 chance_top3 = 3 / (sum(pool_sizes) / len(pool_sizes))
@@ -35,12 +40,12 @@ for arm, p in results["perArm"].items():
             "lo": p["top3Ci"]["lo"],
             "hi": p["top3Ci"]["hi"],
             "top1": p["top1"],
-            "baseline": arm == "rawNN",
+            "class": "baseline" if arm == "rawNN" else ("exploratory" if arm in EXPLORATORY else "measured"),
         }
     )
 
 ZINC950, ZINC100, ZINC400, ZINC600 = "#09090b", "#f4f4f5", "#a1a1aa", "#52525b"
-EMERALD, SKY = "#34d399", "#38bdf8"
+EMERALD, SKY, AMBER = "#34d399", "#38bdf8", "#fbbf24"
 
 axis = {
     "labelColor": ZINC400,
@@ -67,10 +72,11 @@ spec = {
         "subtitle": [
             f"{results['queries']} queries over frozen term-pair blocks (true equivalents + hard negatives);",
             "filled = top-3 accuracy with stratified bootstrap 95% interval, open diamond = top-1. Dotted = top-3 chance.",
+            "Amber = added after the corpus was spent by the four arms above it, so it is exploratory, not confirmatory.",
         ],
     },
     "width": 480,
-    "height": 170,
+    "height": 210,
     "data": {"values": rows},
     "layer": [
         {
@@ -89,10 +95,13 @@ spec = {
                 },
                 "x2": {"field": "hi"},
                 "color": {
-                    "field": "baseline",
+                    "field": "class",
                     "type": "nominal",
                     "legend": None,
-                    "scale": {"domain": [False, True], "range": [EMERALD, ZINC600]},
+                    "scale": {
+                        "domain": ["measured", "baseline", "exploratory"],
+                        "range": [EMERALD, ZINC600, AMBER],
+                    },
                 },
             },
         },
@@ -102,10 +111,13 @@ spec = {
                 "y": {"field": "arm", "type": "nominal", "sort": ORDER, "title": None},
                 "x": {"field": "top3", "type": "quantitative", "scale": {"domain": [0, 1], "zero": True}},
                 "color": {
-                    "field": "baseline",
+                    "field": "class",
                     "type": "nominal",
                     "legend": None,
-                    "scale": {"domain": [False, True], "range": [EMERALD, ZINC600]},
+                    "scale": {
+                        "domain": ["measured", "baseline", "exploratory"],
+                        "range": [EMERALD, ZINC600, AMBER],
+                    },
                 },
             },
         },

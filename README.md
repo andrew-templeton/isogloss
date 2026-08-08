@@ -342,6 +342,7 @@ When a collision is confirmed, `mapAcrossBoundary` does the translation: rank th
 | prefixed source (the v0.3 default) | 0.792 [0.688, 0.896] | 0.458 |
 | prefixed both sides | 0.813 [0.708, 0.917] | 0.500 |
 | residual-to-residual | 0.333 [0.208, 0.458] | 0.167 |
+| *definition as query (v0.5, exploratory)* | *0.917* [0.833, 0.979] | *0.750* |
 
 **The falsifier fired**: raw similarity beat the register prefix in every block (paired top-3 delta -0.083, CI [-0.188, 0.000]). And the residual arm - matching the registers' *bend directions* instead of the terms - collapses to a third of raw, which completes the story the calibration experiment started: the residual channel detects **that** a register bends a term (cross-register distance, AUC 0.875-0.898 above) but not **where the concept lands** in the other register. Concept identity travels in the raw vector; the register pull is a detector, not a map.
 
@@ -355,6 +356,24 @@ const ranked = await mapAcrossBoundary(embedder, 'holdout', {
 ```
 
 One honest limit: the corpus's queries were full unambiguous phrasings, so the bench never tested a genuinely ambiguous bare term (`holdout` alone, which needs the author's intended sense pinned). The prefix survives for that case - explicitly unmeasured until an ambiguous-query corpus exists.
+
+#### Would a definition make a better query than the term? (v0.5, exploratory)
+
+The corpus has always carried a third column nothing read: every pair's `concept`, a register-neutral hyperliteral definition of what the two phrasings share ("*The default position that is taken as true until the challenging side produces enough contrary evidence to displace it*" for `rebuttable presumption` / `the null hypothesis`). If cross-register mapping should pivot through a definition rather than through the source term, that column is the pivot, already written and already frozen. A fifth arm embeds it. Four API calls, ~800 extra tokens.
+
+![Definition as pivot](./assets/definition-pivot.svg)
+
+It is the strongest arm in the bench - top-1 0.750 against raw similarity's 0.500, mean rank 1.77 against 2.58 - and that number should be discounted twice before anyone believes it.
+
+**It cannot confirm anything.** The four arms above spent this corpus; raw similarity's 0.875 was a known quantity when the fifth arm was written, so the arm was scored against a number its author could see. Pre-registered as exploratory for that reason, and it stays exploratory whatever it returns.
+
+**And the definitions are oracle definitions.** The generator authored `(concept, termA, termB)` as one triple, so every definition was written by someone who already knew the answer; in production the pivot would have to be *generated* from the source term alone, with the target out of view. This arm measures the pivot's ceiling, not the pivot. That inverts the usual direction of inference: a loss would have been decisive (an oracle definition that cannot beat a bare term settles it), and a win is not evidence of operational value. The `leakage` block quantifies the bias by content-stem overlap - 12 of 48 definitions share a stem with their target, 11 with their source, roughly symmetric, which is the reassuring direction - and every arm is re-scored on the 36 queries with no target overlap at all.
+
+**Verdict by the pre-registered rule: ambiguous.** The kill (definition top-1 <= raw top-1 on the clean subset) did not fire: 0.694 against 0.556. The advance was not earned either: the paired top-3 interval is [-0.028, +0.167] and includes zero. That pre-registration picked the wrong statistic and it is worth saying so rather than quietly switching - top-3 had 14% headroom left above the baseline on this corpus, so it cannot resolve much of anything, while top-1 had 44%. On top-1 the gap is +0.139, but that statistic was chosen after seeing the first one fail, so the interval is drawn dashed and claims nothing.
+
+The result worth carrying forward is not the pooled number, it is that **the pooled number hides the effect**. Per register pair the pivot helps most exactly where the bare terms retrieve worst - structural-engineer/software-architect goes 0.111 -> 0.556 - and it is *negative* in the one block where raw retrieval was already strongest (lawyer/scientist, 0.800 -> 0.700). The failures say the same thing from the other side: `changing market conditions` -> `distribution shift` falls from rank 1 to rank 7, because the definition abstracted away the surface overlap that made the bare term trivial to match. So the mechanism on offer is narrower and more testable than "definitions are better queries": a definition pivot buys accuracy by discarding surface form, which is a gain when the surface forms disagree and a loss when they agree. A confirmatory run needs a fresh corpus, **generated** rather than oracle definitions, top-1 as its primary statistic, and that interaction as its pre-registered hypothesis. None of that is built.
+
+One incidental finding from re-running an unchanged bench: the four original arms reproduced to the bit **except** `residual-to-residual`, which moved on 4 of 48 queries (top-1 0.167 -> 0.188) with no code change on its path. It is a difference of two near-parallel vectors, so provider-side low-order nondeterminism that is invisible to every direct-cosine arm gets amplified into rank flips. That arm was already dead on accuracy; it is also not reproducible, which is the stronger reason.
 
 ### The retained lexicon (direct distances, no re-embedding)
 
