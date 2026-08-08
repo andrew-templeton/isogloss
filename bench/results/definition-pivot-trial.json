@@ -1,0 +1,1062 @@
+{
+ "embedder": "openai:text-embedding-3-large",
+ "corpus": {
+  "file": "term-pairs-v2.json",
+  "design": "per-block draft (16 concept pairs + 10 hard negatives), three adversarial referees (equivalence, register-nativeness, overlap-and-negatives), majority keep, trimmed to 12 pairs + 8 negatives by votes; register pairs hand-chosen for spread in expected surface overlap and disjoint from term-pairs.json; authored geometry-blind; frozen before any embedding scoring",
+  "generatedBy": "anthropic:claude-opus-4-8 (Claude-family author; scored instrument is a different provider)"
+ },
+ "definitions": {
+  "file": "definitions-v2.json",
+  "generatedBy": "anthropic:claude-opus-4-8"
+ },
+ "n": 46,
+ "arms": [
+  "rawNN",
+  "prefixedSource",
+  "prefixedBoth",
+  "oracleDefinition",
+  "generatedDefinition"
+ ],
+ "perArm": {
+  "rawNN": {
+   "top1": 0.6739130434782609,
+   "top3": 0.9130434782608695,
+   "meanRank": 1.8043478260869565,
+   "top1Ci": {
+    "lo": 0.5434782608695652,
+    "hi": 0.8043478260869565
+   }
+  },
+  "prefixedSource": {
+   "top1": 0.43478260869565216,
+   "top3": 0.8695652173913043,
+   "meanRank": 2.5869565217391304,
+   "top1Ci": {
+    "lo": 0.30434782608695654,
+    "hi": 0.5652173913043478
+   }
+  },
+  "prefixedBoth": {
+   "top1": 0.45652173913043476,
+   "top3": 0.9130434782608695,
+   "meanRank": 1.8695652173913044,
+   "top1Ci": {
+    "lo": 0.32608695652173914,
+    "hi": 0.5869565217391305
+   }
+  },
+  "oracleDefinition": {
+   "top1": 0.8695652173913043,
+   "top3": 0.8913043478260869,
+   "meanRank": 1.6304347826086956,
+   "top1Ci": {
+    "lo": 0.782608695652174,
+    "hi": 0.9565217391304348
+   }
+  },
+  "generatedDefinition": {
+   "top1": 0.6956521739130435,
+   "top3": 0.8913043478260869,
+   "meanRank": 2.217391304347826,
+   "top1Ci": {
+    "lo": 0.5652173913043478,
+    "hi": 0.8260869565217391
+   }
+  }
+ },
+ "primary": {
+  "hypothesis": "generatedDefinition top-1 > rawNN top-1",
+  "delta": 0.021739130434782594,
+  "ci95": {
+   "lo": -0.13043478260869568,
+   "hi": 0.17391304347826086
+  },
+  "killFired": false,
+  "advanceMet": false,
+  "verdict": "ambiguous",
+  "note": "computed on ALL queries: the generated definitions never saw termB, so surface overlap with it is convergence rather than contamination"
+ },
+ "interaction": {
+  "hypothesis": "Spearman rho(cosine(termA, termB), rank_rawNN - rank_generatedDefinition) < 0: the pivot helps most where the surface forms are least alike",
+  "rho": -0.19463440341603302,
+  "ci95": {
+   "lo": -0.5005687311791923,
+   "hi": 0.12333232626814337
+  },
+  "ci975Bonferroni": {
+   "lo": -0.5422792941298145,
+   "hi": 0.1692391683769703
+  },
+  "confirmed": false,
+  "note": "97.5% interval is the Bonferroni correction for two pre-registered tests on one dataset; the confirmation claim uses it"
+ },
+ "oraclePremium": {
+  "delta": 0.17391304347826086,
+  "ci95": {
+   "lo": 0.06521739130434778,
+   "hi": 0.30434782608695654
+  },
+  "note": "same corpus, same candidates, same instrument: the only difference is whether the definition author had seen the target term"
+ },
+ "leakage": {
+  "oracleSharesStemWithTarget": 13,
+  "generatedSharesStemWithTarget": 11,
+  "generatedSharesStemWithSource": 4,
+  "total": 46,
+  "oracleCleanSubset": {
+   "n": 33,
+   "rawNNTop1": 0.7272727272727273,
+   "oracleTop1": 0.8484848484848485,
+   "generatedTop1": 0.6666666666666666
+  }
+ },
+ "byBlock": [
+  {
+   "blockId": "fireground-incident-response",
+   "n": 12,
+   "surfaceExpectation": "low overlap: shared operational logic, almost no shared vocabulary",
+   "meanSurfaceSimilarity": 0.4797421738733863,
+   "top1": {
+    "rawNN": 0.5,
+    "prefixedSource": 0.08333333333333333,
+    "prefixedBoth": 0.08333333333333333,
+    "oracleDefinition": 0.9166666666666666,
+    "generatedDefinition": 0.6666666666666666
+   }
+  },
+  {
+   "blockId": "poker-risk",
+   "n": 10,
+   "surfaceExpectation": "low-to-mixed: both quantify uncertainty, one in table slang",
+   "meanSurfaceSimilarity": 0.4018548167894117,
+   "top1": {
+    "rawNN": 0.6,
+    "prefixedSource": 0.6,
+    "prefixedBoth": 0.6,
+    "oracleDefinition": 0.6,
+    "generatedDefinition": 0.5
+   }
+  },
+  {
+   "blockId": "librarian-dba",
+   "n": 12,
+   "surfaceExpectation": "high overlap: catalog, index, record, query are shared words",
+   "meanSurfaceSimilarity": 0.44104286815927635,
+   "top1": {
+    "rawNN": 0.75,
+    "prefixedSource": 0.5,
+    "prefixedBoth": 0.6666666666666666,
+    "oracleDefinition": 0.9166666666666666,
+    "generatedDefinition": 0.75
+   }
+  },
+  {
+   "blockId": "chef-chemist",
+   "n": 12,
+   "surfaceExpectation": "mixed: shared physical processes, split between craft and formal terms",
+   "meanSurfaceSimilarity": 0.44704036376801043,
+   "top1": {
+    "rawNN": 0.8333333333333334,
+    "prefixedSource": 0.5833333333333334,
+    "prefixedBoth": 0.5,
+    "oracleDefinition": 1,
+    "generatedDefinition": 0.8333333333333334
+   }
+  }
+ ],
+ "rows": [
+  {
+   "blockId": "fireground-incident-response",
+   "termA": "defensive operations / pull out",
+   "termB": "back off / stop making changes",
+   "generatedDefinition": "The choice to stop trying to enter a burning structure and instead direct all efforts from the outside, aiming to keep flames from spreading to nearby buildings rather than to save the one already lost. This is ordered when conditions inside have become too dangerous for people to work there, prioritizing the safety of the crew over the destroyed property. Everyone is called back and repositioned to the exterior.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 2,
+    "prefixedBoth": 2,
+    "oracleDefinition": 1,
+    "generatedDefinition": 2
+   },
+   "surfaceSimilarity": 0.4228351823277773,
+   "rankImprovement": -1,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [
+    "back",
+    "stop"
+   ],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "fireground-incident-response",
+   "termA": "striking a second alarm / calling for mutual aid",
+   "termB": "paging additional responders / escalating for more hands",
+   "generatedDefinition": "The act of formally requesting additional crews, equipment, or vehicles beyond those first sent, either by raising the level of urgency assigned to the event or by summoning help from neighboring groups outside one's own jurisdiction. It is done when the resources already present are judged insufficient to control the situation.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 2,
+    "prefixedBoth": 2,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.4651682790629821,
+   "rankImprovement": 0,
+   "oracleOverlapB": [
+    "respo"
+   ],
+   "generatedOverlapB": [
+    "addit"
+   ],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "fireground-incident-response",
+   "termA": "the fire's spread / involvement",
+   "termB": "blast radius / impact scope",
+   "generatedDefinition": "The extent to which a burning event has grown beyond its starting point, including how many rooms, floors, or structures are now affected and the direction and speed at which the flames and heat are moving into new areas. It measures how much of a given space is currently ablaze or threatened.",
+   "ranks": {
+    "rawNN": 2,
+    "prefixedSource": 3,
+    "prefixedBoth": 2,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.38806510158492125,
+   "rankImprovement": 1,
+   "oracleOverlapB": [
+    "scope"
+   ],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "fireground-incident-response",
+   "termA": "after-action review / hotwash",
+   "termB": "blameless postmortem retro",
+   "generatedDefinition": "A structured discussion held soon after an event has concluded, in which the people involved go over what happened, what went well, what fell short, and what should be changed for the future. It gathers firsthand accounts while memories are still fresh, so lessons can be drawn and improvements made before the next occurrence.",
+   "ranks": {
+    "rawNN": 3,
+    "prefixedSource": 5,
+    "prefixedBoth": 2,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.32099378971936837,
+   "rankImprovement": 2,
+   "oracleOverlapB": [
+    "blame"
+   ],
+   "generatedOverlapB": [],
+   "generatedOverlapA": [
+    "after"
+   ]
+  },
+  {
+   "blockId": "fireground-incident-response",
+   "termA": "knock it down / hit it with water",
+   "termB": "mitigation / stopgap",
+   "generatedDefinition": "To bring a spreading, out-of-control blaze under control by directing a stream of liquid onto it, reducing the flames and heat until the threat is largely suppressed.",
+   "ranks": {
+    "rawNN": 4,
+    "prefixedSource": 10,
+    "prefixedBoth": 6,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.25591782325122864,
+   "rankImprovement": 3,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "fireground-incident-response",
+   "termA": "transfer of command",
+   "termB": "handoff / passing the pager",
+   "generatedDefinition": "The formal handing over of overall responsibility for directing an emergency response from one person to another, typically when someone arriving is more senior or better positioned to lead. The person stepping in receives a full briefing on the current situation, what has been done, and what remains, so that direction continues without a gap or confusion about who is in charge.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 2,
+    "prefixedBoth": 2,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.49226867296750854,
+   "rankImprovement": 0,
+   "oracleOverlapB": [
+    "hando"
+   ],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "fireground-incident-response",
+   "termA": "incident commander",
+   "termB": "incident commander (IC)",
+   "generatedDefinition": "The single person who holds overall responsibility and authority for directing all activity at the scene of an emergency, deciding on the plan of action, assigning tasks to those present, and coordinating the response until the situation is resolved. Every other responder on the scene ultimately answers to this person, who owns the outcome of the whole effort.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.8784577283381333,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "fireground-incident-response",
+   "termA": "the incident",
+   "termB": "the incident",
+   "generatedDefinition": "The particular emergency event that responders have been called to deal with, treated as a single defined situation with its own location, scope, and command structure. It is the whole ongoing occurrence being managed, from the moment help arrives until the danger is controlled and the site is released.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 2,
+    "prefixedBoth": 2,
+    "oracleDefinition": 4,
+    "generatedDefinition": 2
+   },
+   "surfaceSimilarity": 1,
+   "rankImprovement": -1,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "fireground-incident-response",
+   "termA": "size-up",
+   "termB": "triage / initial assessment",
+   "generatedDefinition": "The rapid initial assessment made upon arriving at an emergency, in which a person surveys the scene to determine what is happening, how severe it is, what dangers exist, what resources are needed, and what actions to take first. It is an ongoing mental process that continues and updates as conditions change.",
+   "ranks": {
+    "rawNN": 2,
+    "prefixedSource": 2,
+    "prefixedBoth": 2,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.37025983895394865,
+   "rankImprovement": 1,
+   "oracleOverlapB": [
+    "asses"
+   ],
+   "generatedOverlapB": [
+    "initi",
+    "asses"
+   ],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "fireground-incident-response",
+   "termA": "flashover",
+   "termB": "cascading failure",
+   "generatedDefinition": "The moment when everything combustible in an enclosed space becomes hot enough to burst into flame almost simultaneously, as accumulated heat and gases reach the point where the entire room ignites at once rather than burning in one spot. It marks a sudden, lethal transition from a localized burn to a fully involved, unsurvivable environment.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 3,
+    "prefixedBoth": 2,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.3704306389339024,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "fireground-incident-response",
+   "termA": "progress report / PAR check",
+   "termB": "status update / sync",
+   "generatedDefinition": "A scheduled roll call in which the person directing an emergency operation contacts each team leader to account for every member and confirm they are safe and where they should be. It is used at set intervals during a dangerous operation to verify no one is missing or unaccounted for and to gather an update on what has been accomplished so far.",
+   "ranks": {
+    "rawNN": 2,
+    "prefixedSource": 7,
+    "prefixedBoth": 2,
+    "oracleDefinition": 1,
+    "generatedDefinition": 11
+   },
+   "surfaceSimilarity": 0.406385895813058,
+   "rankImprovement": -9,
+   "oracleOverlapB": [
+    "statu",
+    "updat"
+   ],
+   "generatedOverlapB": [
+    "updat"
+   ],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "fireground-incident-response",
+   "termA": "under control / knockdown",
+   "termB": "resolved / all-clear",
+   "generatedDefinition": "The point during a spreading emergency at which the destructive process has been stopped from growing further and can no longer extend beyond the area it already occupies, though some active work remains to fully extinguish it. It marks the shift from struggling to contain a threat to steadily finishing it off.",
+   "ranks": {
+    "rawNN": 2,
+    "prefixedSource": 2,
+    "prefixedBoth": 2,
+    "oracleDefinition": 1,
+    "generatedDefinition": 2
+   },
+   "surfaceSimilarity": 0.38612313552780814,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "poker-risk",
+   "termA": "expected value (EV)",
+   "termB": "expected return",
+   "generatedDefinition": "The average result of a repeated decision, worked out by weighting every possible outcome by how likely it is and how much it gains or loses, then summing those weighted amounts. A choice with a positive figure earns money on average over many attempts even if any single attempt may lose, while a negative one loses on average; it measures the long-run worth of a decision rather than what happens on one occasion.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.6211969136222117,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "poker-risk",
+   "termA": "bankroll",
+   "termB": "risk capital",
+   "generatedDefinition": "The total sum of money set aside solely for wagering, kept separate from funds used for everyday living. Its size determines the stakes a person can responsibly compete at, since it must absorb losing stretches without being wiped out.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.39457574756874175,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "poker-risk",
+   "termA": "variance / running bad",
+   "termB": "volatility",
+   "generatedDefinition": "The swing between the outcome you should expect over the long run and what actually happens over a short stretch, where sound choices still lose and poor ones still win because of chance. Also, an extended stretch in which the results keep falling on the unlucky side despite good decisions, wearing on nerves and bankroll even though nothing is being done wrong.",
+   "ranks": {
+    "rawNN": 3,
+    "prefixedSource": 3,
+    "prefixedBoth": 3,
+    "oracleDefinition": 1,
+    "generatedDefinition": 3
+   },
+   "surfaceSimilarity": 0.3585802050631207,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "poker-risk",
+   "termA": "pot odds",
+   "termB": "risk-reward ratio",
+   "generatedDefinition": "The relationship between the amount you must add to a shared stake in order to stay in and the total amount you stand to collect if you win, used to judge whether staying in is mathematically worthwhile. If your chance of winning is better than this ratio, adding the required amount pays off over the long run; if it is worse, it does not.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.4497310190694473,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [
+    "ratio"
+   ],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "poker-risk",
+   "termA": "going on tilt",
+   "termB": "revenge trading / loss chasing",
+   "generatedDefinition": "A state in which frustration, anger, or emotional upset after a setback causes a person to abandon careful judgment and make reckless, self-defeating choices they would normally avoid. It typically follows a painful loss or a run of bad luck, and it feeds on itself as further losses deepen the agitation.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 2,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.3911368414419547,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [
+    "loss"
+   ],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "poker-risk",
+   "termA": "going busto / busting the roll",
+   "termB": "ruin / blowing up",
+   "generatedDefinition": "Losing all of the money one had set aside for playing wagering games, leaving nothing left to continue betting with.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 7,
+    "generatedDefinition": 2
+   },
+   "surfaceSimilarity": 0.4191146066990151,
+   "rankImprovement": -1,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "poker-risk",
+   "termA": "getting coolered / one-outer",
+   "termB": "tail event",
+   "generatedDefinition": "Losing a hand of cards despite playing perfectly, because the situation itself was doomed: either both players held such strong holdings that the loser could not avoid committing everything, or the winner completed victory by drawing the single remaining card that could save them, against overwhelming odds. The outcome was determined by chance alone, not by any mistake.",
+   "ranks": {
+    "rawNN": 5,
+    "prefixedSource": 15,
+    "prefixedBoth": 4,
+    "oracleDefinition": 6,
+    "generatedDefinition": 11
+   },
+   "surfaceSimilarity": 0.2380381293886263,
+   "rankImprovement": -6,
+   "oracleOverlapB": [
+    "event"
+   ],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "poker-risk",
+   "termA": "bankroll management / bet sizing",
+   "termB": "position sizing",
+   "generatedDefinition": "The disciplined practice of controlling how much of one's available funds to risk on any single wager, keeping each stake small enough relative to the total that a run of bad luck cannot wipe out the whole reserve. It also covers choosing the amount to put forward in a given situation so that the wager fits both the strength of one's position and the reactions it is meant to provoke in others.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 3,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.5601670910350597,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [
+    "posit"
+   ],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "poker-risk",
+   "termA": "a read / a leak in their game",
+   "termB": "an edge / alpha",
+   "generatedDefinition": "A judgment about what another person is likely holding or intending, drawn from their behavior, timing, or patterns rather than from certain knowledge. The second sense is a persistent flaw or predictable habit in how someone acts that steadily costs them and can be exploited by an attentive opponent.",
+   "ranks": {
+    "rawNN": 2,
+    "prefixedSource": 2,
+    "prefixedBoth": 2,
+    "oracleDefinition": 6,
+    "generatedDefinition": 5
+   },
+   "surfaceSimilarity": 0.3160491815760284,
+   "rankImprovement": -3,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": [
+    "their"
+   ]
+  },
+  {
+   "blockId": "poker-risk",
+   "termA": "putting them on a range",
+   "termB": "probability distribution",
+   "generatedDefinition": "The practice of estimating not a single exact set of cards an opponent might hold, but the full collection of plausible hands consistent with how they have acted, then reasoning about that spread of possibilities to guide one's own decision.",
+   "ranks": {
+    "rawNN": 2,
+    "prefixedSource": 2,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 2
+   },
+   "surfaceSimilarity": 0.26995843242991097,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "librarian-dba",
+   "termA": "catalog record",
+   "termB": "row",
+   "generatedDefinition": "A structured description of a single item held in a collection, listing its title, creator, date, physical form, subject matter, and location, so that it can be found and identified without inspecting the item itself. Each entry corresponds to one holding and gathers the standardized details by which someone can search for it or distinguish it from others.",
+   "ranks": {
+    "rawNN": 15,
+    "prefixedSource": 11,
+    "prefixedBoth": 1,
+    "oracleDefinition": 9,
+    "generatedDefinition": 17
+   },
+   "surfaceSimilarity": 0.2641133241717018,
+   "rankImprovement": -2,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "librarian-dba",
+   "termA": "controlled vocabulary",
+   "termB": "enumerated type",
+   "generatedDefinition": "A fixed, standardized set of approved terms used to label and describe items, where each concept has exactly one authorized name so that everything about a single topic is grouped under the same word rather than scattered across synonyms or variant spellings. Choosing from this predetermined list, rather than inventing one's own labels, ensures that a search for one term retrieves all related material.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 3,
+    "prefixedBoth": 6,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.39149688448714737,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "librarian-dba",
+   "termA": "call number / accession number",
+   "termB": "primary key",
+   "generatedDefinition": "A unique code assigned to an item in a collection that both identifies it and, in one form, indicates exactly where on the shelves it is stored so it can be located and retrieved. One version records the order in which items were received or added; the other groups items by subject and marks their physical position.",
+   "ranks": {
+    "rawNN": 2,
+    "prefixedSource": 2,
+    "prefixedBoth": 2,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.3157101769221039,
+   "rankImprovement": 1,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "librarian-dba",
+   "termA": "weeding / deaccession",
+   "termB": "delete (or soft delete)",
+   "generatedDefinition": "The systematic removal of items from a stored collection because they are outdated, damaged, rarely used, or duplicated, in order to keep the remaining holdings relevant and manageable. This involves reviewing each item against set criteria and formally taking it off the records before disposing of it, selling it, or giving it away.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 2,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 2
+   },
+   "surfaceSimilarity": 0.39536236925798357,
+   "rankImprovement": -1,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "librarian-dba",
+   "termA": "metadata standard",
+   "termB": "schema",
+   "generatedDefinition": "An agreed-upon set of rules specifying what descriptive facts should be recorded about an item and how those facts should be formatted, labeled, and arranged, so that records created by different people can be understood and searched consistently. It governs which pieces of information about a resource are captured\the top, date, and identifier, for example, and the exact structure each should take.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 4,
+    "prefixedBoth": 3,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.4430060737543117,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "librarian-dba",
+   "termA": "information retrieval",
+   "termB": "read operation",
+   "generatedDefinition": "The activity of locating and drawing out specific items of stored knowledge from a large collection in response to a stated need. It involves matching what someone is looking for against what has been gathered and organized, so that the relevant pieces are found and returned while unrelated material is set aside.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.3783687368640128,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "librarian-dba",
+   "termA": "conflicting records",
+   "termB": "data inconsistency",
+   "generatedDefinition": "Two or more stored accounts of the same person, item, or event that disagree with each other, so that one cannot tell from them alone which details are correct.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.5796117505226182,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "librarian-dba",
+   "termA": "authority control / cleanup",
+   "termB": "data cleansing",
+   "generatedDefinition": "The practice of ensuring that each person, organization, place, or subject is represented by one single, consistent name or label across an entire collection of records, so that all references to the same thing are grouped together and variant spellings, aliases, or forms do not scatter related items. It also includes the ongoing work of correcting inconsistencies and merging duplicate or conflicting entries.",
+   "ranks": {
+    "rawNN": 2,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.4915469367272225,
+   "rankImprovement": 1,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "librarian-dba",
+   "termA": "broken link",
+   "termB": "dangling reference",
+   "generatedDefinition": "A saved address or clickable path that no longer leads to the resource it once pointed to, because the target has been moved, renamed, or removed. Following it produces an error or an empty page rather than the intended material.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.4111121491852837,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "librarian-dba",
+   "termA": "de-duplication rule",
+   "termB": "unique constraint",
+   "generatedDefinition": "A stated procedure for deciding when two records that appear separately actually point to the same underlying item, so that the repeats can be recognized and collapsed into a single entry. It specifies which pieces of information must match, and how closely, for the entries to count as the same thing.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 3,
+    "prefixedBoth": 2,
+    "oracleDefinition": 1,
+    "generatedDefinition": 2
+   },
+   "surfaceSimilarity": 0.41379678062447195,
+   "rankImprovement": -1,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "librarian-dba",
+   "termA": "archival copy",
+   "termB": "backup",
+   "generatedDefinition": "A version of a document or object kept specifically for long-term preservation rather than everyday use, stored under conditions meant to protect it from damage and loss so that it remains available far into the future. It serves as the authoritative original from which other versions can be reproduced.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.4947725986996687,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "librarian-dba",
+   "termA": "access restrictions",
+   "termB": "access control / permissions",
+   "generatedDefinition": "Rules that limit who is allowed to see, use, or handle certain materials, and under what conditions. These may bar the general public entirely, require special permission or credentials, or permit viewing only in a supervised setting, often to protect fragile items, sensitive personal details, or legally protected content.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.7136166366947893,
+   "rankImprovement": 0,
+   "oracleOverlapB": [
+    "acces",
+    "permi"
+   ],
+   "generatedOverlapB": [
+    "permi"
+   ],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "chef-chemist",
+   "termA": "emulsifying / bringing the sauce together",
+   "termB": "forming a stabilized emulsion",
+   "generatedDefinition": "Combining two liquids that normally separate, such as fat and water, into a single smooth, uniform mixture that holds together without pooling or splitting, often by whisking vigorously or gradually adding one to the other while stirring.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.5622802089126306,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": [
+    "toget"
+   ]
+  },
+  {
+   "blockId": "chef-chemist",
+   "termA": "the sauce broke / it split",
+   "termB": "the emulsion destabilized / phase separation",
+   "generatedDefinition": "A smooth, unified mixture of fat and liquid has separated into distinct layers or curdled clumps, losing its intended creamy, blended texture, usually because it was heated too fast, cooled too quickly, or the two parts were combined in the wrong proportion.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.5216417670870539,
+   "rankImprovement": 0,
+   "oracleOverlapB": [
+    "separ"
+   ],
+   "generatedOverlapB": [
+    "separ"
+   ],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "chef-chemist",
+   "termA": "reducing / cooking it down",
+   "termB": "concentration by evaporation of the solvent",
+   "generatedDefinition": "Simmering a liquid so that some of its water escapes as steam, leaving behind a smaller amount that is thicker and more strongly flavored. The process concentrates the taste and gives the remaining fluid a richer body and often a glossier texture.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 2,
+    "prefixedBoth": 2,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.40657062098517593,
+   "rankImprovement": 0,
+   "oracleOverlapB": [
+    "conce"
+   ],
+   "generatedOverlapB": [
+    "conce"
+   ],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "chef-chemist",
+   "termA": "setting / the eggs setting up",
+   "termB": "thermal denaturation and gelation of protein",
+   "generatedDefinition": "The change of a liquid or semi-liquid mixture into a firm, holding shape as it cooks or cools, so that it no longer flows and keeps its form when cut or lifted.",
+   "ranks": {
+    "rawNN": 4,
+    "prefixedSource": 3,
+    "prefixedBoth": 3,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.24609117824249374,
+   "rankImprovement": 3,
+   "oracleOverlapB": [
+    "prote"
+   ],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "chef-chemist",
+   "termA": "the body / how it coats the spoon",
+   "termB": "viscosity (and shear-thinning behavior)",
+   "generatedDefinition": "The thickness or richness of a liquid, judged by how it clings to a smooth surface rather than running straight off; a thin one slides away and leaves nothing behind, while a fuller one leaves a lasting film and holds together as a coating.",
+   "ranks": {
+    "rawNN": 2,
+    "prefixedSource": 2,
+    "prefixedBoth": 4,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.33978483756899014,
+   "rankImprovement": 1,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "chef-chemist",
+   "termA": "as much salt/sugar as the water will take",
+   "termB": "a saturated solution",
+   "generatedDefinition": "The point at which a liquid has dissolved as much of a granular solid as it possibly can, so that no more will disappear into it no matter how much you stir; a rough guide for how heavily to season a cooking liquid, treating that maximum as the target amount.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.5126517833783287,
+   "rankImprovement": 0,
+   "oracleOverlapB": [
+    "solut"
+   ],
+   "generatedOverlapB": [],
+   "generatedOverlapA": [
+    "much"
+   ]
+  },
+  {
+   "blockId": "chef-chemist",
+   "termA": "it won't mix in / oil and water don't blend",
+   "termB": "miscibility / immiscibility",
+   "generatedDefinition": "A statement that two people, ideas, or elements are so fundamentally different in nature that they cannot be combined or made to work together, no matter how much effort is applied; they stay separate and resist any attempt to unite them into a single whole.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 3,
+    "prefixedBoth": 2,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.48150995670676255,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "chef-chemist",
+   "termA": "the aromas coming off it / it's more fragrant hot",
+   "termB": "increased volatility / vapor-phase release of volatiles",
+   "generatedDefinition": "The smell released by warm food, which grows stronger and more noticeable as the temperature rises, because heat causes the scent-carrying particles to lift into the air where they can be detected by the nose. This quality diminishes as the dish cools, which is why it is judged and served while still warm.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.4181798021254171,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [
+    "relea"
+   ],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "chef-chemist",
+   "termA": "low and slow / braising until it breaks down",
+   "termB": "slow hydrolysis of collagen to gelatin",
+   "generatedDefinition": "A method of cooking tough, fibrous cuts of meat in liquid at a gentle temperature over many hours, so that the connective tissue gradually dissolves and the flesh becomes soft enough to fall apart with light pressure.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.4809020406538866,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "chef-chemist",
+   "termA": "the acidity / brightness / how sour it reads",
+   "termB": "pH",
+   "generatedDefinition": "The sharp, tangy quality of a dish that makes it taste lively and clean on the tongue, often supplied by tart ingredients that cut through richness and lift the other flavors. It is judged by how vivid and mouth-watering the food feels rather than dull or heavy.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   },
+   "surfaceSimilarity": 0.39245063209843106,
+   "rankImprovement": 0,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "chef-chemist",
+   "termA": "where the butter melts / melting the fat",
+   "termB": "melting range of the lipid",
+   "generatedDefinition": "The point at which a dish or a plate of food reaches its ideal moment of readiness, when the richness in it has softened and spread evenly to give the fullest flavor and mouthfeel; serving right at this instant, before it cools and firms up again.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 2,
+    "oracleDefinition": 1,
+    "generatedDefinition": 7
+   },
+   "surfaceSimilarity": 0.482464508214834,
+   "rankImprovement": -6,
+   "oracleOverlapB": [
+    "range"
+   ],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  },
+  {
+   "blockId": "chef-chemist",
+   "termA": "the sugar crystallizing / grainy / it seized",
+   "termB": "crystallization / nucleation of the solute",
+   "generatedDefinition": "The undesirable outcome when a heated liquid mixture, especially one meant to become a smooth glaze or syrup, suddenly forms hard, gritty specks or clumps together into a stiff mass instead of staying fluid and glossy. It happens when the tiny suspended particles bond back together and separate from the liquid, usually triggered by stirring at the wrong moment or a stray bit of solid material.",
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 2,
+    "prefixedBoth": 2,
+    "oracleDefinition": 1,
+    "generatedDefinition": 2
+   },
+   "surfaceSimilarity": 0.5199570292421203,
+   "rankImprovement": -1,
+   "oracleOverlapB": [],
+   "generatedOverlapB": [],
+   "generatedOverlapA": []
+  }
+ ],
+ "usage": {
+  "inputTokens": 5279,
+  "outputTokens": 0,
+  "calls": 4
+ }
+}
