@@ -2,6 +2,8 @@
 
 **Audience-legibility engine.** An *isogloss* is the boundary line between two regions that differ in a linguistic feature. This library measures the distance between a document's linguistic distribution and a target audience's, plans the lowest-energy rewrite that closes it, and verifies - with blinded, cross-provider judges - that the intended takeaway survived the move.
 
+For direct audience evidence, the [blinded reader study](./studies/reader-alignment/README.md) records first-exposure task answers, numeric commitments, source fidelity, preference and cost. Its staged player keeps other versions and source material on the server until earlier responses are recorded. Its historical pilot is ready for eligible readers; no human ballots have been collected by that implementation. Model-judge rankings and lexical counts do not establish human comprehension.
+
 ```
 npm install isogloss
 ```

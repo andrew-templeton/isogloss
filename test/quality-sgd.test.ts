@@ -9,6 +9,7 @@ const context = (text: unknown) => ({
   artifact: { id: 'proposal', digest: 'fixture-content', data: { text } },
   environmentDigest: 'fixture-audience',
   signal: new AbortController().signal,
+  available: { schemas: ['quality-sgd.text@1'], capabilities: ['audience-lexicon'] },
 })
 
 describe('external Quality-SGD module', () => {
@@ -21,7 +22,7 @@ describe('external Quality-SGD module', () => {
     expect(result.findings[0].message).toContain('2 counted text quanta exceeds 1')
     expect(result.loss).toEqual({ lower: 1, upper: 1, unit: 'overloaded-text-folds' })
     expect(result.actualCost).toEqual({ evaluations: 1 })
-    expect(result.evidence[0]).toContain(module.version)
+    expect(result.evidence[0]).toContain(module.assertions[0].contract.evaluatorDigest)
   })
 
   it('reports the narrow deterministic pass and its card limitations', async () => {
@@ -33,7 +34,7 @@ describe('external Quality-SGD module', () => {
       id: 'isogloss.text-folds',
       path: ['communication', 'legibility'],
       evidenceKind: 'deterministic',
-      input: { schemas: ['quality-sgd.text/v1'] },
+      input: { schemas: ['quality-sgd.text@1'] },
       calibration: { status: 'not-applicable' },
     })
     expect(module.assertions[0].card.doesNotGuarantee.join(' ')).toContain('semantic fidelity')
@@ -53,6 +54,19 @@ describe('external Quality-SGD module', () => {
     expect(result.actualCost).toEqual({ evaluations: 1 })
     expect(isoglossModule(config, cost).version).not.toBe(original.version)
     expect(isoglossModule({ terms: ['quadrature'], cap: 1, foldWords: 180 }).version).not.toBe(original.version)
+    expect(isoglossModule({ terms: ['quadrature'], cap: 0, foldWords: 180, audienceId: 'new-reader' }).assertions[0].contract.evaluatorDigest)
+      .not.toBe(original.assertions[0].contract.evaluatorDigest)
+    expect(original.assertions[0].contract.configuration.cap).toBe(0)
+    expect(() => { original.assertions[0].contract.configuration.cap = 99 }).toThrow()
+  })
+
+  it.each([
+    { schemas: [], capabilities: ['audience-lexicon'] },
+    { schemas: ['quality-sgd.text@2'], capabilities: ['audience-lexicon'] },
+    { schemas: ['quality-sgd.text@1'], capabilities: [] },
+  ])('requires the exact executable schema and capability for direct invocation %j', async available => {
+    const assertion = isoglossModule({ terms: [], cap: 0, foldWords: 180 }).assertions[0]
+    await expect(assertion.evaluate({ ...context('A text.'), available })).rejects.toThrow('input contract unavailable')
   })
 
   it('binds evidence to the actual text even when two reports have identical counts', async () => {

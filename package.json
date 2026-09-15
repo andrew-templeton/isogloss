@@ -1,6 +1,6 @@
 {
   "name": "isogloss",
-  "version": "0.5.0",
+  "version": "0.6.0-dev.0",
   "description": "Audience-legibility engine: measure the distance between a document's linguistic distribution and a target audience's, then plan and verify the lowest-energy rewrite that closes it.",
   "keywords": [
     "readability",
@@ -23,7 +23,13 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./dist/index.js",
-    "./node": "./dist/node.js"
+    "./node": "./dist/node.js",
+    "./study": "./dist/study/reader.js",
+    "./study/server": "./dist/study/server.js",
+    "./quality-sgd": {
+      "types": "./integrations/quality-sgd/module.d.mts",
+      "import": "./integrations/quality-sgd/module.mjs"
+    }
   },
   "bin": {
     "isogloss": "./dist/cli.js"
@@ -31,13 +37,22 @@
   "files": [
     "dist",
     "src",
+    "tools/studies",
+    "tools/check-quality-sgd.mjs",
+    "studies",
+    "integrations/quality-sgd",
+    "bench/corpus.json",
+    "bench/drift-pairs-v3.json",
+    "bench/results/tournament.json",
+    "bench/results/gate-confirmatory-v3.json",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && mkdir -p dist/audience/presets && cp src/audience/presets/*.json dist/audience/presets/",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:quality-sgd": "node tools/check-quality-sgd.mjs"
   },
   "dependencies": {
     "@msgpack/msgpack": "^3.1.3",
