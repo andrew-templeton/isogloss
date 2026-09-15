@@ -6,6 +6,7 @@ import {
   ReaderResponseSchema, studyDigest, validateReaderPacket, validateReaderResponse,
   type ReaderAnswerKey, type ReaderPacket, type ReaderResponse,
 } from './reader.js'
+import { presentationCsp, ReaderPresentationViewSchema, type ReaderPresentationView } from './presentation.js'
 
 type Phase = 'intro' | 'first-exposure' | 'preference' | 'fidelity' | 'complete'
 interface SessionState {
@@ -14,6 +15,7 @@ interface SessionState {
   firstExposure: ReaderResponse['firstExposure']; comparisons: ReaderResponse['comparisons'];
   pendingPreference: ReaderResponse['comparisons'][number]['preference'] | null;
   pendingPreferenceSeconds: number;
+  presentationViews?: ReaderPresentationView[];
   events: { revision: number; phase: Phase; index: number; recordedAt: number; responseDigest: string }[];
   digest: string;
 }
@@ -40,14 +42,19 @@ function firstPhasePayload(packet: ReaderPacket, state: SessionState) {
     instructions: 'Answer the assigned text tasks first. Alternative versions and source material are withheld until the server records the preceding phase. Use a pseudonym; your answers remain private with the operator.' }
   if (state.phase === 'complete') return { ...base, downloadPath: `/api/reader/${packet.id}/response` }
   const trial = packet.trials[state.index]!
+  const surface = (s: 'A' | 'B') => {
+    const presentation = trial.presentation![s]
+    return { id: presentation.id, htmlDigest: presentation.htmlDigest, expectedViewports: presentation.expectedViewports,
+      url: `/api/reader/${packet.id}/presentation/${trial.id}/${s}` }
+  }
   if (state.phase === 'first-exposure') return { ...base, trial: {
-    id: trial.id, instruction: trial.instruction, text: trial[trial.first], side: trial.first, tasks: trial.tasks,
+    id: trial.id, instruction: trial.instruction, ...(trial.presentation ? { presentation: surface(trial.first) } : { text: trial[trial.first] }), side: trial.first, tasks: trial.tasks,
   } }
   if (state.phase === 'preference') return { ...base, trial: {
-    id: trial.id, instruction: trial.instruction, A: trial.A, B: trial.B,
+    id: trial.id, instruction: trial.instruction, ...(trial.presentation ? { presentation: { A: surface('A'), B: surface('B') } } : { A: trial.A, B: trial.B }),
   } }
   return { ...base, trial: {
-    id: trial.id, instruction: trial.instruction, A: trial.A, B: trial.B,
+    id: trial.id, instruction: trial.instruction, ...(trial.presentation ? { presentation: { A: surface('A'), B: surface('B') } } : { A: trial.A, B: trial.B }),
     source: trial.source, commitments: trial.commitments,
   } }
 }
@@ -55,12 +62,15 @@ function firstPhasePayload(packet: ReaderPacket, state: SessionState) {
 function asResponse(packet: ReaderPacket, state: SessionState): ReaderResponse {
   requireThat(state.participant, 'Participant has not started')
   return { schemaVersion: 1, packetId: packet.id, packetDigest: packet.digest, participant: state.participant,
-    firstExposure: state.firstExposure, comparisons: state.comparisons, additionalCost: {} }
+    firstExposure: state.firstExposure, comparisons: state.comparisons, additionalCost: {},
+    ...(state.presentationViews ? { presentationViews: state.presentationViews } : {}) }
 }
 
 /** One process owns this run directory. Phase transitions are persisted before later material is returned. */
-export async function startReaderStudyServer(options: { runDirectory: string; html: string; hostname?: string; port?: number }) {
+export async function startReaderStudyServer(options: { runDirectory: string; html: string; hostname?: string; port?: number; trustedPresentationDigests?: readonly string[] }) {
   const directory = resolve(options.runDirectory)
+  const trustedPresentations = new Set(options.trustedPresentationDigests ?? [])
+  requireThat([...trustedPresentations].every(value => /^[a-f0-9]{64}$/.test(value)), 'Trusted presentation digests must be SHA-256 identities')
   const registration = await readJson<{ digest: string }>(join(directory, 'private', 'registration.json'))
   const sessionsDirectory = join(directory, 'private', 'reader-sessions')
   await mkdir(sessionsDirectory, { recursive: true, mode: 0o700 })
@@ -80,6 +90,7 @@ export async function startReaderStudyServer(options: { runDirectory: string; ht
     const packet = await readJson<ReaderPacket>(join(directory, 'public', `${id}.json`))
     const key = await readJson<ReaderAnswerKey>(join(directory, 'private', `${id}.key.json`))
     validateReaderPacket(packet, key)
+    requireThat(packet.trials.every(trial => !trial.presentation || Object.values(trial.presentation).every(presentation => trustedPresentations.has(presentation.htmlDigest))), 'This run requires explicit operator trust for its presentation templates')
     requireThat(key.registration.digest === registration.digest, 'Packet belongs to another registered study')
     const path = join(sessionsDirectory, `${id}.json`)
     let state: SessionState
@@ -132,8 +143,23 @@ export async function startReaderStudyServer(options: { runDirectory: string; ht
       if (req.method === 'GET' && htmlMatch) {
         await serialized(htmlMatch[1]!, () => session(htmlMatch[1]!))
         res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff',
-          'content-security-policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'" })
+          'content-security-policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-src 'self'; base-uri 'none'; frame-ancestors 'none'" })
         res.end(options.html)
+        return
+      }
+      const presentationRoute = /^\/api\/reader\/([a-f0-9-]+)\/presentation\/([a-f0-9-]+)\/(A|B)$/.exec(url.pathname)
+      if (req.method === 'GET' && presentationRoute) {
+        await serialized(presentationRoute[1]!, async () => {
+          const { packet, state } = await session(presentationRoute[1]!)
+          const trial = packet.trials[state.index]!
+          const selectedSide = presentationRoute[3] as 'A' | 'B'
+          requireThat(trial.id === presentationRoute[2] && trial.presentation &&
+            (state.phase === 'first-exposure' && selectedSide === trial.first || state.phase === 'preference' || state.phase === 'fidelity'), 'Presentation unavailable at this phase')
+          const presentation = trial.presentation[selectedSide]
+          res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff',
+            'content-security-policy': presentationCsp(presentation), 'referrer-policy': 'no-referrer' })
+          res.end(presentation.html)
+        })
         return
       }
       const api = /^\/api\/reader\/([a-f0-9-]+)(\/response)?$/.exec(url.pathname)
@@ -156,11 +182,20 @@ export async function startReaderStudyServer(options: { runDirectory: string; ht
           return
         }
         requireThat(body['revision'] === state.revision && body['phase'] === state.phase, 'Stale, replayed or out-of-order reader submission')
-        requireThat(Object.keys(body).every(k => ['revision', 'phase', 'answer'].includes(k)), 'Unknown submission field')
+        requireThat(Object.keys(body).every(k => ['revision', 'phase', 'answer', 'presentationViews'].includes(k)), 'Unknown submission field')
         const answer = body['answer']
         const now = Date.now()
         const elapsedSeconds = Math.max(0, now - state.phaseStartedAt) / 1000
         const next = structuredClone(state)
+        if (body['presentationViews'] !== undefined) {
+          requireThat(Array.isArray(body['presentationViews']) && body['presentationViews'].length <= 100, 'Invalid presentation openings')
+          const views = body['presentationViews'].map(value => ReaderPresentationViewSchema.parse(value))
+          const trial = packet.trials[state.index]!
+          requireThat(trial.presentation && views.every(view => view.phase === state.phase && view.trialId === trial.id &&
+            view.presentationDigest === trial.presentation?.[view.side].htmlDigest &&
+            (state.phase !== 'first-exposure' || view.side === trial.first)), 'Presentation opening differs from the current phase')
+          next.presentationViews = [...(state.presentationViews ?? []), ...views]
+        }
         if (state.phase === 'intro') {
           next.participant = ReaderResponseSchema.shape.participant.parse(answer)
           requireThat(next.participant.eligibility.length === packet.audience.eligibility.length, 'Incomplete eligibility answers')
@@ -178,6 +213,8 @@ export async function startReaderStudyServer(options: { runDirectory: string; ht
           if (state.index + 1 === packet.trials.length) { next.phase = 'preference'; next.index = 0 }
           else next.index++
         } else if (state.phase === 'preference') {
+          const trial = packet.trials[state.index]!
+          requireThat(!trial.presentation || ['A', 'B'].every(s => next.presentationViews?.some(view => view.trialId === trial.id && view.phase === 'preference' && view.side === s)), 'View both presentations before recording preference')
           next.pendingPreference = ReaderResponseSchema.shape.comparisons.element.shape.preference.parse(answer)
           next.pendingPreferenceSeconds = elapsedSeconds
           next.phase = 'fidelity'
@@ -193,9 +230,11 @@ export async function startReaderStudyServer(options: { runDirectory: string; ht
           if (state.index + 1 === packet.trials.length) next.phase = 'complete'
           else { next.phase = 'preference'; next.index++ }
         } else throw new Error('Completed responses cannot be changed')
+        if (next.participant) validateReaderResponse(packet, key, asResponse(packet, next))
         next.revision++
         next.phaseStartedAt = now
-        next.events.push({ revision: next.revision, phase: state.phase, index: state.index, recordedAt: now, responseDigest: studyDigest(answer) })
+        next.events.push({ revision: next.revision, phase: state.phase, index: state.index, recordedAt: now,
+          responseDigest: studyDigest(body['presentationViews'] === undefined ? answer : { answer, presentationViews: body['presentationViews'] }) })
         next.digest = studyDigest(unsigned(next))
         // This awaited fsync/rename is the reveal boundary. Failures never return the next phase.
         await atomicWrite(path, next)

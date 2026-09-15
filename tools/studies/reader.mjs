@@ -3,7 +3,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { createInterface } from 'node:readline/promises'
 import { resolve, join } from 'node:path'
 import { stdin, stdout } from 'node:process'
-import { randomUUID } from 'node:crypto'
+import { randomInt, randomUUID } from 'node:crypto'
 import { registerReaderStudy, prepareReaderPacket, assessReaderStudy } from '../../dist/study/reader.js'
 import { renderReaderGame } from './reader-html.mjs'
 
@@ -22,6 +22,10 @@ if (command === 'register') {
   await writeFile(join(dir, '.gitignore'), '*\n', { flag: 'wx', mode: 0o600 })
   for (const child of ['public', 'private', 'responses', 'analyses']) await mkdir(join(dir, child), { mode: 0o700 })
   await write(join(dir, 'private', 'registration.json'), registration)
+  if (spec.trustedPresentationDigests !== undefined) {
+    if (!Array.isArray(spec.trustedPresentationDigests) || !spec.trustedPresentationDigests.every(value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value))) throw new Error('Invalid explicit trusted presentation list')
+    await write(join(dir, 'private', 'trusted-presentations.json'), spec.trustedPresentationDigests)
+  }
   const { protocol } = registration
   await write(join(dir, 'public', 'registration-commitment.json'), {
     schemaVersion: 1, id: registration.id, digest: registration.digest,
@@ -31,18 +35,21 @@ if (command === 'register') {
     criteria: protocol.criteria, alpha: protocol.alpha, exclusions: protocol.exclusions,
     note: 'Record this digest before collection. A local timestamp or digest alone does not prove preregistration.',
   })
+  const assignments = Array.from({ length: protocol.plannedParticipants }, (_, index) => index < protocol.plannedParticipants / 2 ? 'baseline' : 'candidate')
+  for (let index = assignments.length - 1; index > 0; index--) { const other = randomInt(index + 1); [assignments[index], assignments[other]] = [assignments[other], assignments[index]] }
   for (let index = 0; index < protocol.plannedParticipants; index++) {
-    const { packet, answerKey } = prepareReaderPacket(registration)
+    const { packet, answerKey } = prepareReaderPacket(registration, protocol.assignment ? { firstCondition: assignments[index] } : {})
     await write(join(dir, 'public', `${packet.id}.json`), packet)
     await write(join(dir, 'private', `${packet.id}.key.json`), answerKey)
-    await writeFile(join(dir, 'public', `${packet.id}.html`), renderReaderGame(packet), { flag: 'wx', mode: 0o600 })
+    if (!packet.trials.some(trial => trial.presentation)) await writeFile(join(dir, 'public', `${packet.id}.html`), renderReaderGame(packet), { flag: 'wx', mode: 0o600 })
   }
   console.log(`Registered ${registration.digest}; ${protocol.plannedParticipants} individual packets in ${join(dir, 'public')}.`)
-  console.log('Give each reader only one HTML file (or packet for the terminal). Keep private, responses and analyses on the operator side.')
+  console.log('Serve with tools/studies/serve-reader.mjs and give each reader one session URL. Local packets expose all materials; standalone text HTML is exploratory fallback only. Keep packets, private keys, responses and analyses on the operator side.')
 } else if (command === 'play') {
   const [packetPath, responsePath] = args
   if (!packetPath || !responsePath) throw new Error('play requires packet.json and a NEW response.json path')
   const packet = await read(packetPath)
+  if (packet.trials.some(trial => trial.presentation)) throw new Error('Rendered reader studies require the staged browser player; terminal text cannot validate the registered surface.')
   const terminal = createInterface({ input: stdin, output: stdout })
   const ask = async question => {
     for (;;) { const answer = (await terminal.question(question)).trim(); if (answer) return answer }
@@ -116,7 +123,7 @@ if (command === 'register') {
   const result = assessReaderStudy(registration, sessions, use)
   await write(join(dir, 'analyses', `${randomUUID()}.json`), result)
   // The full record contains pseudonymous rows/background; the console summary omits them.
-  const { participantRows: _rows, ...summary } = result
+  const { participantRows: _rows, presentationConditions: _views, ...summary } = result
   console.log(JSON.stringify(summary, null, 2))
 } else {
   throw new Error('Commands: register <spec.json> <new-run-dir>; play <packet.json> <new-response.json>; assess <run-dir> <evidence-use.json>')

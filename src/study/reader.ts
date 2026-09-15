@@ -1,5 +1,8 @@
 import { createHash, randomInt, randomUUID } from 'node:crypto'
 import { z } from 'zod'
+import { ReaderPresentationSchema, ReaderPresentationViewSchema, type ReaderPresentation } from './presentation.js'
+export { ReaderPresentationSchema, ReaderPresentationViewSchema, presentationDigest } from './presentation.js'
+export type { ReaderPresentation, ReaderPresentationView } from './presentation.js'
 
 const text = z.string().trim().min(1)
 const digestText = z.string().regex(/^[a-f0-9]{64}$/)
@@ -23,7 +26,8 @@ export const ReaderStudyProtocolSchema = z.object({
   audience: z.object({ id: text, background: text, eligibility: z.array(text).min(1) }).strict(),
   scope: text, samplingFrame: text, recruitment: text,
   plannedParticipants: z.number().int().min(1).max(10000),
-  plannedCases: z.number().int().min(2).max(1000).refine(n => n % 2 === 0, 'Use an even number of cases'),
+  plannedCases: z.number().int().min(1).max(1000),
+  assignment: z.literal('between-participant-single-case').optional(),
   unitOfIndependence: z.literal('participant'),
   alpha: z.number().finite().gt(0).lt(1),
   criteria: z.object({
@@ -39,7 +43,13 @@ export const ReaderStudyProtocolSchema = z.object({
   baseline: z.object({ label: text, identity, generationCost: cost }).strict(),
   candidate: z.object({ label: text, identity, generationCost: cost }).strict(),
   exclusions: z.array(text),
-}).strict()
+}).strict().superRefine((protocol, ctx) => {
+  if (protocol.assignment === 'between-participant-single-case') {
+    if (protocol.plannedCases !== 1 || protocol.mode !== 'exploratory' || protocol.plannedParticipants < 2 || protocol.plannedParticipants % 2 !== 0)
+      ctx.addIssue({ code: 'custom', message: 'Single-case between-participant studies require exploratory mode and an even planned reader count of at least two' })
+  } else if (protocol.plannedCases < 2 || protocol.plannedCases % 2 !== 0)
+    ctx.addIssue({ code: 'custom', message: 'Use an even number of cases for balanced within-participant exposure' })
+})
 
 const choiceTask = z.object({
   id: text, prompt: text, kind: z.literal('choice'), choices: z.array(text).min(2),
@@ -59,6 +69,7 @@ const commitment = z.object({
 }).strict()
 export const ReaderCaseSchema = z.object({
   id: text, instruction: text, source: text, baseline: text, candidate: text,
+  presentation: z.object({ baseline: ReaderPresentationSchema, candidate: ReaderPresentationSchema }).strict().optional(),
   labelProvenance: z.object({
     kind: z.enum(['operator-authored', 'model-authored', 'independent-expert-adjudicated']),
     description: text, reviewedBeforeCollection: z.boolean(),
@@ -84,7 +95,8 @@ export interface ReaderPacket {
   audience: ReaderStudyProtocol['audience']
   instructions: string
   trials: { id: string; instruction: string; A: string; B: string; first: Side;
-    tasks: PublicTask[]; source: string; commitments: { id: string; statement: string }[] }[]
+    tasks: PublicTask[]; source: string; commitments: { id: string; statement: string }[];
+    presentation?: { A: ReaderPresentation; B: ReaderPresentation } }[]
   digest: string
 }
 export interface ReaderStudyRegistration {
@@ -121,6 +133,7 @@ export const ReaderResponseSchema = z.object({
     elapsedSeconds: z.number().finite().nonnegative(),
   }).strict()),
   additionalCost: cost,
+  presentationViews: z.array(ReaderPresentationViewSchema).max(1000).optional(),
 }).strict()
 export type ReaderResponse = z.infer<typeof ReaderResponseSchema>
 
@@ -183,6 +196,7 @@ export function registerReaderStudy(protocolInput: unknown, casesInput: unknown)
   const cases = z.array(ReaderCaseSchema).parse(casesInput)
   requireThat(cases.length === protocol.plannedCases, 'Case count differs from the fixed protocol')
   requireThat(new Set(cases.map(c => c.id)).size === cases.length, 'Duplicate case ID')
+  requireThat(!cases.some(c => c.presentation) || protocol.mode === 'exploratory', 'Rendered reader studies currently support exploratory interpretation only')
   return seal({ schemaVersion: 1 as const, id: randomUUID(), protocol, cases })
 }
 
@@ -194,10 +208,14 @@ function validateRegistration(registration: ReaderStudyRegistration): void {
 }
 
 /** Each packet is for one independent participant, with both conditions represented. */
-export function prepareReaderPacket(registration: ReaderStudyRegistration): { packet: ReaderPacket; answerKey: ReaderAnswerKey } {
+export function prepareReaderPacket(registration: ReaderStudyRegistration, options: { firstCondition?: Condition } = {}): { packet: ReaderPacket; answerKey: ReaderAnswerKey } {
   validateRegistration(registration)
+  requireThat(options.firstCondition === undefined || registration.protocol.assignment === 'between-participant-single-case', 'First-condition overrides are only for between-participant allocation')
+  if (options.firstCondition !== undefined) condition.parse(options.firstCondition)
   const cases = shuffle(registration.cases)
-  const conditions = shuffle(cases.map((_, i) => i < cases.length / 2 ? 'baseline' as const : 'candidate' as const))
+  const conditions = registration.protocol.assignment === 'between-participant-single-case'
+    ? [options.firstCondition ?? (randomInt(2) === 0 ? 'baseline' : 'candidate')]
+    : shuffle(cases.map((_, i) => i < cases.length / 2 ? 'baseline' as const : 'candidate' as const))
   const mappings: ReaderAnswerKey['mappings'] = []
   const trials = cases.map((c, i) => {
     const id = randomUUID()
@@ -206,6 +224,7 @@ export function prepareReaderPacket(registration: ReaderStudyRegistration): { pa
     mappings.push({ trialId: id, caseId: c.id, A, B })
     return {
       id, instruction: c.instruction, A: c[A], B: c[B], first: (A === conditions[i] ? 'A' : 'B') as Side,
+      ...(c.presentation ? { presentation: { A: c.presentation[A], B: c.presentation[B] } } : {}),
       tasks: c.tasks.map((task): PublicTask => task.kind === 'choice'
         ? { id: task.id, prompt: task.prompt, kind: 'choice', choices: [...task.choices] }
         : { id: task.id, prompt: task.prompt, kind: 'number', unit: task.unit }),
@@ -243,6 +262,7 @@ export function validateReaderPacket(packet: ReaderPacket, key: ReaderAnswerKey)
       'Invalid condition mapping')
     requireThat(side.safeParse(trial.first).success && trial.A === c[map.A] && trial.B === c[map.B] && trial.source === c.source,
       'Packet text does not match the registered case')
+    requireThat(studyDigest(trial.presentation ?? null) === studyDigest(c.presentation ? { A: c.presentation[map.A], B: c.presentation[map.B] } : null), 'Packet presentation differs from registration')
     const tasks = c.tasks.map((task): PublicTask => task.kind === 'choice'
       ? { id: task.id, prompt: task.prompt, kind: 'choice', choices: [...task.choices] }
       : { id: task.id, prompt: task.prompt, kind: 'number', unit: task.unit })
@@ -251,7 +271,8 @@ export function validateReaderPacket(packet: ReaderPacket, key: ReaderAnswerKey)
     'Packet questions differ from the registered case')
     first.push(map[trial.first])
   }
-  requireThat(first.filter(c => c === 'baseline').length === first.length / 2, 'First exposure must be balanced')
+  if (key.registration.protocol.assignment !== 'between-participant-single-case')
+    requireThat(first.filter(c => c === 'baseline').length === first.length / 2, 'First exposure must be balanced')
   requireThat(studyDigest(packet.audience) === studyDigest(key.registration.protocol.audience), 'Audience mismatch')
 }
 
@@ -279,6 +300,21 @@ export function validateReaderResponse(packet: ReaderPacket, key: ReaderAnswerKe
   for (const row of response.comparisons) {
     const trial = packet.trials.find(t => t.id === row.trialId)!
     requireThat(Object.keys(row.fidelity).every(id => trial.commitments.some(c => c.id === id)), 'Unknown fidelity answer')
+  }
+  const views = response.presentationViews ?? []
+  requireThat(new Set(views.map(view => view.id)).size === views.length, 'Duplicate presentation opening')
+  for (const view of views) {
+    const trial = packet.trials.find(item => item.id === view.trialId)
+    requireThat(trial?.presentation && trial.presentation[view.side].htmlDigest === view.presentationDigest, 'Presentation opening is for another registered surface')
+    requireThat(view.phase !== 'first-exposure' || view.side === trial.first, 'First exposure opened an unassigned presentation')
+  }
+  for (const row of response.firstExposure) {
+    const trial = packet.trials.find(item => item.id === row.trialId)!
+    requireThat(!trial.presentation || views.some(view => view.trialId === row.trialId && view.side === row.side && view.phase === 'first-exposure'), 'Rendered first exposure needs a recorded presentation opening')
+  }
+  for (const row of response.comparisons) {
+    const trial = packet.trials.find(item => item.id === row.trialId)!
+    requireThat(!trial.presentation || ['A', 'B'].every(s => views.some(view => view.trialId === row.trialId && view.side === s && view.phase === 'preference')), 'Rendered preference needs both presentation openings before source reveal')
   }
   return response
 }
@@ -381,7 +417,10 @@ export function assessReaderStudy(
   })
   const eligible = participantRows.filter(r => r.eligible)
   const missingParticipants = protocol.plannedParticipants - checked.length
-  const incomplete = missingParticipants > 0 || eligible.length !== checked.length || eligible.some(r => r.missing > 0 || r.cannotJudge > 0)
+  const betweenGroupBalanceComplete = protocol.assignment !== 'between-participant-single-case' ||
+    eligible.filter(row => row.baselineAccuracy !== null).length === protocol.plannedParticipants / 2 &&
+    eligible.filter(row => row.candidateAccuracy !== null).length === protocol.plannedParticipants / 2
+  const incomplete = missingParticipants > 0 || eligible.length !== checked.length || eligible.some(r => r.missing > 0 || r.cannotJudge > 0) || !betweenGroupBalanceComplete
   const fresh = protocol.mode === 'confirmatory' && use.priorAnalyses === 0 && !use.adaptedUsingTheseCases
     && use.independentParticipants && use.registrationRecordedBeforeCollection && use.labelsReviewedBeforeCollection
     && registration.cases.every(c => c.labelProvenance.reviewedBeforeCollection && c.labelProvenance.kind !== 'model-authored')
@@ -390,7 +429,11 @@ export function assessReaderStudy(
   // Validity requires independent participant clusters and the fixed assigned-case protocol. No case-population transfer.
   const radius = incomplete || !fresh || eligible.length === 0 ? null
     : Math.sqrt(Math.log(3 / protocol.alpha) / (2 * eligible.length))
-  const comprehensionGain = average('comprehensionGain')
+  const baselineAccuracy = average('baselineAccuracy')
+  const candidateAccuracy = average('candidateAccuracy')
+  const comprehensionGain = protocol.assignment === 'between-participant-single-case'
+    ? baselineAccuracy === null || candidateAccuracy === null ? null : candidateAccuracy - baselineAccuracy
+    : average('comprehensionGain')
   const preferenceGain = average('preferenceGain')
   const candidateFidelityFailure = average('candidateFidelityFailure')
   const bounds = radius === null || comprehensionGain === null || preferenceGain === null || candidateFidelityFailure === null ? null : {
@@ -410,13 +453,20 @@ export function assessReaderStudy(
     plannedParticipants: protocol.plannedParticipants, receivedParticipants: checked.length, eligibleParticipants: eligible.length, missingParticipants,
     audience: protocol.audience, scope: protocol.scope, identities: { baseline: protocol.baseline.identity, candidate: protocol.candidate.identity },
     observed: {
-      baselineAccuracy: average('baselineAccuracy'), candidateAccuracy: average('candidateAccuracy'), comprehensionGain, preferenceGain,
+      baselineAccuracy, candidateAccuracy, comprehensionGain, preferenceGain,
       baselineFidelityFailure: average('baselineFidelityFailure'), candidateFidelityFailure,
       baselineSeconds: average('baselineSeconds'), candidateSeconds: average('candidateSeconds'),
       baselineEffort: average('baselineEffort'), candidateEffort: average('candidateEffort'),
       baselineUtility: average('baselineUtility'), candidateUtility: average('candidateUtility'), utilityUnit: protocol.decisionCosts.unit,
     },
     bounds, participantRows,
+    assignment: protocol.assignment ?? 'within-participant-balanced',
+    betweenGroupBalanceComplete,
+    comprehensionParticipants: { baseline: eligible.filter(row => row.baselineAccuracy !== null).length, candidate: eligible.filter(row => row.candidateAccuracy !== null).length },
+    presentationConditions: checked.flatMap(session => (session.response.presentationViews ?? []).map(view => ({
+      kind: session.response.participant.kind, trialId: view.trialId, side: view.side, phase: view.phase, presentationDigest: view.presentationDigest,
+      viewport: view.viewport, hostViewport: view.hostViewport, toolbarPixels: view.toolbarPixels,
+    }))),
     generationCost: { baseline: protocol.baseline.generationCost, candidate: protocol.candidate.generationCost },
     generationCostStatus: {
       baseline: Object.keys(protocol.baseline.generationCost).length ? 'reported' : 'unreported',
@@ -432,6 +482,7 @@ export function assessReaderStudy(
       'Only the three registered criteria receive a simultaneous bound. Utility and time are descriptive; costs are declared decision weights and separate accounting units.',
       'Unanswered and cannot-judge comprehension items receive zero credit in descriptive accuracy; their counts remain visible and block complete evidence. Unreported costs are unknown, not zero.',
       'Digests are integrity bindings, not signatures, trusted timestamps, proof of preregistration or protection against undisclosed repeated analysis.',
+      'Single-case between-participant comprehension is the difference of observed group means, with no inherited paired confidence bound. Rendered studies are exploratory and report actual iframe viewports; full-page equivalence requires separate measurement.',
     ],
   }
 }

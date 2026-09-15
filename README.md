@@ -4,6 +4,8 @@
 
 For direct audience evidence, the [blinded reader study](./studies/reader-alignment/README.md) records first-exposure task answers, numeric commitments, source fidelity, preference and cost. Its staged player keeps other versions and source material on the server until earlier responses are recorded. Its historical pilot is ready for eligible readers; no human ballots have been collected by that implementation. Model-judge rankings and lexical counts do not establish human comprehension.
 
+The [rendered reader comparison](./studies/rendered-reader/README.md) applies the staged protocol to current interactive business-case layouts, with exact presentation identities, recorded iframe viewports and a single first-exposure case per reader. Browser geometry/protocol checks are complete for the stated conditions; its exploratory 12-reader pilot has zero real ballots and no demonstrated comprehension or utility improvement.
+
 ```
 npm install isogloss
 ```

@@ -1,0 +1,1356 @@
+{
+  "kind": "automated-rendered-reader-protocol-check",
+  "studyDigest": "874ebb24183c71c7d96df57fba7826bcdfdca1147389892d3a1fd80793a5427b",
+  "browser": "151.0.7922.34",
+  "node": "v22.23.2",
+  "runtimeEnvironment": {
+    "platform": "darwin",
+    "architecture": "arm64"
+  },
+  "runtimeComponents": {
+    "../../dist/study/server.js": "fba159581262a5f88e05a28bc314ec612c78ed3d6556e2d55c1b602f56692cc4",
+    "../../dist/study/reader.js": "2c2ada019ae528422c9671e7f84b2b9579021995a1fabbd88e79dc8c7a6ac9f9",
+    "../../dist/study/presentation.js": "8a91146bf49430eba7666cbdda036a869d8afcb05fb8f709b1e9e1438f6355a0",
+    "./reader-server-html.mjs": "5df2c9d3539d65ba190ab2cd0199c19ef17d8cc90a2442762a7ee2487e67c5ba",
+    "./rendered-presentation.mjs": "27a3011bf2c83ec49ef3574d91445b4410fba3ab949a9107cdbcd9583e97196c",
+    "./check-rendered-reader.mjs": "f16d24b4d89e0fa913b251b4d1989445b87328af1d9f5f8faeb885aa0a5faac2",
+    "../../package-lock.json": "93fa4280993a688d777f280e0978d6953121ecce887345aa82249bd867ccbe08"
+  },
+  "fixtureImplementationDigest": "5740a68b1306830f06fe82b5b578fd50a0136ba7ae24678a7428310463a61aeb",
+  "measuredComparisons": [
+    {
+      "variant": "improved",
+      "state": "closed",
+      "input": "keyboard",
+      "innerViewport": {
+        "width": 1100,
+        "height": 760,
+        "devicePixelRatio": 1
+      },
+      "outerViewport": {
+        "width": 1100,
+        "height": 804
+      },
+      "toolbarPixels": 44,
+      "geometryEqual": true,
+      "screenshotBytesEqual": true,
+      "iframeScreenshotDigest": "c51d38b12c88b66cbbb07f1ff28e21ea04b40d74b43bfabd4033cd0f5d812265",
+      "fullPageScreenshotDigest": "c51d38b12c88b66cbbb07f1ff28e21ea04b40d74b43bfabd4033cd0f5d812265",
+      "geometry": {
+        "viewport": {
+          "width": 1100,
+          "height": 760,
+          "devicePixelRatio": 1
+        },
+        "scrollY": 0,
+        "documentHeight": 760,
+        "elements": [
+          {
+            "id": "savings",
+            "text": "Expected annual savings: $120,000 for 10 stores.",
+            "visible": true,
+            "x": 203,
+            "y": 186,
+            "width": 694,
+            "height": 62,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "cost",
+            "text": "All-in annual cost: $40,000, including support.",
+            "visible": true,
+            "x": 203,
+            "y": 248,
+            "width": 694,
+            "height": 62,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "net",
+            "text": "Expected net benefit: $80,000 per year.",
+            "visible": true,
+            "x": 203,
+            "y": 310,
+            "width": 694,
+            "height": 62,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "condition",
+            "text": "Proceed only after the inventory join (matching product records) passes a 2-week pilot.",
+            "visible": true,
+            "x": 203,
+            "y": 372,
+            "width": 694,
+            "height": 62,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "downside",
+            "text": "If savings fall to $30,000, the annual net loss is $10,000.",
+            "visible": true,
+            "x": 203,
+            "y": 434,
+            "width": 694,
+            "height": 62,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "approve",
+            "text": "Request pilot review",
+            "visible": true,
+            "x": 203,
+            "y": 520,
+            "width": 215.046875,
+            "height": 49,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "disclosure",
+            "text": "How the estimates work",
+            "visible": true,
+            "x": 203,
+            "y": 589,
+            "width": 694,
+            "height": 51,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "calculation",
+            "text": "$120,000 expected annual savings − $40,000 all-in annual cost = $80,000 expected annual net benefit.",
+            "visible": true,
+            "x": 203,
+            "y": 712.59375,
+            "width": 694,
+            "height": 107,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "denominator",
+            "text": "10 stores × $12,000 expected savings per store per year = $120,000 expected savings per year.",
+            "visible": true,
+            "x": 203,
+            "y": 819.59375,
+            "width": 694,
+            "height": 107,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "forecast",
+            "text": "Expected savings are a forecast, not measured results.",
+            "visible": true,
+            "x": 203,
+            "y": 926.59375,
+            "width": 694,
+            "height": 80,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "sensitivity",
+            "text": "A sensitivity case checks how the decision changes when savings differ.",
+            "visible": true,
+            "x": 203,
+            "y": 1006.59375,
+            "width": 694,
+            "height": 80,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "downside-calculation",
+            "text": "$30,000 downside annual savings − $40,000 all-in annual cost = a $10,000 annual net loss.",
+            "visible": true,
+            "x": 203,
+            "y": 1086.59375,
+            "width": 694,
+            "height": 107,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          }
+        ]
+      },
+      "presentationDigest": "48e90d239703b9d19a1f7628c35f8f73eaca9a45420b8e1ea50a12e241136264"
+    },
+    {
+      "variant": "improved",
+      "state": "open",
+      "input": "keyboard",
+      "innerViewport": {
+        "width": 1100,
+        "height": 760,
+        "devicePixelRatio": 1
+      },
+      "outerViewport": {
+        "width": 1100,
+        "height": 804
+      },
+      "toolbarPixels": 44,
+      "geometryEqual": true,
+      "screenshotBytesEqual": true,
+      "iframeScreenshotDigest": "1dfb6103b4f6d953b8f212fa68ca50e63fe685a2ce085b141c3a2c0dbf8fa793",
+      "fullPageScreenshotDigest": "1dfb6103b4f6d953b8f212fa68ca50e63fe685a2ce085b141c3a2c0dbf8fa793",
+      "geometry": {
+        "viewport": {
+          "width": 1100,
+          "height": 760,
+          "devicePixelRatio": 1
+        },
+        "scrollY": 0,
+        "documentHeight": 1263,
+        "elements": [
+          {
+            "id": "savings",
+            "text": "Expected annual savings: $120,000 for 10 stores.",
+            "visible": true,
+            "x": 203,
+            "y": 186,
+            "width": 694,
+            "height": 62,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "cost",
+            "text": "All-in annual cost: $40,000, including support.",
+            "visible": true,
+            "x": 203,
+            "y": 248,
+            "width": 694,
+            "height": 62,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "net",
+            "text": "Expected net benefit: $80,000 per year.",
+            "visible": true,
+            "x": 203,
+            "y": 310,
+            "width": 694,
+            "height": 62,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "condition",
+            "text": "Proceed only after the inventory join (matching product records) passes a 2-week pilot.",
+            "visible": true,
+            "x": 203,
+            "y": 372,
+            "width": 694,
+            "height": 62,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "downside",
+            "text": "If savings fall to $30,000, the annual net loss is $10,000.",
+            "visible": true,
+            "x": 203,
+            "y": 434,
+            "width": 694,
+            "height": 62,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "approve",
+            "text": "Request pilot review",
+            "visible": true,
+            "x": 203,
+            "y": 520,
+            "width": 215.046875,
+            "height": 49,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "disclosure",
+            "text": "How the estimates work",
+            "visible": true,
+            "x": 203,
+            "y": 589,
+            "width": 694,
+            "height": 51,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "calculation",
+            "text": "$120,000 expected annual savings − $40,000 all-in annual cost = $80,000 expected annual net benefit.",
+            "visible": true,
+            "x": 203,
+            "y": 712.59375,
+            "width": 694,
+            "height": 107,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "denominator",
+            "text": "10 stores × $12,000 expected savings per store per year = $120,000 expected savings per year.",
+            "visible": true,
+            "x": 203,
+            "y": 819.59375,
+            "width": 694,
+            "height": 107,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "forecast",
+            "text": "Expected savings are a forecast, not measured results.",
+            "visible": true,
+            "x": 203,
+            "y": 926.59375,
+            "width": 694,
+            "height": 80,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "sensitivity",
+            "text": "A sensitivity case checks how the decision changes when savings differ.",
+            "visible": true,
+            "x": 203,
+            "y": 1006.59375,
+            "width": 694,
+            "height": 80,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "downside-calculation",
+            "text": "$30,000 downside annual savings − $40,000 all-in annual cost = a $10,000 annual net loss.",
+            "visible": true,
+            "x": 203,
+            "y": 1086.59375,
+            "width": 694,
+            "height": 107,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          }
+        ]
+      },
+      "presentationDigest": "48e90d239703b9d19a1f7628c35f8f73eaca9a45420b8e1ea50a12e241136264"
+    },
+    {
+      "variant": "baseline",
+      "state": "closed",
+      "input": "keyboard",
+      "innerViewport": {
+        "width": 1100,
+        "height": 760,
+        "devicePixelRatio": 1
+      },
+      "outerViewport": {
+        "width": 1100,
+        "height": 804
+      },
+      "toolbarPixels": 44,
+      "geometryEqual": true,
+      "screenshotBytesEqual": true,
+      "iframeScreenshotDigest": "6245e428cb09ce38e03d5d691e78095c31b73a2da561586c5c7c022b1d5f3ee5",
+      "fullPageScreenshotDigest": "6245e428cb09ce38e03d5d691e78095c31b73a2da561586c5c7c022b1d5f3ee5",
+      "geometry": {
+        "viewport": {
+          "width": 1100,
+          "height": 760,
+          "devicePixelRatio": 1
+        },
+        "scrollY": 0,
+        "documentHeight": 799,
+        "elements": [
+          {
+            "id": "savings",
+            "text": "Expected annual savings: $120,000 for 10 stores.",
+            "visible": true,
+            "x": 203,
+            "y": 148,
+            "width": 694,
+            "height": 34,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "cost",
+            "text": "All-in annual cost: $40,000, including support.",
+            "visible": true,
+            "x": 203,
+            "y": 182,
+            "width": 694,
+            "height": 34,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "net",
+            "text": "Expected net benefit: $80,000 per year.",
+            "visible": true,
+            "x": 203,
+            "y": 216,
+            "width": 694,
+            "height": 34,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "condition",
+            "text": "Proceed only after the inventory join (matching product records) passes a 2-week pilot.",
+            "visible": true,
+            "x": 203,
+            "y": 250,
+            "width": 694,
+            "height": 34,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "downside",
+            "text": "If savings fall to $30,000, the annual net loss is $10,000.",
+            "visible": true,
+            "x": 203,
+            "y": 284,
+            "width": 694,
+            "height": 34,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "approve",
+            "text": "Request pilot review",
+            "visible": true,
+            "x": 203,
+            "y": 326,
+            "width": 215.046875,
+            "height": 49,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "disclosure",
+            "text": "How the estimates work",
+            "visible": true,
+            "x": 203,
+            "y": 383,
+            "width": 694,
+            "height": 51,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "calculation",
+            "text": "$120,000 expected annual savings − $40,000 all-in annual cost = $80,000 expected annual net benefit.",
+            "visible": true,
+            "x": 203,
+            "y": 478.59375,
+            "width": 694,
+            "height": 61,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "denominator",
+            "text": "10 stores × $12,000 expected savings per store per year = $120,000 expected savings per year.",
+            "visible": true,
+            "x": 203,
+            "y": 539.59375,
+            "width": 694,
+            "height": 61,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "forecast",
+            "text": "Expected savings are a forecast, not measured results.",
+            "visible": true,
+            "x": 203,
+            "y": 600.59375,
+            "width": 694,
+            "height": 34,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "sensitivity",
+            "text": "A sensitivity case checks how the decision changes when savings differ.",
+            "visible": true,
+            "x": 203,
+            "y": 634.59375,
+            "width": 694,
+            "height": 34,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "downside-calculation",
+            "text": "$30,000 downside annual savings − $40,000 all-in annual cost = a $10,000 annual net loss.",
+            "visible": true,
+            "x": 203,
+            "y": 668.59375,
+            "width": 694,
+            "height": 61,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          }
+        ]
+      },
+      "presentationDigest": "f06de1334e37c0501641decd31dca289860ee7a6837a5c59f26abc84ff712d0c"
+    },
+    {
+      "variant": "baseline",
+      "state": "open",
+      "input": "keyboard",
+      "innerViewport": {
+        "width": 1100,
+        "height": 760,
+        "devicePixelRatio": 1
+      },
+      "outerViewport": {
+        "width": 1100,
+        "height": 804
+      },
+      "toolbarPixels": 44,
+      "geometryEqual": true,
+      "screenshotBytesEqual": true,
+      "iframeScreenshotDigest": "615fd71090e92fd8e6109d3475823557845088f4ab42af8136c9c59a26cd852f",
+      "fullPageScreenshotDigest": "615fd71090e92fd8e6109d3475823557845088f4ab42af8136c9c59a26cd852f",
+      "geometry": {
+        "viewport": {
+          "width": 1100,
+          "height": 760,
+          "devicePixelRatio": 1
+        },
+        "scrollY": 0,
+        "documentHeight": 799,
+        "elements": [
+          {
+            "id": "savings",
+            "text": "Expected annual savings: $120,000 for 10 stores.",
+            "visible": true,
+            "x": 203,
+            "y": 148,
+            "width": 694,
+            "height": 34,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "cost",
+            "text": "All-in annual cost: $40,000, including support.",
+            "visible": true,
+            "x": 203,
+            "y": 182,
+            "width": 694,
+            "height": 34,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "net",
+            "text": "Expected net benefit: $80,000 per year.",
+            "visible": true,
+            "x": 203,
+            "y": 216,
+            "width": 694,
+            "height": 34,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "condition",
+            "text": "Proceed only after the inventory join (matching product records) passes a 2-week pilot.",
+            "visible": true,
+            "x": 203,
+            "y": 250,
+            "width": 694,
+            "height": 34,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "downside",
+            "text": "If savings fall to $30,000, the annual net loss is $10,000.",
+            "visible": true,
+            "x": 203,
+            "y": 284,
+            "width": 694,
+            "height": 34,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "approve",
+            "text": "Request pilot review",
+            "visible": true,
+            "x": 203,
+            "y": 326,
+            "width": 215.046875,
+            "height": 49,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "disclosure",
+            "text": "How the estimates work",
+            "visible": true,
+            "x": 203,
+            "y": 383,
+            "width": 694,
+            "height": 51,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "calculation",
+            "text": "$120,000 expected annual savings − $40,000 all-in annual cost = $80,000 expected annual net benefit.",
+            "visible": true,
+            "x": 203,
+            "y": 478.59375,
+            "width": 694,
+            "height": 61,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "denominator",
+            "text": "10 stores × $12,000 expected savings per store per year = $120,000 expected savings per year.",
+            "visible": true,
+            "x": 203,
+            "y": 539.59375,
+            "width": 694,
+            "height": 61,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "forecast",
+            "text": "Expected savings are a forecast, not measured results.",
+            "visible": true,
+            "x": 203,
+            "y": 600.59375,
+            "width": 694,
+            "height": 34,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "sensitivity",
+            "text": "A sensitivity case checks how the decision changes when savings differ.",
+            "visible": true,
+            "x": 203,
+            "y": 634.59375,
+            "width": 694,
+            "height": 34,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          },
+          {
+            "id": "downside-calculation",
+            "text": "$30,000 downside annual savings − $40,000 all-in annual cost = a $10,000 annual net loss.",
+            "visible": true,
+            "x": 203,
+            "y": 668.59375,
+            "width": 694,
+            "height": 61,
+            "fontSize": "18px",
+            "lineHeight": "27px"
+          }
+        ]
+      },
+      "presentationDigest": "f06de1334e37c0501641decd31dca289860ee7a6837a5c59f26abc84ff712d0c"
+    },
+    {
+      "variant": "baseline",
+      "state": "closed",
+      "input": "touch",
+      "innerViewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 1
+      },
+      "outerViewport": {
+        "width": 390,
+        "height": 888
+      },
+      "toolbarPixels": 44,
+      "geometryEqual": true,
+      "screenshotBytesEqual": true,
+      "iframeScreenshotDigest": "f904b27edf939cee048b6a795e4a360663423fc5a6ebbf76f8012cea476ded2e",
+      "fullPageScreenshotDigest": "f904b27edf939cee048b6a795e4a360663423fc5a6ebbf76f8012cea476ded2e",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "devicePixelRatio": 1
+        },
+        "scrollY": 0,
+        "documentHeight": 1012,
+        "elements": [
+          {
+            "id": "savings",
+            "text": "Expected annual savings: $120,000 for 10 stores.",
+            "visible": true,
+            "x": 31,
+            "y": 144.25,
+            "width": 328,
+            "height": 58,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "cost",
+            "text": "All-in annual cost: $40,000, including support.",
+            "visible": true,
+            "x": 31,
+            "y": 202.25,
+            "width": 328,
+            "height": 58,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "net",
+            "text": "Expected net benefit: $80,000 per year.",
+            "visible": true,
+            "x": 31,
+            "y": 260.25,
+            "width": 328,
+            "height": 32.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "condition",
+            "text": "Proceed only after the inventory join (matching product records) passes a 2-week pilot.",
+            "visible": true,
+            "x": 31,
+            "y": 292.75,
+            "width": 328,
+            "height": 83.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "downside",
+            "text": "If savings fall to $30,000, the annual net loss is $10,000.",
+            "visible": true,
+            "x": 31,
+            "y": 376.25,
+            "width": 328,
+            "height": 58,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "approve",
+            "text": "Request pilot review",
+            "visible": true,
+            "x": 31,
+            "y": 442.25,
+            "width": 205.328125,
+            "height": 48,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "disclosure",
+            "text": "How the estimates work",
+            "visible": true,
+            "x": 31,
+            "y": 498.25,
+            "width": 328,
+            "height": 49.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "calculation",
+            "text": "$120,000 expected annual savings − $40,000 all-in annual cost = $80,000 expected annual net benefit.",
+            "visible": true,
+            "x": 31,
+            "y": 592.34375,
+            "width": 328,
+            "height": 83.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "denominator",
+            "text": "10 stores × $12,000 expected savings per store per year = $120,000 expected savings per year.",
+            "visible": true,
+            "x": 31,
+            "y": 675.84375,
+            "width": 328,
+            "height": 83.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "forecast",
+            "text": "Expected savings are a forecast, not measured results.",
+            "visible": true,
+            "x": 31,
+            "y": 759.34375,
+            "width": 328,
+            "height": 58,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "sensitivity",
+            "text": "A sensitivity case checks how the decision changes when savings differ.",
+            "visible": true,
+            "x": 31,
+            "y": 817.34375,
+            "width": 328,
+            "height": 58,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "downside-calculation",
+            "text": "$30,000 downside annual savings − $40,000 all-in annual cost = a $10,000 annual net loss.",
+            "visible": true,
+            "x": 31,
+            "y": 875.34375,
+            "width": 328,
+            "height": 83.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          }
+        ]
+      },
+      "presentationDigest": "f06de1334e37c0501641decd31dca289860ee7a6837a5c59f26abc84ff712d0c"
+    },
+    {
+      "variant": "baseline",
+      "state": "open",
+      "input": "touch",
+      "innerViewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 1
+      },
+      "outerViewport": {
+        "width": 390,
+        "height": 888
+      },
+      "toolbarPixels": 44,
+      "geometryEqual": true,
+      "screenshotBytesEqual": false,
+      "iframeScreenshotDigest": "82499a0e24a24c9428a7ed544b40aaa192fc12827f4225fe7c0b9bcfb81ab5ee",
+      "fullPageScreenshotDigest": "5da45e0fd2a84468d80f5290d4cfb842b782766ab32a396a8ff61bf4bc5a2ef0",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "devicePixelRatio": 1
+        },
+        "scrollY": 0,
+        "documentHeight": 1012,
+        "elements": [
+          {
+            "id": "savings",
+            "text": "Expected annual savings: $120,000 for 10 stores.",
+            "visible": true,
+            "x": 31,
+            "y": 144.25,
+            "width": 328,
+            "height": 58,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "cost",
+            "text": "All-in annual cost: $40,000, including support.",
+            "visible": true,
+            "x": 31,
+            "y": 202.25,
+            "width": 328,
+            "height": 58,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "net",
+            "text": "Expected net benefit: $80,000 per year.",
+            "visible": true,
+            "x": 31,
+            "y": 260.25,
+            "width": 328,
+            "height": 32.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "condition",
+            "text": "Proceed only after the inventory join (matching product records) passes a 2-week pilot.",
+            "visible": true,
+            "x": 31,
+            "y": 292.75,
+            "width": 328,
+            "height": 83.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "downside",
+            "text": "If savings fall to $30,000, the annual net loss is $10,000.",
+            "visible": true,
+            "x": 31,
+            "y": 376.25,
+            "width": 328,
+            "height": 58,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "approve",
+            "text": "Request pilot review",
+            "visible": true,
+            "x": 31,
+            "y": 442.25,
+            "width": 205.328125,
+            "height": 48,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "disclosure",
+            "text": "How the estimates work",
+            "visible": true,
+            "x": 31,
+            "y": 498.25,
+            "width": 328,
+            "height": 49.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "calculation",
+            "text": "$120,000 expected annual savings − $40,000 all-in annual cost = $80,000 expected annual net benefit.",
+            "visible": true,
+            "x": 31,
+            "y": 592.34375,
+            "width": 328,
+            "height": 83.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "denominator",
+            "text": "10 stores × $12,000 expected savings per store per year = $120,000 expected savings per year.",
+            "visible": true,
+            "x": 31,
+            "y": 675.84375,
+            "width": 328,
+            "height": 83.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "forecast",
+            "text": "Expected savings are a forecast, not measured results.",
+            "visible": true,
+            "x": 31,
+            "y": 759.34375,
+            "width": 328,
+            "height": 58,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "sensitivity",
+            "text": "A sensitivity case checks how the decision changes when savings differ.",
+            "visible": true,
+            "x": 31,
+            "y": 817.34375,
+            "width": 328,
+            "height": 58,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "downside-calculation",
+            "text": "$30,000 downside annual savings − $40,000 all-in annual cost = a $10,000 annual net loss.",
+            "visible": true,
+            "x": 31,
+            "y": 875.34375,
+            "width": 328,
+            "height": 83.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          }
+        ]
+      },
+      "presentationDigest": "f06de1334e37c0501641decd31dca289860ee7a6837a5c59f26abc84ff712d0c"
+    },
+    {
+      "variant": "improved",
+      "state": "closed",
+      "input": "touch",
+      "innerViewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 1
+      },
+      "outerViewport": {
+        "width": 390,
+        "height": 888
+      },
+      "toolbarPixels": 44,
+      "geometryEqual": true,
+      "screenshotBytesEqual": true,
+      "iframeScreenshotDigest": "4b24e7809ad1980ae08d7ebc810eb862a93c9806f0b8760cbf3b1e0f6892cc18",
+      "fullPageScreenshotDigest": "4b24e7809ad1980ae08d7ebc810eb862a93c9806f0b8760cbf3b1e0f6892cc18",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "devicePixelRatio": 1
+        },
+        "scrollY": 0,
+        "documentHeight": 844,
+        "elements": [
+          {
+            "id": "savings",
+            "text": "Expected annual savings: $120,000 for 10 stores.",
+            "visible": true,
+            "x": 31,
+            "y": 160.25,
+            "width": 328,
+            "height": 76,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "cost",
+            "text": "All-in annual cost: $40,000, including support.",
+            "visible": true,
+            "x": 31,
+            "y": 236.25,
+            "width": 328,
+            "height": 76,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "net",
+            "text": "Expected net benefit: $80,000 per year.",
+            "visible": true,
+            "x": 31,
+            "y": 312.25,
+            "width": 328,
+            "height": 50.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "condition",
+            "text": "Proceed only after the inventory join (matching product records) passes a 2-week pilot.",
+            "visible": true,
+            "x": 31,
+            "y": 362.75,
+            "width": 328,
+            "height": 101.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "downside",
+            "text": "If savings fall to $30,000, the annual net loss is $10,000.",
+            "visible": true,
+            "x": 31,
+            "y": 464.25,
+            "width": 328,
+            "height": 76,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "approve",
+            "text": "Request pilot review",
+            "visible": true,
+            "x": 31,
+            "y": 558.25,
+            "width": 205.328125,
+            "height": 48,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "disclosure",
+            "text": "How the estimates work",
+            "visible": true,
+            "x": 31,
+            "y": 618.25,
+            "width": 328,
+            "height": 49.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "calculation",
+            "text": "$120,000 expected annual savings − $40,000 all-in annual cost = $80,000 expected annual net benefit.",
+            "visible": true,
+            "x": 31,
+            "y": 740.34375,
+            "width": 328,
+            "height": 129.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "denominator",
+            "text": "10 stores × $12,000 expected savings per store per year = $120,000 expected savings per year.",
+            "visible": true,
+            "x": 31,
+            "y": 869.84375,
+            "width": 328,
+            "height": 129.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "forecast",
+            "text": "Expected savings are a forecast, not measured results.",
+            "visible": true,
+            "x": 31,
+            "y": 999.34375,
+            "width": 328,
+            "height": 104,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "sensitivity",
+            "text": "A sensitivity case checks how the decision changes when savings differ.",
+            "visible": true,
+            "x": 31,
+            "y": 1103.34375,
+            "width": 328,
+            "height": 104,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "downside-calculation",
+            "text": "$30,000 downside annual savings − $40,000 all-in annual cost = a $10,000 annual net loss.",
+            "visible": true,
+            "x": 31,
+            "y": 1207.34375,
+            "width": 328,
+            "height": 129.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          }
+        ]
+      },
+      "presentationDigest": "48e90d239703b9d19a1f7628c35f8f73eaca9a45420b8e1ea50a12e241136264"
+    },
+    {
+      "variant": "improved",
+      "state": "open",
+      "input": "touch",
+      "innerViewport": {
+        "width": 390,
+        "height": 844,
+        "devicePixelRatio": 1
+      },
+      "outerViewport": {
+        "width": 390,
+        "height": 888
+      },
+      "toolbarPixels": 44,
+      "geometryEqual": true,
+      "screenshotBytesEqual": true,
+      "iframeScreenshotDigest": "85599f791c36aeb4dbdc112cddb7a4fcb750f59be1a3da23ae1c9ca2acf8e922",
+      "fullPageScreenshotDigest": "85599f791c36aeb4dbdc112cddb7a4fcb750f59be1a3da23ae1c9ca2acf8e922",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "devicePixelRatio": 1
+        },
+        "scrollY": 0,
+        "documentHeight": 1390,
+        "elements": [
+          {
+            "id": "savings",
+            "text": "Expected annual savings: $120,000 for 10 stores.",
+            "visible": true,
+            "x": 31,
+            "y": 160.25,
+            "width": 328,
+            "height": 76,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "cost",
+            "text": "All-in annual cost: $40,000, including support.",
+            "visible": true,
+            "x": 31,
+            "y": 236.25,
+            "width": 328,
+            "height": 76,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "net",
+            "text": "Expected net benefit: $80,000 per year.",
+            "visible": true,
+            "x": 31,
+            "y": 312.25,
+            "width": 328,
+            "height": 50.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "condition",
+            "text": "Proceed only after the inventory join (matching product records) passes a 2-week pilot.",
+            "visible": true,
+            "x": 31,
+            "y": 362.75,
+            "width": 328,
+            "height": 101.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "downside",
+            "text": "If savings fall to $30,000, the annual net loss is $10,000.",
+            "visible": true,
+            "x": 31,
+            "y": 464.25,
+            "width": 328,
+            "height": 76,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "approve",
+            "text": "Request pilot review",
+            "visible": true,
+            "x": 31,
+            "y": 558.25,
+            "width": 205.328125,
+            "height": 48,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "disclosure",
+            "text": "How the estimates work",
+            "visible": true,
+            "x": 31,
+            "y": 618.25,
+            "width": 328,
+            "height": 49.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "calculation",
+            "text": "$120,000 expected annual savings − $40,000 all-in annual cost = $80,000 expected annual net benefit.",
+            "visible": true,
+            "x": 31,
+            "y": 740.34375,
+            "width": 328,
+            "height": 129.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "denominator",
+            "text": "10 stores × $12,000 expected savings per store per year = $120,000 expected savings per year.",
+            "visible": true,
+            "x": 31,
+            "y": 869.84375,
+            "width": 328,
+            "height": 129.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "forecast",
+            "text": "Expected savings are a forecast, not measured results.",
+            "visible": true,
+            "x": 31,
+            "y": 999.34375,
+            "width": 328,
+            "height": 104,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "sensitivity",
+            "text": "A sensitivity case checks how the decision changes when savings differ.",
+            "visible": true,
+            "x": 31,
+            "y": 1103.34375,
+            "width": 328,
+            "height": 104,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          },
+          {
+            "id": "downside-calculation",
+            "text": "$30,000 downside annual savings − $40,000 all-in annual cost = a $10,000 annual net loss.",
+            "visible": true,
+            "x": 31,
+            "y": 1207.34375,
+            "width": 328,
+            "height": 129.5,
+            "fontSize": "17px",
+            "lineHeight": "25.5px"
+          }
+        ]
+      },
+      "presentationDigest": "48e90d239703b9d19a1f7628c35f8f73eaca9a45420b8e1ea50a12e241136264"
+    }
+  ],
+  "networkAudit": [
+    {
+      "input": "keyboard",
+      "responseBodiesChecked": 9,
+      "noPrivateKeys": true,
+      "firstOtherSurfaceWithheld": true,
+      "sourceWithheldUntilPreferenceRecorded": true,
+      "externalRequests": 0,
+      "consoleErrors": []
+    },
+    {
+      "input": "touch",
+      "responseBodiesChecked": 9,
+      "noPrivateKeys": true,
+      "firstOtherSurfaceWithheld": true,
+      "sourceWithheldUntilPreferenceRecorded": true,
+      "externalRequests": 0,
+      "consoleErrors": []
+    }
+  ],
+  "automatedActors": 2,
+  "eligibleHumanParticipants": 0,
+  "originalPreparedPilotResponses": 0,
+  "limitations": [
+    "Browser actors are tests, not readers; no comprehension, preference superiority or human calibration is established.",
+    "Iframe/full-page equivalence is measured only for these exact bytes, browser, two CSS viewports and closed/open states; other dimensions and browsers remain unverified.",
+    "The 44px return toolbar sits outside the iframe. Matching the original 760/844px content heights requires 804/888px outer browser heights.",
+    "Network checks cover actual requests in these trusted templates. The HTML API is not a generic sanitizer or a trust mechanism for arbitrary scripts.",
+    "Viewport and interaction records are client assertions, not authenticated proof that a human attended to or understood the view."
+  ]
+}

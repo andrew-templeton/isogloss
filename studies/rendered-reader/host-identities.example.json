@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "hostVersion": "2.0.0-dev.3",
+    "assertionProtocol": "quality-sgd.assertion/v1",
+    "evaluatorDigests": [
+      "5f94f9c92206b575e6a177d3d077c0ff7a4fedb21e6d4fab5613f75d8ebffb8a",
+      "8fdf4ee272318f83cab3b98d462e72c723c3147f13ec31c5b07bb24ead5f3663",
+      "4a8f976d0757368a45d0dee67ee53bda35de5ea9634fe81e7ae1008565783d2e",
+      "e80d5640900eae9b1d3ce2b17340edb3d2a94781b1f25e3267a3006dc1c275b0",
+      "b8af2b692b19429723a96d5911cf8910a9fe70a42adc796936412679a32f98e6",
+      "250539b4238dc24fac0c0371755cc9a1aca3b3ab2a473f8368c1b820d8472f61",
+      "bc5ec3f607fd915cba604b979f0dd75af1f644f806cc540c7daf8b1998ebbcf9"
+    ],
+    "compositionDigest": "063090b15c8ab2b1d060fd7bc855e0f3f98f6c67f3314a0a0e2cdf98d286d128"
+  },
+  "candidate": {
+    "hostVersion": "2.0.0-dev.3",
+    "assertionProtocol": "quality-sgd.assertion/v1",
+    "evaluatorDigests": [
+      "5f94f9c92206b575e6a177d3d077c0ff7a4fedb21e6d4fab5613f75d8ebffb8a",
+      "8fdf4ee272318f83cab3b98d462e72c723c3147f13ec31c5b07bb24ead5f3663",
+      "4a8f976d0757368a45d0dee67ee53bda35de5ea9634fe81e7ae1008565783d2e",
+      "e80d5640900eae9b1d3ce2b17340edb3d2a94781b1f25e3267a3006dc1c275b0",
+      "b8af2b692b19429723a96d5911cf8910a9fe70a42adc796936412679a32f98e6",
+      "250539b4238dc24fac0c0371755cc9a1aca3b3ab2a473f8368c1b820d8472f61",
+      "bc5ec3f607fd915cba604b979f0dd75af1f644f806cc540c7daf8b1998ebbcf9"
+    ],
+    "compositionDigest": "063090b15c8ab2b1d060fd7bc855e0f3f98f6c67f3314a0a0e2cdf98d286d128"
+  },
+  "provenance": {
+    "source": "https://github.com/andrew-templeton/quality-gate-sgd/blob/codex/quality-sgd-v2/examples/v2/rendered/communication-evidence.json",
+    "coreRevision": "5b97e70323ec299bb80ff201368c9eee48ffbe86",
+    "communicationContractDigest": "9223662ecf38e5c5fc32e7bd5420c616078717792a2cfeffe9e003a49f72bd76",
+    "sourceReferenceDigest": "77698f706e5a22ec46b0166bea8b2120c580c40795adf97fb08a20db2dd24969",
+    "sourceRevisionDigest": "27c42b667191facabfdad05d0d833d888014383ca44bc0fa133caa9d11703929",
+    "limitations": "Actual rendered fixture measurements plus authored source annotations. No measured human understanding or independent semantic extraction."
+  }
+}
