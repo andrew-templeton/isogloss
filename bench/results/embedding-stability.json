@@ -1,0 +1,630 @@
+{
+  "embedder": "openai:text-embedding-3-large",
+  "question": "is the residual arm’s instability call-to-call nondeterminism (H1) or batch-composition sensitivity (H2), and what score quantizer makes rankings reproduce?",
+  "conditions": {
+    "A": "original four-segment batch, first call",
+    "B": "same four-segment batch, second call (tests H1)",
+    "C": "five-segment batch with definitions appended (tests H2)",
+    "D": "every text embedded alone, one call each - block lawyer-scientist only"
+  },
+  "componentDiffs": [
+    {
+      "pair": "A-vs-B (same batch, sent twice)",
+      "blockId": "lawyer-scientist",
+      "maxAbs": 0.000244140625,
+      "meanAbs": 0.00000493273394871115
+    },
+    {
+      "pair": "A-vs-C (four-segment vs five-segment batch)",
+      "blockId": "lawyer-scientist",
+      "maxAbs": 0.0068817138671875,
+      "meanAbs": 0.000021756969848259665
+    },
+    {
+      "pair": "A-vs-D (batch of 64 vs batch of 1)",
+      "blockId": "lawyer-scientist",
+      "maxAbs": 0.005751609802246094,
+      "meanAbs": 0.00003264195462785817
+    },
+    {
+      "pair": "A-vs-B (same batch, sent twice)",
+      "blockId": "exec-mleng",
+      "maxAbs": 0.00508880615234375,
+      "meanAbs": 0.000020789960520536017
+    },
+    {
+      "pair": "A-vs-C (four-segment vs five-segment batch)",
+      "blockId": "exec-mleng",
+      "maxAbs": 0.000335693359375,
+      "meanAbs": 0.00000792262047374
+    },
+    {
+      "pair": "A-vs-B (same batch, sent twice)",
+      "blockId": "structeng-swarch",
+      "maxAbs": 0.001861572265625,
+      "meanAbs": 0.000008384439145932749
+    },
+    {
+      "pair": "A-vs-C (four-segment vs five-segment batch)",
+      "blockId": "structeng-swarch",
+      "maxAbs": 0.0041656494140625,
+      "meanAbs": 0.00001862489322472053
+    },
+    {
+      "pair": "A-vs-B (same batch, sent twice)",
+      "blockId": "clinician-statistician",
+      "maxAbs": 0.0027923583984375,
+      "meanAbs": 0.000019430112539945796
+    },
+    {
+      "pair": "A-vs-C (four-segment vs five-segment batch)",
+      "blockId": "clinician-statistician",
+      "maxAbs": 0.004970550537109375,
+      "meanAbs": 0.00005282852847206717
+    }
+  ],
+  "residualGeometry": [
+    {
+      "blockId": "lawyer-scientist",
+      "meanRawNorm": 1.0000879094675441,
+      "meanResidualNorm": 0.6516744253791847,
+      "minResidualNorm": 0.5586251848319642,
+      "amplification": 1.534643482265904
+    },
+    {
+      "blockId": "exec-mleng",
+      "meanRawNorm": 0.9999808282981659,
+      "meanResidualNorm": 0.7197761178051114,
+      "minResidualNorm": 0.5887548593001648,
+      "amplification": 1.3892942590919966
+    },
+    {
+      "blockId": "structeng-swarch",
+      "meanRawNorm": 1.0000465509116985,
+      "meanResidualNorm": 0.7253811186845652,
+      "minResidualNorm": 0.5474056341485268,
+      "amplification": 1.3786498230409172
+    },
+    {
+      "blockId": "clinician-statistician",
+      "meanRawNorm": 1.0001236867752974,
+      "meanResidualNorm": 0.6976467399484928,
+      "minResidualNorm": 0.5247675658211197,
+      "amplification": 1.4335674912623206
+    }
+  ],
+  "noiseByArm": {
+    "rawNN": {
+      "maxScoreDelta": 0.004144786158305908,
+      "p99ScoreDelta": 0.0019002545925052572,
+      "minAdjacentGap": 0.0000023695229223741343,
+      "p05AdjacentGap": 0.0005404259831451874
+    },
+    "prefixedSource": {
+      "maxScoreDelta": 0.0037206209010343383,
+      "p99ScoreDelta": 0.001994511743099392,
+      "minAdjacentGap": 0.00001841955701520348,
+      "p05AdjacentGap": 0.0004441276685608897
+    },
+    "prefixedBoth": {
+      "maxScoreDelta": 0.0029898997475297784,
+      "p99ScoreDelta": 0.0005568078313076263,
+      "minAdjacentGap": 2.484131206292872e-7,
+      "p05AdjacentGap": 0.0003498326827637843
+    },
+    "residual": {
+      "maxScoreDelta": 0.0055518546042024886,
+      "p99ScoreDelta": 0.0036372875146157557,
+      "minAdjacentGap": 0.000004576428340424821,
+      "p05AdjacentGap": 0.00035832491066822847
+    },
+    "definitionQuery": {
+      "maxScoreDelta": 0.004847909246385229,
+      "p99ScoreDelta": 0.0022133111913245074,
+      "minAdjacentGap": 0.00007435078600445677,
+      "p05AdjacentGap": 0.00063926614880358
+    }
+  },
+  "rankMarginByArm": {
+    "rawNN": {
+      "medianRankMargin": 0.023004917785780454,
+      "p10RankMargin": 0.0020772715902720174,
+      "medianTargetRank": 2,
+      "fractionUnderNoise": 0.20833333333333334,
+      "fractionUnderTwiceNoise": 0.2708333333333333,
+      "marginToNoiseRatio": 5.55032682197125
+    },
+    "prefixedSource": {
+      "medianRankMargin": 0.014860376339282111,
+      "p10RankMargin": 0.0025379483480168497,
+      "medianTargetRank": 2,
+      "fractionUnderNoise": 0.14583333333333334,
+      "fractionUnderTwiceNoise": 0.3333333333333333,
+      "marginToNoiseRatio": 3.9940581786096248
+    },
+    "prefixedBoth": {
+      "medianRankMargin": 0.01907127282416826,
+      "p10RankMargin": 0.0009437982879186846,
+      "medianTargetRank": 2,
+      "fractionUnderNoise": 0.14583333333333334,
+      "fractionUnderTwiceNoise": 0.3125,
+      "marginToNoiseRatio": 6.378565983667089
+    },
+    "residual": {
+      "medianRankMargin": 0.004258683269709712,
+      "p10RankMargin": 0.00034939926079385897,
+      "medianTargetRank": 7,
+      "fractionUnderNoise": 0.6458333333333334,
+      "fractionUnderTwiceNoise": 0.7916666666666666,
+      "marginToNoiseRatio": 0.7670739911823505
+    },
+    "definitionQuery": {
+      "medianRankMargin": 0.06608926730991133,
+      "p10RankMargin": 0.013542109858277362,
+      "medianTargetRank": 1,
+      "fractionUnderNoise": 0.08333333333333333,
+      "fractionUnderTwiceNoise": 0.08333333333333333,
+      "marginToNoiseRatio": 13.632529808430263
+    }
+  },
+  "quantizerSweep": [
+    {
+      "step": 0,
+      "perArm": {
+        "rawNN": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.875,
+          "queries": 48
+        },
+        "prefixedSource": {
+          "rankDisagreements": 0,
+          "top1": 0.4583333333333333,
+          "top3": 0.7916666666666666,
+          "queries": 48
+        },
+        "prefixedBoth": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.8125,
+          "queries": 48
+        },
+        "residual": {
+          "rankDisagreements": 5,
+          "top1": 0.1875,
+          "top3": 0.3333333333333333,
+          "queries": 48
+        },
+        "definitionQuery": {
+          "rankDisagreements": 0,
+          "top1": 0.75,
+          "top3": 0.9166666666666666,
+          "queries": 48
+        }
+      }
+    },
+    {
+      "step": 1e-9,
+      "perArm": {
+        "rawNN": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.875,
+          "queries": 48
+        },
+        "prefixedSource": {
+          "rankDisagreements": 0,
+          "top1": 0.4583333333333333,
+          "top3": 0.7916666666666666,
+          "queries": 48
+        },
+        "prefixedBoth": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.8125,
+          "queries": 48
+        },
+        "residual": {
+          "rankDisagreements": 5,
+          "top1": 0.1875,
+          "top3": 0.3333333333333333,
+          "queries": 48
+        },
+        "definitionQuery": {
+          "rankDisagreements": 0,
+          "top1": 0.75,
+          "top3": 0.9166666666666666,
+          "queries": 48
+        }
+      }
+    },
+    {
+      "step": 1e-8,
+      "perArm": {
+        "rawNN": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.875,
+          "queries": 48
+        },
+        "prefixedSource": {
+          "rankDisagreements": 0,
+          "top1": 0.4583333333333333,
+          "top3": 0.7916666666666666,
+          "queries": 48
+        },
+        "prefixedBoth": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.8125,
+          "queries": 48
+        },
+        "residual": {
+          "rankDisagreements": 5,
+          "top1": 0.1875,
+          "top3": 0.3333333333333333,
+          "queries": 48
+        },
+        "definitionQuery": {
+          "rankDisagreements": 0,
+          "top1": 0.75,
+          "top3": 0.9166666666666666,
+          "queries": 48
+        }
+      }
+    },
+    {
+      "step": 1e-7,
+      "perArm": {
+        "rawNN": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.875,
+          "queries": 48
+        },
+        "prefixedSource": {
+          "rankDisagreements": 0,
+          "top1": 0.4583333333333333,
+          "top3": 0.7916666666666666,
+          "queries": 48
+        },
+        "prefixedBoth": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.8125,
+          "queries": 48
+        },
+        "residual": {
+          "rankDisagreements": 5,
+          "top1": 0.1875,
+          "top3": 0.3333333333333333,
+          "queries": 48
+        },
+        "definitionQuery": {
+          "rankDisagreements": 0,
+          "top1": 0.75,
+          "top3": 0.9166666666666666,
+          "queries": 48
+        }
+      }
+    },
+    {
+      "step": 0.000001,
+      "perArm": {
+        "rawNN": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.875,
+          "queries": 48
+        },
+        "prefixedSource": {
+          "rankDisagreements": 0,
+          "top1": 0.4583333333333333,
+          "top3": 0.7916666666666666,
+          "queries": 48
+        },
+        "prefixedBoth": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.8125,
+          "queries": 48
+        },
+        "residual": {
+          "rankDisagreements": 5,
+          "top1": 0.1875,
+          "top3": 0.3333333333333333,
+          "queries": 48
+        },
+        "definitionQuery": {
+          "rankDisagreements": 0,
+          "top1": 0.75,
+          "top3": 0.9166666666666666,
+          "queries": 48
+        }
+      }
+    },
+    {
+      "step": 0.00001,
+      "perArm": {
+        "rawNN": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.875,
+          "queries": 48
+        },
+        "prefixedSource": {
+          "rankDisagreements": 0,
+          "top1": 0.4583333333333333,
+          "top3": 0.7916666666666666,
+          "queries": 48
+        },
+        "prefixedBoth": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.8125,
+          "queries": 48
+        },
+        "residual": {
+          "rankDisagreements": 6,
+          "top1": 0.1875,
+          "top3": 0.3333333333333333,
+          "queries": 48
+        },
+        "definitionQuery": {
+          "rankDisagreements": 0,
+          "top1": 0.75,
+          "top3": 0.9166666666666666,
+          "queries": 48
+        }
+      }
+    },
+    {
+      "step": 0.0001,
+      "perArm": {
+        "rawNN": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.875,
+          "queries": 48
+        },
+        "prefixedSource": {
+          "rankDisagreements": 0,
+          "top1": 0.4583333333333333,
+          "top3": 0.7916666666666666,
+          "queries": 48
+        },
+        "prefixedBoth": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.8125,
+          "queries": 48
+        },
+        "residual": {
+          "rankDisagreements": 6,
+          "top1": 0.1875,
+          "top3": 0.3333333333333333,
+          "queries": 48
+        },
+        "definitionQuery": {
+          "rankDisagreements": 0,
+          "top1": 0.75,
+          "top3": 0.9166666666666666,
+          "queries": 48
+        }
+      }
+    },
+    {
+      "step": 0.001,
+      "perArm": {
+        "rawNN": {
+          "rankDisagreements": 1,
+          "top1": 0.5,
+          "top3": 0.8541666666666666,
+          "queries": 48
+        },
+        "prefixedSource": {
+          "rankDisagreements": 0,
+          "top1": 0.4583333333333333,
+          "top3": 0.7916666666666666,
+          "queries": 48
+        },
+        "prefixedBoth": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.8333333333333334,
+          "queries": 48
+        },
+        "residual": {
+          "rankDisagreements": 5,
+          "top1": 0.1875,
+          "top3": 0.3333333333333333,
+          "queries": 48
+        },
+        "definitionQuery": {
+          "rankDisagreements": 0,
+          "top1": 0.75,
+          "top3": 0.9166666666666666,
+          "queries": 48
+        }
+      }
+    },
+    {
+      "step": 0.003,
+      "perArm": {
+        "rawNN": {
+          "rankDisagreements": 1,
+          "top1": 0.5,
+          "top3": 0.8541666666666666,
+          "queries": 48
+        },
+        "prefixedSource": {
+          "rankDisagreements": 0,
+          "top1": 0.4583333333333333,
+          "top3": 0.7916666666666666,
+          "queries": 48
+        },
+        "prefixedBoth": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.8125,
+          "queries": 48
+        },
+        "residual": {
+          "rankDisagreements": 5,
+          "top1": 0.1875,
+          "top3": 0.3333333333333333,
+          "queries": 48
+        },
+        "definitionQuery": {
+          "rankDisagreements": 0,
+          "top1": 0.75,
+          "top3": 0.9166666666666666,
+          "queries": 48
+        }
+      }
+    },
+    {
+      "step": 0.01,
+      "perArm": {
+        "rawNN": {
+          "rankDisagreements": 0,
+          "top1": 0.5208333333333334,
+          "top3": 0.8541666666666666,
+          "queries": 48
+        },
+        "prefixedSource": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.8125,
+          "queries": 48
+        },
+        "prefixedBoth": {
+          "rankDisagreements": 0,
+          "top1": 0.5,
+          "top3": 0.8125,
+          "queries": 48
+        },
+        "residual": {
+          "rankDisagreements": 2,
+          "top1": 0.1875,
+          "top3": 0.3541666666666667,
+          "queries": 48
+        },
+        "definitionQuery": {
+          "rankDisagreements": 0,
+          "top1": 0.75,
+          "top3": 0.9375,
+          "queries": 48
+        }
+      }
+    },
+    {
+      "step": 0.03,
+      "perArm": {
+        "rawNN": {
+          "rankDisagreements": 0,
+          "top1": 0.5625,
+          "top3": 0.875,
+          "queries": 48
+        },
+        "prefixedSource": {
+          "rankDisagreements": 0,
+          "top1": 0.4791666666666667,
+          "top3": 0.7708333333333334,
+          "queries": 48
+        },
+        "prefixedBoth": {
+          "rankDisagreements": 1,
+          "top1": 0.5625,
+          "top3": 0.875,
+          "queries": 48
+        },
+        "residual": {
+          "rankDisagreements": 1,
+          "top1": 0.16666666666666666,
+          "top3": 0.3125,
+          "queries": 48
+        },
+        "definitionQuery": {
+          "rankDisagreements": 0,
+          "top1": 0.75,
+          "top3": 0.9375,
+          "queries": 48
+        }
+      }
+    },
+    {
+      "step": 0.1,
+      "perArm": {
+        "rawNN": {
+          "rankDisagreements": 0,
+          "top1": 0.5625,
+          "top3": 0.8125,
+          "queries": 48
+        },
+        "prefixedSource": {
+          "rankDisagreements": 2,
+          "top1": 0.3958333333333333,
+          "top3": 0.7291666666666666,
+          "queries": 48
+        },
+        "prefixedBoth": {
+          "rankDisagreements": 0,
+          "top1": 0.5208333333333334,
+          "top3": 0.75,
+          "queries": 48
+        },
+        "residual": {
+          "rankDisagreements": 1,
+          "top1": 0.14583333333333334,
+          "top3": 0.375,
+          "queries": 48
+        },
+        "definitionQuery": {
+          "rankDisagreements": 0,
+          "top1": 0.6875,
+          "top3": 0.875,
+          "queries": 48
+        }
+      }
+    }
+  ],
+  "firstStable": {
+    "rawNN": {
+      "smallestStableStep": 0,
+      "top1AtThatStep": 0.5,
+      "top1Unquantized": 0.5,
+      "accuracyCost": 0
+    },
+    "prefixedSource": {
+      "smallestStableStep": 0,
+      "top1AtThatStep": 0.4583333333333333,
+      "top1Unquantized": 0.4583333333333333,
+      "accuracyCost": 0
+    },
+    "prefixedBoth": {
+      "smallestStableStep": 0,
+      "top1AtThatStep": 0.5,
+      "top1Unquantized": 0.5,
+      "accuracyCost": 0
+    },
+    "residual": {
+      "smallestStableStep": null,
+      "top1AtThatStep": null,
+      "top1Unquantized": 0.1875,
+      "accuracyCost": null
+    },
+    "definitionQuery": {
+      "smallestStableStep": 0,
+      "top1AtThatStep": 0.75,
+      "top1Unquantized": 0.75,
+      "accuracyCost": 0
+    }
+  },
+  "quantizerWindowNote": "a step is usable when it exceeds twice the observed score noise AND stays under the adjacent-rank gaps that must survive; compare noiseByArm.maxScoreDelta against p05AdjacentGap per arm",
+  "usage": {
+    "inputTokens": 6303,
+    "outputTokens": 0,
+    "calls": 92
+  }
+}

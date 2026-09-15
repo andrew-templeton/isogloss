@@ -5,6 +5,8 @@
 
 import { z } from 'zod'
 
+import type { CollisionSense } from '../distribution/residual.js'
+
 export const ChannelSchema = z.enum([
   'plaintext',
   'hovertext',
@@ -76,8 +78,26 @@ export const nativeTermSet = (audience: AudienceModel): Set<string> => {
   return s
 }
 
-export const collisionMap = (audience: AudienceModel): Map<string, string> => {
-  const m = new Map<string, string>()
-  for (const c of audience.collisionTerms) m.set(c.term.toLowerCase(), c.misreadAs)
+/**
+ * Term -> every misreading this audience holds for it, in declaration order.
+ *
+ * Grouped rather than first-wins because a merged audience legitimately holds
+ * several: `mergeAudiences` keys collisions by (term, misreadAs), so a word two
+ * source audiences misread differently arrives here as two senses and both
+ * reach the plan.
+ */
+export const collisionMap = (audience: AudienceModel): Map<string, CollisionSense[]> => {
+  const m = new Map<string, CollisionSense[]>()
+  for (const c of audience.collisionTerms) {
+    const key = c.term.toLowerCase()
+    const sense: CollisionSense = {
+      misreadAs: c.misreadAs,
+      ...(c.substituteWith !== undefined ? { substituteWith: c.substituteWith } : {}),
+    }
+    const existing = m.get(key)
+    if (existing === undefined) m.set(key, [sense])
+    else if (!existing.some((s) => s.misreadAs.toLowerCase() === sense.misreadAs.toLowerCase()))
+      existing.push(sense)
+  }
   return m
 }

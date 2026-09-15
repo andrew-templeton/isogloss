@@ -1,0 +1,75 @@
+{
+ "status": "POST-HOC. Reported for completeness; decides nothing. The trial verdict stands on the frozen corpus.",
+ "source": "bench/results/definition-pivot-trial.json (committed rows; nothing re-embedded)",
+ "embedder": "openai:text-embedding-3-large",
+ "exclusionCriterion": "score-free: after lowercasing, removing parentheticals and punctuation, and splitting slash alternates, some alternate of termA equals some alternate of termB, or one whole normalised term contains the other",
+ "excluded": [
+  {
+   "blockId": "fireground-incident-response",
+   "termA": "incident commander",
+   "termB": "incident commander (IC)",
+   "surfaceSimilarity": 0.8784577283381333,
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 1,
+    "prefixedBoth": 1,
+    "oracleDefinition": 1,
+    "generatedDefinition": 1
+   }
+  },
+  {
+   "blockId": "fireground-incident-response",
+   "termA": "the incident",
+   "termB": "the incident",
+   "surfaceSimilarity": 1,
+   "ranks": {
+    "rawNN": 1,
+    "prefixedSource": 2,
+    "prefixedBoth": 2,
+    "oracleDefinition": 4,
+    "generatedDefinition": 2
+   }
+  }
+ ],
+ "n": {
+  "frozen": 46,
+  "excluded": 2,
+  "kept": 44
+ },
+ "frozen": {
+  "primaryDelta": 0.021739130434782594,
+  "primaryCi95": {
+   "lo": -0.13043478260869568,
+   "hi": 0.17391304347826086
+  },
+  "verdict": "ambiguous",
+  "rho": -0.19463440341603302,
+  "rhoCi975": {
+   "lo": -0.5422792941298145,
+   "hi": 0.1692391683769703
+  },
+  "interactionConfirmed": false
+ },
+ "afterExclusion": {
+  "perArmTop1": {
+   "rawNN": 0.6590909090909091,
+   "prefixedSource": 0.4318181818181818,
+   "prefixedBoth": 0.45454545454545453,
+   "oracleDefinition": 0.8863636363636364,
+   "generatedDefinition": 0.7045454545454546
+  },
+  "primaryDelta": 0.045454545454545525,
+  "primaryCi95": {
+   "lo": -0.11363636363636365,
+   "hi": 0.20454545454545459
+  },
+  "wouldAdvance": false,
+  "rho": -0.17258863591384324,
+  "rhoCi975": {
+   "lo": -0.5305342457177253,
+   "hi": 0.20749262788026637
+  },
+  "wouldConfirmInteraction": false
+ },
+ "reading": "the exclusion removes free exact matches from the raw-term baseline, so it moves the primary delta in the treatment arm's favour by construction. That is why it cannot be allowed to decide the trial, and why the direction of the move is not evidence for the pivot."
+}

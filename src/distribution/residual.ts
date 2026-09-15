@@ -19,14 +19,38 @@ import { normalForms } from './tokenize.js'
  */
 export type TermStanding = 'native' | 'plain' | 'jargon' | 'collision'
 
+/**
+ * One way an audience misreads a term, with the replacement its model
+ * sanctions. Structural rather than imported from `audience/schema.ts` so this
+ * module stays free of the audience layer.
+ *
+ * A term can carry SEVERAL of these. Misreading is a relation between a term
+ * and a reader, so merging two audiences that misread the same word
+ * differently ("holdout" to a clinician is not "holdout" to a statistician)
+ * yields two senses, and collapsing them to one loses the disambiguation the
+ * rephrase prompt needs to write against.
+ */
+export type CollisionSense = {
+  readonly misreadAs: string
+  readonly substituteWith?: string
+}
+
 export type TermFinding = {
   readonly term: string
   readonly occurrences: number
   readonly audienceZipf: number
   readonly ambientZipf: number
   readonly standing: TermStanding
-  /** Misreading the audience would land on, when standing === 'collision'. */
+  /**
+   * Misreading the audience would land on, when standing === 'collision'.
+   * The first of `misreadings` - kept as a scalar because every consumer
+   * written before merged audiences existed reads this field.
+   */
   readonly misreadAs?: string
+  /** Every distinct misreading this audience holds for the term. */
+  readonly misreadings?: readonly CollisionSense[]
+  /** Sanctioned plain replacement from the audience model, when one exists. */
+  readonly substituteWith?: string
 }
 
 export type StandingThresholds = {
@@ -41,14 +65,30 @@ export const standingOf = (
   audience: FrequencyTable,
   ambient: FrequencyTable,
   nativeTerms: ReadonlySet<string>,
-  collisions: ReadonlyMap<string, string>,
+  collisions: ReadonlyMap<string, readonly CollisionSense[]>,
   thresholds: StandingThresholds = defaultThresholds,
-): { standing: TermStanding; misreadAs?: string } => {
+): {
+  standing: TermStanding
+  misreadAs?: string
+  misreadings?: readonly CollisionSense[]
+  substituteWith?: string
+} => {
   // Collision and native matching run over normal forms so possessives and
   // inflections inherit their lemma's entry ("classifier's" -> "classifier").
   for (const form of normalForms(term)) {
-    const misreadAs = collisions.get(form)
-    if (misreadAs !== undefined) return { standing: 'collision', misreadAs }
+    const senses = collisions.get(form)
+    if (senses !== undefined && senses.length > 0) {
+      const first = senses[0] as CollisionSense
+      // First sense that names a replacement wins; senses are in audience-model
+      // order, so this is the earliest-declared audience's sanctioned target.
+      const substituteWith = senses.find((s) => s.substituteWith !== undefined)?.substituteWith
+      return {
+        standing: 'collision',
+        misreadAs: first.misreadAs,
+        misreadings: senses,
+        ...(substituteWith !== undefined ? { substituteWith } : {}),
+      }
+    }
   }
   for (const form of normalForms(term)) {
     if (nativeTerms.has(form)) return { standing: 'native' }

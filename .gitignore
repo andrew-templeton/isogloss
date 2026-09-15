@@ -3,3 +3,6 @@ dist/
 .cache/
 *.local
 .DS_Store
+.study-runs/
+*.reader-response.json
+*.first-exposure.json

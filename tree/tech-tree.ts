@@ -257,6 +257,23 @@ export const techTree: TechTree = TechTreeSchema.parse({
       evidence: ['src/manifold/manifold.ts', 'README.md#conceptual-manifold', 'bench/results/concept-equivalence.json', 'bench/term-pairs.json (frozen labels)'],
     },
     {
+      id: 'diagram-treatment',
+      title: 'Diagram treatment',
+      summary: 'A figure as a routable treatment, not a styling choice. The audience schema has declared `hover-viz` and `mid-prose-viz` since v0.1 and nothing could ever route to them; the manifold supplies the trigger the lexical layer cannot, because above the foreign-concept residual there is no owned concept to substitute TOWARD, leaving introduce-then-use as the only move and it spends inline budget in a fold that is usually already over cap. A figure is the one treatment with the opposite cost sign: it absorbs several novel terms and numbers into a single glance. Routing is deterministic (residual + declared channel + load-bearingness); the figure SHAPE is picked by the producer from a closed seven-kind menu, because residual geometry measures distance and distance carries no information about shape.',
+      status: 'shipped',
+      requires: ['plan-routing', 'concept-manifold'],
+      tier: 4,
+      unlockGate: 'On a frozen corpus of >= 10 passages rewritten for figure-channel audiences, the figure arm must beat its prose-only twin at the SAME lambda on BOTH: (a) blind pairwise judged legibility, both orders, BT ability CI excluding zero, and (b) mean overloaded folds per document. Judged fidelity must not be worse beyond CI overlap. Both conditions are required and (b) alone is explicitly insufficient - see the falsifier for why.',
+      falsifier: 'Three live kill conditions, none yet exercised. (1) The layer is decoration: the figure arm ties or loses judged legibility AND does not reduce overloaded folds. (2) THE CIRCULARITY KILL, and the likeliest of the three: fold credit is an accounting rule this node introduced - diagrams absorb quanta because `folds/quanta.ts` was written to let them - so an improvement in overloaded-fold count is definitionally available and proves nothing on its own. If (b) improves while judged legibility does not move, the credit is measuring its own definition and the node fails regardless of how good the fold numbers look. (3) Figures drift where prose does not: if figure-bearing rewrites fail the fidelity gate at a higher rate than prose-only rewrites, the figure channel is a drift vector - a picture invents a threshold value or a causal arrow the source never asserted, and it does so more confidently than a sentence would. The rule that a figure is held to the prose fidelity standard is instruction text today, which is not enforcement.',
+      evidence: [
+        'src/channels/routing.ts (routeConcept, FIGURE_KINDS, the load-bearing hover exclusion)',
+        'src/folds/quanta.ts (diagram credit, per-fold absorption scope)',
+        'src/rephrase/rephrase.ts (figure specs, not markup; separate schema preserves prior request shapes)',
+        'test/diagram.test.ts (23 tests, incl. the byte-identical pre-diagram prompt guard)',
+        'bench/run-diagram-ablation.ts (written, NOT RUN - no results file, hence status shipped rather than measured)',
+      ],
+    },
+    {
       id: 'portability-index',
       title: 'Portability index',
       summary: 'The thesis, made measurable: for a (concept, register-pair), score concept-level closeness against word-level distance. High concept match + high word distance = portable concept trapped behind vocabulary - exactly where translation pays.',

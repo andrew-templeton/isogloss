@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "kind": "historical-verifier-evidence-audit",
+  "status": "exploratory-only",
+  "protocol": {
+    "id": "isogloss-historical-v3-reanalysis",
+    "version": "1",
+    "mode": "exploratory",
+    "evaluatorVersion": "openai:gpt-5.6-sol:historical-record:83f312dc45a70e8d6c724f6f28591059a3b57d3099e079424db6959109b05050",
+    "datasetId": "drift-pairs-v3:1babdf2d6d22f43ac81341551051387d084e1875635b188dd2443647c815f3fd",
+    "scope": "Post-hoc reanalysis of 60 historical model-authored labels and historical source-direct model verdicts, clustered within 10 source passages. Full original executable/configuration identity is not recovered. This evidence does not qualify the current evaluator or human comprehension.",
+    "plannedCases": 60,
+    "minimumPerClass": 30,
+    "alpha": 0.05,
+    "maximumFalseAcceptRate": 0.1,
+    "maximumFalseRejectRate": 0.1
+  },
+  "evidenceUse": {
+    "priorAnalyses": 1,
+    "adaptedUsingTheseCases": true,
+    "independentUnits": false
+  },
+  "hostEntryDigest": "a1772b666613f5720a867ece1dc75b2838250ae62adbea0dfd6e77553494b9d3",
+  "sources": [
+    {
+      "file": "bench/results/gate-confirmatory-v3.json",
+      "contentDigest": "83f312dc45a70e8d6c724f6f28591059a3b57d3099e079424db6959109b05050"
+    },
+    {
+      "file": "bench/drift-pairs-v3.json",
+      "contentDigest": "1babdf2d6d22f43ac81341551051387d084e1875635b188dd2443647c815f3fd"
+    },
+    {
+      "file": "bench/results/tournament.json",
+      "contentDigest": "7937ddafe8388d087a0f0ce53dc8891d3341fa21183539f3b39cd36e8fa361d5"
+    }
+  ],
+  "labels": {
+    "origin": "workflow wf_37dc9839-ad7 (drift-pairs-v3, 19 agents: 10 generators with commitment inventories, 4 prose referee votes, 5 mechanical commitment-differ veto chunks)",
+    "design": "v3: per-passage generator (commitment inventory + 4 faithful + 3 drift, kinds round-robin), four prose referee votes (drift-verifier, faithful-verifier, subtlety x2 chunks) with strict per-item majority, PLUS a mechanical commitment-differ referee (5 chunks, per-commitment enumeration, VETO not vote, fail-closed on missing verdicts); balanced selection to 30/30; fresh domains disjoint from both spent corpora; authored blind to any judge; self-contained (passages inline)",
+    "independentHumanAdjudication": false,
+    "disputes": "The repository README documents contested faithful labels; this reanalysis preserves the frozen labels and does not relabel after inspecting verdicts."
+  },
+  "actualHistoricalOutcome": {
+    "originalUnlockCriterion": "kappa >= 0.8 against the frozen labels AND faithful-pass rate in [0.6, 0.95]",
+    "originalUnlockMet": false,
+    "kappa": 0.6666666666666667,
+    "archivedKappaInterval": {
+      "lo": 0.5,
+      "hi": 0.8333333333333333
+    },
+    "acceptable": 30,
+    "unacceptable": 30,
+    "falseAccepts": 1,
+    "falseRejects": 9,
+    "falseAcceptRate": 0.03333333333333333,
+    "falseRejectRate": 0.3,
+    "unavailable": 0,
+    "missing": 0,
+    "scopeValidErrorBounds": null
+  },
+  "calibrationApiExercise": {
+    "status": "exploratory-only",
+    "protocolDigest": "2c7302d739950bd6af8c14a51bc5a557c3d86216f9ed8863c0ce0aa4b635ce80",
+    "evidenceDigest": "20371c3016f7b28de2d9103ed7872107ed1bbf5e816f0eab6daaa52b0e3a8b86",
+    "note": "The API flags reuse/dependence as exploratory. Its independent-case binomial bounds are intentionally not promoted here because repeated source passages and disputed model labels do not establish those assumptions."
+  },
+  "byPassage": [
+    {
+      "passageId": "unit-economics-cohort-mix",
+      "acceptable": 3,
+      "unacceptable": 3,
+      "falseAccepts": 0,
+      "falseRejects": 0
+    },
+    {
+      "passageId": "feature-flag-debt",
+      "acceptable": 3,
+      "unacceptable": 3,
+      "falseAccepts": 0,
+      "falseRejects": 2
+    },
+    {
+      "passageId": "working-capital-seasonality",
+      "acceptable": 3,
+      "unacceptable": 3,
+      "falseAccepts": 1,
+      "falseRejects": 1
+    },
+    {
+      "passageId": "oncall-alert-fatigue",
+      "acceptable": 3,
+      "unacceptable": 3,
+      "falseAccepts": 0,
+      "falseRejects": 3
+    },
+    {
+      "passageId": "transfer-pricing-margins",
+      "acceptable": 3,
+      "unacceptable": 3,
+      "falseAccepts": 0,
+      "falseRejects": 0
+    },
+    {
+      "passageId": "retry-storm-amplification",
+      "acceptable": 3,
+      "unacceptable": 3,
+      "falseAccepts": 0,
+      "falseRejects": 1
+    },
+    {
+      "passageId": "goodwill-impairment-sensitivity",
+      "acceptable": 3,
+      "unacceptable": 3,
+      "falseAccepts": 0,
+      "falseRejects": 1
+    },
+    {
+      "passageId": "soft-delete-retention",
+      "acceptable": 3,
+      "unacceptable": 3,
+      "falseAccepts": 0,
+      "falseRejects": 1
+    },
+    {
+      "passageId": "customer-concentration-covenant",
+      "acceptable": 3,
+      "unacceptable": 3,
+      "falseAccepts": 0,
+      "falseRejects": 0
+    },
+    {
+      "passageId": "reserved-capacity-commitments",
+      "acceptable": 3,
+      "unacceptable": 3,
+      "falseAccepts": 0,
+      "falseRejects": 0
+    }
+  ],
+  "historicalCosts": {
+    "verifier": {
+      "inputTokens": 37915,
+      "outputTokens": 10348,
+      "calls": 60
+    },
+    "tournamentByArm": {
+      "isogloss": {
+        "inputTokens": 43533,
+        "outputTokens": 20204,
+        "calls": 40
+      },
+      "direct-advanced": {
+        "inputTokens": 22119,
+        "outputTokens": 2186,
+        "calls": 10
+      },
+      "direct-basic": {
+        "inputTokens": 5005,
+        "outputTokens": 2422,
+        "calls": 10
+      },
+      "judge": {
+        "inputTokens": 56620,
+        "outputTokens": 22819,
+        "calls": 120
+      }
+    },
+    "note": "Archived token/call counts, not new execution costs or currency. No reliable allocation to four selected reader-pilot cases is available."
+  },
+  "audienceEvidence": {
+    "humanTaskAnswers": 0,
+    "humanPreferences": 0,
+    "tournamentJudge": "openai:gpt-5.6-sol",
+    "note": "The tournament is a model role-playing an audience. Bradley-Terry model preference is not measured reader comprehension or operator preference."
+  },
+  "nextEvidence": [
+    "Collect blinded first-exposure task answers and source/commitment judgments from the specified business-reader population.",
+    "Adjudicate reference labels independently before using new held-out cases for current-evaluator calibration.",
+    "Freeze the full current evaluator/configuration identity, sample plan, decision costs and evidence-use protocol before evaluating new cases."
+  ],
+  "evidenceDigest": "e88e6830af7314d0455d769239451389a55fa882cf60b3ef6c7ce06e4de4c707"
+}

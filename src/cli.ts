@@ -21,7 +21,10 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import process from 'node:process'
 import { buildPlan } from './plan/plan.js'
-import { rephrase, scanBanned } from './rephrase/rephrase.js'
+import { rephrase, scanBanned, diagramPlacements } from './rephrase/rephrase.js'
+import { extractConcepts } from './concepts/extract.js'
+import { conceptManifoldReport, diagramConcepts } from './manifold/manifold.js'
+import { DEFAULT_FOREIGN_ABOVE } from './channels/routing.js'
 import { verifyEquivalence } from './verify/equivalence.js'
 import { legibilityDelta } from './verify/legibility.js'
 import { openAiLlm, anthropicLlm, type JsonLlm } from './llm/adapter.js'
@@ -43,13 +46,15 @@ const usage: () => never = () => {
     [
       'usage:',
       '  isogloss plan <file> --audience <preset|path> [--frontier <point>] [--json]',
-      '  isogloss shift <file> --audience <preset|path> --takeaway "<intended takeaway>" [--frontier <point>]',
+      '  isogloss shift <file> --audience <preset|path> --takeaway "<intended takeaway>" [--frontier <point>] [--diagrams]',
       '  isogloss direct <file> --audience <preset|path> --mode basic|advanced [--takeaway "..."]',
       '  isogloss audience-from-corpus <file> [<file>...] --id <id> --out <audience.json> [--hint "..."]',
       '  isogloss collide <term> [<term>...] --registers "<register A>,<register B>" [--style minimal|described]',
       '',
       `presets: ${presetIds.join(', ')}`,
       'flags: --baseline wordfreq|norvig (default wordfreq: 2021-frozen human-English blend)',
+      '       --diagrams route concepts off the audience manifold to figures (needs ISOGLOSS_EMBEDDER;',
+      '                  only fires for audiences declaring mid-prose-viz or hover-viz channels)',
       `       --frontier ${Object.keys(frontierPresets).join('|')} or a number in [0,1] (default balanced)`,
       'env: ISOGLOSS_PRODUCER / ISOGLOSS_JUDGES (provider:model), ISOGLOSS_EMBEDDER (openai:<model>)',
     ].join('\n'),
@@ -226,7 +231,45 @@ const main = async (): Promise<void> => {
 
     const plan = buildPlan(text, audience, ambient, { frontier })
     console.log(`plan: ${plan.findings.length} findings, ${plan.overloadedFolds} overloaded folds, frontier ${plan.frontier}`)
-    const result = await rephrase(producer, text, plan, audience, { intendedTakeaway: takeaway })
+
+    // --diagrams turns on the concept path: extract the concepts the passage
+    // requires, measure each against the audience's manifold, and route the
+    // foreign ones to figures. Opt-in because it costs an extraction call plus
+    // an embedding batch, and because leaving it off keeps every request
+    // identical to the pre-diagram pipeline.
+    const diagramPlan = !process.argv.includes('--diagrams')
+      ? []
+      : await (async () => {
+          const embedder = embedderFromEnv()
+          const { concepts } = await extractConcepts(producer, text)
+          if (concepts.length === 0) return []
+          const report = await conceptManifoldReport(
+            embedder,
+            concepts.map((c) => c.name),
+            audience,
+          )
+          const loadBearing = new Set(concepts.filter((c) => c.loadBearing).map((c) => c.name))
+          const wanted = diagramConcepts(report, audience, { loadBearing })
+          console.log(
+            `concepts: ${concepts.length} extracted, weighted residual ${report.weightedResidual.toFixed(3)}; ${wanted.length} routed to a figure (residual > ${DEFAULT_FOREIGN_ABOVE})`,
+          )
+          if (wanted.length === 0 && !audience.channels.some((c) => c === 'mid-prose-viz' || c === 'hover-viz')) {
+            console.warn(
+              `NOTE: audience "${audience.id}" declares no figure channel (mid-prose-viz / hover-viz), so no concept can route to one.`,
+            )
+          }
+          return wanted
+        })()
+
+    const result = await rephrase(producer, text, plan, audience, {
+      intendedTakeaway: takeaway,
+      ...(diagramPlan.length === 0 ? {} : { diagramPlan }),
+    })
+    const placements = diagramPlacements(result.rephrased, result.diagrams ?? [])
+    const unplaceable = (result.diagrams ?? []).length - placements.length
+    if (unplaceable > 0) {
+      console.warn(`WARNING: ${unplaceable} figure spec(s) had an anchor phrase absent from the rewrite and were dropped.`)
+    }
     const banned = scanBanned(result.rephrased, audience.bannedPhrases)
     const equivalence = await verifyEquivalence({
       candidateText: result.rephrased,
@@ -234,12 +277,16 @@ const main = async (): Promise<void> => {
       personaCard: audience.personaCard,
       judges,
     })
-    const delta = legibilityDelta(text, result.rephrased, audience, ambient)
+    const delta = legibilityDelta(text, result.rephrased, audience, ambient, {
+      ...(placements.length === 0 ? {} : { diagrams: placements }),
+    })
     const sidecar = {
       audienceId: audience.id,
       producer: producer.id,
       judges: judges.map((j) => j.id),
       plan,
+      diagramPlan,
+      placements,
       result,
       bannedViolations: banned,
       equivalence,
@@ -254,6 +301,9 @@ const main = async (): Promise<void> => {
       console.log(`  ${v.judgeId}: ${v.carriesTakeaway ? 'affirms' : `DISSENT - ${v.drift}`}`)
     }
     console.log(`legibility improved: ${delta.improved ? 'YES' : 'NO'} (flagged ${delta.before.flaggedTerms} -> ${delta.after.flaggedTerms}, collisions ${delta.before.collisionTerms} -> ${delta.after.collisionTerms}, overloaded folds ${delta.before.overloadedFolds} -> ${delta.after.overloadedFolds})`)
+    for (const d of result.diagrams ?? []) {
+      console.log(`  [figure:${d.kind}] ${d.concept} -> ${d.mustShow}`)
+    }
     if (banned.length > 0) console.log(`banned phrases present: ${banned.join(', ')}`)
     console.log(`sidecar: ${file}.isogloss.json`)
     if (!equivalence.pass) process.exit(2)

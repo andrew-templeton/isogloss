@@ -44,13 +44,22 @@
       "meanRank": 2.4166666666666665
     },
     "residual": {
-      "top1": 0.16666666666666666,
+      "top1": 0.1875,
       "top3": 0.3333333333333333,
       "top3Ci": {
         "lo": 0.20833333333333334,
         "hi": 0.4583333333333333
       },
-      "meanRank": 8.3125
+      "meanRank": 8.291666666666666
+    },
+    "definitionQuery": {
+      "top1": 0.75,
+      "top3": 0.9166666666666666,
+      "top3Ci": {
+        "lo": 0.8333333333333334,
+        "hi": 0.9791666666666666
+      },
+      "meanRank": 1.7708333333333333
     }
   },
   "deltas": {
@@ -76,6 +85,117 @@
       }
     }
   },
+  "definitionPivot": {
+    "status": "exploratory - corpus already spent by the four original arms; cannot unlock a node",
+    "biasDirection": "definitions were authored jointly with termA and termB, so this arm is an ORACLE upper bound; a loss is decisive, a win is not evidence of operational value",
+    "leakage": {
+      "queriesTotal": 48,
+      "sharingAnyStemWithTarget": 12,
+      "sharingAnyStemWithSource": 11,
+      "cleanSubsetSize": 36,
+      "examples": [
+        {
+          "termA": "distinguishable on the facts",
+          "termB": "outside the scope conditions",
+          "sharedStems": [
+            "condi"
+          ]
+        },
+        {
+          "termA": "corroborating testimony",
+          "termB": "independent replication",
+          "sharedStems": [
+            "indep"
+          ]
+        },
+        {
+          "termA": "pilot program",
+          "termB": "canary rollout",
+          "sharedStems": [
+            "rollo"
+          ]
+        },
+        {
+          "termA": "after-action review",
+          "termB": "blameless postmortem",
+          "sharedStems": [
+            "blame"
+          ]
+        },
+        {
+          "termA": "progressive collapse",
+          "termB": "cascading failure",
+          "sharedStems": [
+            "failu"
+          ]
+        },
+        {
+          "termA": "fracture-critical member",
+          "termB": "single point of failure",
+          "sharedStems": [
+            "singl",
+            "failu"
+          ]
+        },
+        {
+          "termA": "basis of design",
+          "termB": "architecture decision record",
+          "sharedStems": [
+            "recor"
+          ]
+        },
+        {
+          "termA": "good rule-out test",
+          "termB": "high true-positive rate",
+          "sharedStems": [
+            "high"
+          ]
+        }
+      ]
+    },
+    "killCriterion": "definitionQuery top-1 <= rawNN top-1 on the leakage-clean subset",
+    "advanceCriterion": "definitionQuery > rawNN on BOTH top-1 and top-3 on the clean subset, paired top-3 bootstrap CI excluding 0",
+    "cleanSubset": {
+      "n": 36,
+      "definitionQuery": {
+        "top1": 0.6944444444444444,
+        "top3": 0.9166666666666666
+      },
+      "rawNN": {
+        "top1": 0.5555555555555556,
+        "top3": 0.8611111111111112
+      },
+      "top3Delta": 0.05555555555555547,
+      "top3DeltaCi": {
+        "lo": -0.02777777777777779,
+        "hi": 0.16666666666666663
+      }
+    },
+    "killFired": false,
+    "advanceMet": false
+  },
+  "perArmCleanSubset": {
+    "rawNN": {
+      "top1": 0.5555555555555556,
+      "top3": 0.8611111111111112
+    },
+    "prefixedSource": {
+      "top1": 0.5555555555555556,
+      "top3": 0.8055555555555556
+    },
+    "prefixedBoth": {
+      "top1": 0.5277777777777778,
+      "top3": 0.8611111111111112
+    },
+    "residual": {
+      "top1": 0.2222222222222222,
+      "top3": 0.3611111111111111
+    },
+    "definitionQuery": {
+      "top1": 0.6944444444444444,
+      "top3": 0.9166666666666666
+    }
+  },
   "perBlock": {
     "lawyer-scientist": {
       "rawNN": {
@@ -93,6 +213,10 @@
       "residual": {
         "top1": 0.25,
         "top3": 0.4166666666666667
+      },
+      "definitionQuery": {
+        "top1": 0.6666666666666666,
+        "top3": 0.8333333333333334
       }
     },
     "exec-mleng": {
@@ -109,8 +233,12 @@
         "top3": 0.9166666666666666
       },
       "residual": {
-        "top1": 0.16666666666666666,
+        "top1": 0.25,
         "top3": 0.3333333333333333
+      },
+      "definitionQuery": {
+        "top1": 0.75,
+        "top3": 0.9166666666666666
       }
     },
     "structeng-swarch": {
@@ -129,6 +257,10 @@
       "residual": {
         "top1": 0.25,
         "top3": 0.4166666666666667
+      },
+      "definitionQuery": {
+        "top1": 0.6666666666666666,
+        "top3": 0.9166666666666666
       }
     },
     "clinician-statistician": {
@@ -147,6 +279,10 @@
       "residual": {
         "top1": 0,
         "top3": 0.16666666666666666
+      },
+      "definitionQuery": {
+        "top1": 0.9166666666666666,
+        "top3": 1
       }
     }
   },
@@ -159,8 +295,11 @@
         "rawNN": 2,
         "prefixedSource": 2,
         "prefixedBoth": 2,
-        "residual": 3
-      }
+        "residual": 3,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "lawyer-scientist",
@@ -170,8 +309,13 @@
         "rawNN": 3,
         "prefixedSource": 4,
         "prefixedBoth": 2,
-        "residual": 11
-      }
+        "residual": 11,
+        "definitionQuery": 4
+      },
+      "defOverlapB": [
+        "condi"
+      ],
+      "defOverlapA": []
     },
     {
       "blockId": "lawyer-scientist",
@@ -181,8 +325,11 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 17
-      }
+        "residual": 17,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "lawyer-scientist",
@@ -192,8 +339,13 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 1
-      }
+        "residual": 1,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": [
+        "causa"
+      ]
     },
     {
       "blockId": "lawyer-scientist",
@@ -203,8 +355,11 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 13
-      }
+        "residual": 13,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "lawyer-scientist",
@@ -214,8 +369,11 @@
         "rawNN": 1,
         "prefixedSource": 2,
         "prefixedBoth": 2,
-        "residual": 6
-      }
+        "residual": 6,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "lawyer-scientist",
@@ -225,8 +383,11 @@
         "rawNN": 19,
         "prefixedSource": 20,
         "prefixedBoth": 1,
-        "residual": 20
-      }
+        "residual": 20,
+        "definitionQuery": 15
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "lawyer-scientist",
@@ -236,8 +397,11 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 7
-      }
+        "residual": 7,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "lawyer-scientist",
@@ -247,8 +411,11 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 1
-      }
+        "residual": 1,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "lawyer-scientist",
@@ -258,8 +425,13 @@
         "rawNN": 2,
         "prefixedSource": 3,
         "prefixedBoth": 1,
-        "residual": 12
-      }
+        "residual": 12,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [
+        "indep"
+      ],
+      "defOverlapA": []
     },
     {
       "blockId": "lawyer-scientist",
@@ -269,8 +441,13 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 2
-      }
+        "residual": 2,
+        "definitionQuery": 2
+      },
+      "defOverlapB": [],
+      "defOverlapA": [
+        "rules"
+      ]
     },
     {
       "blockId": "lawyer-scientist",
@@ -280,8 +457,11 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 1
-      }
+        "residual": 1,
+        "definitionQuery": 2
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "exec-mleng",
@@ -291,8 +471,13 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 13
-      }
+        "residual": 14,
+        "definitionQuery": 7
+      },
+      "defOverlapB": [],
+      "defOverlapA": [
+        "chang"
+      ]
     },
     {
       "blockId": "exec-mleng",
@@ -302,8 +487,13 @@
         "rawNN": 2,
         "prefixedSource": 2,
         "prefixedBoth": 2,
-        "residual": 3
-      }
+        "residual": 3,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [
+        "rollo"
+      ],
+      "defOverlapA": []
     },
     {
       "blockId": "exec-mleng",
@@ -313,8 +503,11 @@
         "rawNN": 2,
         "prefixedSource": 1,
         "prefixedBoth": 3,
-        "residual": 17
-      }
+        "residual": 17,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "exec-mleng",
@@ -324,8 +517,11 @@
         "rawNN": 1,
         "prefixedSource": 2,
         "prefixedBoth": 1,
-        "residual": 9
-      }
+        "residual": 10,
+        "definitionQuery": 2
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "exec-mleng",
@@ -335,8 +531,11 @@
         "rawNN": 3,
         "prefixedSource": 8,
         "prefixedBoth": 3,
-        "residual": 1
-      }
+        "residual": 1,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "exec-mleng",
@@ -346,8 +545,11 @@
         "rawNN": 1,
         "prefixedSource": 3,
         "prefixedBoth": 5,
-        "residual": 9
-      }
+        "residual": 9,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "exec-mleng",
@@ -357,8 +559,11 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 20
-      }
+        "residual": 20,
+        "definitionQuery": 2
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "exec-mleng",
@@ -368,8 +573,15 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 15
-      }
+        "residual": 15,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [
+        "blame"
+      ],
+      "defOverlapA": [
+        "revie"
+      ]
     },
     {
       "blockId": "exec-mleng",
@@ -379,8 +591,11 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 2
-      }
+        "residual": 1,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "exec-mleng",
@@ -390,8 +605,11 @@
         "rawNN": 2,
         "prefixedSource": 1,
         "prefixedBoth": 2,
-        "residual": 15
-      }
+        "residual": 15,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "exec-mleng",
@@ -401,8 +619,11 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 8
-      }
+        "residual": 8,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "exec-mleng",
@@ -412,8 +633,11 @@
         "rawNN": 1,
         "prefixedSource": 3,
         "prefixedBoth": 2,
-        "residual": 1
-      }
+        "residual": 1,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "structeng-swarch",
@@ -423,8 +647,11 @@
         "rawNN": 5,
         "prefixedSource": 6,
         "prefixedBoth": 6,
-        "residual": 5
-      }
+        "residual": 5,
+        "definitionQuery": 2
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "structeng-swarch",
@@ -434,8 +661,13 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 1
-      }
+        "residual": 1,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [
+        "failu"
+      ],
+      "defOverlapA": []
     },
     {
       "blockId": "structeng-swarch",
@@ -445,8 +677,11 @@
         "rawNN": 6,
         "prefixedSource": 8,
         "prefixedBoth": 4,
-        "residual": 3
-      }
+        "residual": 3,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "structeng-swarch",
@@ -456,8 +691,11 @@
         "rawNN": 3,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 20
-      }
+        "residual": 20,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "structeng-swarch",
@@ -467,8 +705,11 @@
         "rawNN": 2,
         "prefixedSource": 2,
         "prefixedBoth": 2,
-        "residual": 1
-      }
+        "residual": 1,
+        "definitionQuery": 2
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "structeng-swarch",
@@ -478,8 +719,14 @@
         "rawNN": 2,
         "prefixedSource": 2,
         "prefixedBoth": 2,
-        "residual": 4
-      }
+        "residual": 4,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [
+        "singl",
+        "failu"
+      ],
+      "defOverlapA": []
     },
     {
       "blockId": "structeng-swarch",
@@ -489,8 +736,14 @@
         "rawNN": 2,
         "prefixedSource": 4,
         "prefixedBoth": 2,
-        "residual": 4
-      }
+        "residual": 4,
+        "definitionQuery": 2
+      },
+      "defOverlapB": [],
+      "defOverlapA": [
+        "deman",
+        "capac"
+      ]
     },
     {
       "blockId": "structeng-swarch",
@@ -500,8 +753,13 @@
         "rawNN": 2,
         "prefixedSource": 1,
         "prefixedBoth": 2,
-        "residual": 3
-      }
+        "residual": 3,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": [
+        "indep"
+      ]
     },
     {
       "blockId": "structeng-swarch",
@@ -511,8 +769,13 @@
         "rawNN": 1,
         "prefixedSource": 2,
         "prefixedBoth": 4,
-        "residual": 20
-      }
+        "residual": 20,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [
+        "recor"
+      ],
+      "defOverlapA": []
     },
     {
       "blockId": "structeng-swarch",
@@ -522,8 +785,13 @@
         "rawNN": 5,
         "prefixedSource": 5,
         "prefixedBoth": 2,
-        "residual": 17
-      }
+        "residual": 17,
+        "definitionQuery": 7
+      },
+      "defOverlapB": [],
+      "defOverlapA": [
+        "inves"
+      ]
     },
     {
       "blockId": "structeng-swarch",
@@ -533,8 +801,13 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 1
-      }
+        "residual": 1,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": [
+        "inves"
+      ]
     },
     {
       "blockId": "structeng-swarch",
@@ -544,8 +817,11 @@
         "rawNN": 2,
         "prefixedSource": 3,
         "prefixedBoth": 2,
-        "residual": 10
-      }
+        "residual": 10,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "clinician-statistician",
@@ -555,8 +831,15 @@
         "rawNN": 2,
         "prefixedSource": 2,
         "prefixedBoth": 1,
-        "residual": 9
-      }
+        "residual": 9,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [
+        "high"
+      ],
+      "defOverlapA": [
+        "test"
+      ]
     },
     {
       "blockId": "clinician-statistician",
@@ -566,8 +849,13 @@
         "rawNN": 1,
         "prefixedSource": 2,
         "prefixedBoth": 6,
-        "residual": 4
-      }
+        "residual": 4,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [
+        "diffe"
+      ],
+      "defOverlapA": []
     },
     {
       "blockId": "clinician-statistician",
@@ -577,8 +865,11 @@
         "rawNN": 3,
         "prefixedSource": 3,
         "prefixedBoth": 4,
-        "residual": 12
-      }
+        "residual": 12,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "clinician-statistician",
@@ -588,8 +879,11 @@
         "rawNN": 2,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 19
-      }
+        "residual": 19,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "clinician-statistician",
@@ -599,8 +893,14 @@
         "rawNN": 2,
         "prefixedSource": 5,
         "prefixedBoth": 1,
-        "residual": 2
-      }
+        "residual": 2,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [
+        "chose",
+        "point"
+      ],
+      "defOverlapA": []
     },
     {
       "blockId": "clinician-statistician",
@@ -610,8 +910,13 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 4
-      }
+        "residual": 4,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": [
+        "mix"
+      ]
     },
     {
       "blockId": "clinician-statistician",
@@ -621,8 +926,11 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 7
-      }
+        "residual": 7,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "clinician-statistician",
@@ -632,8 +940,13 @@
         "rawNN": 3,
         "prefixedSource": 4,
         "prefixedBoth": 7,
-        "residual": 17
-      }
+        "residual": 17,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [
+        "popul"
+      ],
+      "defOverlapA": []
     },
     {
       "blockId": "clinician-statistician",
@@ -643,8 +956,13 @@
         "rawNN": 4,
         "prefixedSource": 3,
         "prefixedBoth": 5,
-        "residual": 4
-      }
+        "residual": 4,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [
+        "predi"
+      ],
+      "defOverlapA": []
     },
     {
       "blockId": "clinician-statistician",
@@ -654,8 +972,14 @@
         "rawNN": 1,
         "prefixedSource": 1,
         "prefixedBoth": 1,
-        "residual": 11
-      }
+        "residual": 9,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": [
+        "stopp",
+        "benef"
+      ]
     },
     {
       "blockId": "clinician-statistician",
@@ -665,8 +989,11 @@
         "rawNN": 20,
         "prefixedSource": 19,
         "prefixedBoth": 18,
-        "residual": 11
-      }
+        "residual": 11,
+        "definitionQuery": 2
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     },
     {
       "blockId": "clinician-statistician",
@@ -676,12 +1003,15 @@
         "rawNN": 1,
         "prefixedSource": 2,
         "prefixedBoth": 3,
-        "residual": 3
-      }
+        "residual": 3,
+        "definitionQuery": 1
+      },
+      "defOverlapB": [],
+      "defOverlapA": []
     }
   ],
   "usage": {
-    "inputTokens": 1377,
+    "inputTokens": 2183,
     "outputTokens": 0,
     "calls": 4
   }

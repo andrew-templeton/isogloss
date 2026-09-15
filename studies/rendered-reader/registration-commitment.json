@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "6b8fee2c-55f6-4608-bb79-c79a3cb52031",
+  "digest": "874ebb24183c71c7d96df57fba7826bcdfdca1147389892d3a1fd80793a5427b",
+  "mode": "exploratory",
+  "audience": {
+    "id": "business-decision-makers-without-technical-jargon",
+    "background": "Business decision-makers unfamiliar with technical jargon",
+    "eligibility": [
+      "I make or advise business decisions.",
+      "Technical data/ML jargon is not part of my everyday fluency."
+    ]
+  },
+  "scope": "Exploratory first-exposure comparison of two current interactive layouts of one invented business case. Comprehension is compared between readers assigned one version; preference and source-visible fidelity are separate later observations. Actual iframe dimensions are recorded. No human superiority, general reader calibration, or composition qualification is established by preparation or browser tests.",
+  "samplingFrame": "Twelve eligible business decision-makers recruited by the operator; no representative population sample is claimed.",
+  "recruitment": "No third parties have been contacted. One randomly assigned private session per reader; six baseline-first and six candidate-first, assigned before collection.",
+  "plannedParticipants": 12,
+  "plannedCases": 1,
+  "criteria": {
+    "minimumComprehensionGain": 0.1,
+    "minimumPreferenceGain": 0.1,
+    "maximumCandidateFidelityFailure": 0.05
+  },
+  "alpha": 0.05,
+  "exclusions": [
+    "Models and browser/test actors are excluded from human evidence.",
+    "Readers who previously saw this case, another packet, or answer keys are excluded.",
+    "First exposure uses one surface only; repeating this same source in a second first-exposure trial would contaminate recall.",
+    "Record all observed viewport changes; a mismatched viewport is not evidence for an unobserved target viewport.",
+    "Task and fidelity reference labels remain model-authored and unreviewed; this exploratory registration cannot qualify human or composed-gate claims."
+  ],
+  "note": "Record this digest before collection. A local timestamp or digest alone does not prove preregistration."
+}

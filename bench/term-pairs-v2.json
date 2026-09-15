@@ -1,0 +1,578 @@
+{
+ "design": "per-block draft (16 concept pairs + 10 hard negatives), three adversarial referees (equivalence, register-nativeness, overlap-and-negatives), majority keep, trimmed to 12 pairs + 8 negatives by votes; register pairs hand-chosen for spread in expected surface overlap and disjoint from term-pairs.json; authored geometry-blind; frozen before any embedding scoring",
+ "purpose": "confirmatory corpus for the definition-pivot trial; term-pairs.json is spent (five scored arms) and cannot confirm anything",
+ "generatedBy": "anthropic:claude-opus-4-8 (Claude-family author; scored instrument is a different provider)",
+ "usage": {
+  "inputTokens": 64593,
+  "outputTokens": 31786,
+  "calls": 16
+ },
+ "blocks": [
+  {
+   "id": "fireground-incident-response",
+   "registerA": "a fire-ground incident commander",
+   "registerB": "a software incident-response engineer",
+   "surfaceExpectation": "low overlap: shared operational logic, almost no shared vocabulary",
+   "pairs": [
+    {
+     "concept": "Deliberately stopping and backing everyone out of the danger area because conditions have become too hazardous to keep working directly on the problem.",
+     "termA": "defensive operations / pull out",
+     "termB": "back off / stop making changes",
+     "rationale": "Same judgement call: abandon aggressive direct action for safety. Fire uses 'go defensive'; software says 'freeze changes / stop touching it.' Different words, identical decision to retreat from active intervention.",
+     "votes": 3
+    },
+    {
+     "concept": "Extra crews or capacity requested and held ready before they are strictly needed, so response can scale fast if things worsen.",
+     "termA": "striking a second alarm / calling for mutual aid",
+     "termB": "paging additional responders / escalating for more hands",
+     "rationale": "Both mean summoning reinforcement ahead of demand. Fire 'strikes alarms' to pull in more apparatus; software 'escalates' or 'pages out' more engineers. Same scaling move, opposite jargon.",
+     "votes": 3
+    },
+    {
+     "concept": "The area or scope currently affected by the problem, whose extent must be tracked as it grows or shrinks.",
+     "termA": "the fire's spread / involvement",
+     "termB": "blast radius / impact scope",
+     "rationale": "Both describe how much of the environment is currently affected. Firefighters speak of 'involvement' (rooms/floors involved); engineers speak of 'blast radius' (services/users affected). Same measured-extent concept, separate terms.",
+     "votes": 3
+    },
+    {
+     "concept": "A structured no-blame review meeting held after the event to learn what worked, what failed, and what to change.",
+     "termA": "after-action review / hotwash",
+     "termB": "blameless postmortem retro",
+     "rationale": "Both are the deliberate learning debrief. Fire's 'hotwash' happens right after; software's 'blameless postmortem' is the same institution of learning without punishment. Terms don't overlap.",
+     "votes": 3
+    },
+    {
+     "concept": "A fast temporary fix that stops the harm from continuing without fully repairing the underlying cause.",
+     "termA": "knock it down / hit it with water",
+     "termB": "mitigation / stopgap",
+     "rationale": "Both mean 'stop the bleeding now, fix properly later.' Fire's knockdown suppresses flame without overhaul; software's mitigation restores service without root fix. Distinct working phrases for the same interim action.",
+     "votes": 3
+    },
+    {
+     "concept": "The organized handoff of authority from one lead to the next when a shift ends or a more senior person arrives, done explicitly so nothing is dropped.",
+     "termA": "transfer of command",
+     "termB": "handoff / passing the pager",
+     "rationale": "Both are the formal transfer of the single-authority role. Fire 'transfers command' face to face; software 'hands off' or 'passes the pager.' Same governance moment, different words.",
+     "votes": 3
+    },
+    {
+     "concept": "The person who holds overall authority for directing the response, making the final calls and owning the outcome for the duration of an event.",
+     "termA": "incident commander",
+     "termB": "incident commander (IC)",
+     "rationale": "Both fields independently adopted the same single-authority role, but the fire term predates and seeded the software usage. They are the same structural concept: one accountable decision-maker per incident. This is a rare true shared term, included because the two registers still differ in everything else around it.",
+     "votes": 2
+    },
+    {
+     "concept": "The overall coordinated effort to bring an unfolding harmful event under control, from first alarm to full resolution.",
+     "termA": "the incident",
+     "termB": "the incident",
+     "rationale": "Same concept: a bounded event demanding an organized response. Kept as a baseline anchor; the divergence shows up in the vocabulary attached to it rather than the word itself.",
+     "votes": 2
+    },
+    {
+     "concept": "The very first assessment made on arrival: reading what is happening, how bad it is, and what forces will be needed, before committing to action.",
+     "termA": "size-up",
+     "termB": "triage / initial assessment",
+     "rationale": "Both name the rapid opening evaluation that sets the whole response. A firefighter would never say 'triage' for the whole-scene read (triage is patient sorting to them), and an engineer would never say 'size-up.'",
+     "votes": 2
+    },
+    {
+     "concept": "A sudden catastrophic escalation where a contained situation abruptly worsens across the whole environment at once.",
+     "termA": "flashover",
+     "termB": "cascading failure",
+     "rationale": "Both denote the tipping point where local trouble becomes total and self-propagating. A firefighter's flashover is the room-wide ignition; an engineer's cascade is system-wide collapse. Each word is specific to its physics and useless in the other domain.",
+     "votes": 2
+    },
+    {
+     "concept": "A regular spoken update where the lead confirms status, conditions, and progress against the objective.",
+     "termA": "progress report / PAR check",
+     "termB": "status update / sync",
+     "rationale": "Both are the periodic accountability-and-status ritual. Fire's PAR (personnel accountability report) counts crews; software's sync reports service state. Same function, non-interchangeable terms.",
+     "votes": 2
+    },
+    {
+     "concept": "The moment the emergency is declared over and the situation is stable, releasing responders to normal duties.",
+     "termA": "under control / knockdown",
+     "termB": "resolved / all-clear",
+     "rationale": "Both mark the end-of-active-crisis state. 'Knockdown' means the fire is stopped from growing; 'resolved' means the outage is fixed. Distinct vocabularies for the same transition to stability.",
+     "votes": 2
+    }
+   ],
+   "hardNegativesB": [
+    {
+     "term": "deployment",
+     "nearMissForConcept": "Extra crews or capacity requested and held ready before they are strictly needed.",
+     "rationale": "'Deployment' sounds like sending resources in, but in software it means pushing new code to production, which is often the CAUSE of the incident, not the act of summoning reinforcements. Wrong direction entirely.",
+     "votes": 3
+    },
+    {
+     "term": "rollback",
+     "nearMissForConcept": "A fast temporary fix that stops the harm without fully repairing the underlying cause.",
+     "rationale": "A rollback reverts to a known-good prior state and often IS a full fix, not a stopgap. Mitigation deliberately does not require understanding the cause; a rollback presumes the recent change is the cause.",
+     "votes": 3
+    },
+    {
+     "term": "kill switch",
+     "nearMissForConcept": "Deliberately stopping and backing everyone out of the danger area.",
+     "rationale": "A kill switch shuts down a feature or the failing system itself, whereas 'going defensive' means withdrawing the responders while the problem still burns. One stops the system; the other stops the people from touching it.",
+     "votes": 3
+    },
+    {
+     "term": "runbook",
+     "nearMissForConcept": "The stated single objective the whole team is currently working toward.",
+     "rationale": "A runbook is a pre-written procedure for handling a known situation, not the live, situation-specific objective. The action plan is decided now for this event; the runbook exists beforehand for any event.",
+     "votes": 3
+    },
+    {
+     "term": "alert",
+     "nearMissForConcept": "The very first assessment made on arrival.",
+     "rationale": "An alert is the automated trigger that notifies someone a problem may exist; it precedes and prompts assessment but is not the human judgement of scope and needed force that size-up denotes.",
+     "votes": 3
+    },
+    {
+     "term": "health check",
+     "nearMissForConcept": "A regular spoken update where the lead confirms status and progress.",
+     "rationale": "A health check is an automated probe of whether a service is up, not a human status report against the objective. It reports machine state, not team progress or personnel accountability.",
+     "votes": 3
+    },
+    {
+     "term": "SEV1 / severity level",
+     "nearMissForConcept": "A sudden catastrophic escalation where a contained situation abruptly worsens across the whole environment.",
+     "rationale": "Severity is a classification label assigned to an incident, not the dynamic event of sudden all-at-once escalation. A SEV1 can be stable and slow; a cascade is specifically the runaway transition.",
+     "votes": 3
+    },
+    {
+     "term": "on-call",
+     "nearMissForConcept": "The person who holds overall authority for directing the response.",
+     "rationale": "The on-call engineer is whoever is currently responsible for responding first, but is not necessarily the incident commander with overall directing authority. On-call is a rotation duty; IC is a role assumed during a specific incident.",
+     "votes": 3
+    }
+   ],
+   "refereeCount": 3,
+   "survived": 12,
+   "proposed": 16
+  },
+  {
+   "id": "poker-risk",
+   "registerA": "a professional poker player",
+   "registerB": "a financial risk analyst",
+   "surfaceExpectation": "low-to-mixed: both quantify uncertainty, one in table slang",
+   "pairs": [
+    {
+     "concept": "The long-run mathematical average outcome of a decision made under uncertainty, weighting each possible result by its probability.",
+     "termA": "expected value (EV)",
+     "termB": "expected return",
+     "rationale": "Both name the probability-weighted average payoff of a choice. A poker player calls a play '+EV' meaning it earns money on average; the analyst speaks of expected return on a position. Each register avoids the other's word because 'return' implies an invested asset while 'EV' is generic per-decision jargon; a risk analyst would not say a stock has '+EV'.",
+     "votes": 3
+    },
+    {
+     "concept": "The total pool of money a person has set aside specifically to absorb the swings of a risky activity without going broke.",
+     "termA": "bankroll",
+     "termB": "risk capital",
+     "rationale": "Both name the dedicated reserve sized to survive variance. A player's bankroll must be big enough to weather downswings; risk capital is the loss-bearing allocation. Neither borrows the other word: 'bankroll' sounds gambling-informal to an analyst, 'risk capital' sounds corporate to a player, yet the function is identical.",
+     "votes": 3
+    },
+    {
+     "concept": "The natural fluctuation of results around their true average that occurs purely by chance over a sample.",
+     "termA": "variance / running bad",
+     "termB": "volatility",
+     "rationale": "Both name the dispersion of outcomes driven by randomness, not skill or value change. A player on a downswing is 'running bad' amid high variance; the analyst measures volatility. Neither adopts the other's term: 'volatility' has a price-movement flavor, 'variance' in poker means swing, and 'running bad' is pure clubhouse slang.",
+     "votes": 3
+    },
+    {
+     "concept": "Basing a decision on the price offered relative to the chance of success, ignoring anything else.",
+     "termA": "pot odds",
+     "termB": "risk-reward ratio",
+     "rationale": "Both compare the cost of an action to the potential gain weighted against its probability to decide if it is worth it. Pot odds are the amount to call versus what can be won; risk-reward is potential loss versus potential gain. The words differ because 'pot' is the table's central stake, meaningless outside cards.",
+     "votes": 3
+    },
+    {
+     "concept": "Abandoning disciplined strategy after losses and taking reckless, emotionally driven risks to recover.",
+     "termA": "going on tilt",
+     "termB": "revenge trading / loss chasing",
+     "rationale": "Both name the failure mode where prior losses corrupt judgment into aggressive, ill-advised action. 'Tilt' is the poker word for emotional derailment; the analyst/trader speaks of chasing losses. Neither uses the other's phrase — 'tilt' is a pinball metaphor native to gambling, 'loss chasing' is trading-desk language.",
+     "votes": 3
+    },
+    {
+     "concept": "The point at which accumulated losses force you out of the activity entirely with no money left to continue.",
+     "termA": "going busto / busting the roll",
+     "termB": "ruin / blowing up",
+     "rationale": "Both name total depletion of the reserve ending participation. 'Busto' is going broke at poker; 'risk of ruin' and 'blowup' are the analyst's terms for capital wipeout. The words differ in register — 'busto' is slang, 'ruin' is the formal risk-theory term — but denote the identical terminal state.",
+     "votes": 3
+    },
+    {
+     "concept": "A rare, low-probability event that produces an extreme and outsized adverse outcome.",
+     "termA": "getting coolered / one-outer",
+     "termB": "tail event",
+     "rationale": "Both pick out the far-end, improbable, high-impact result. A poker cooler is a near-unavoidable disaster hand; a tail event is the fat end of the loss distribution. The player would never say 'tail event' and the analyst would never say 'cooler'; the shared structure is extreme deviation from the expected middle.",
+     "votes": 2
+    },
+    {
+     "concept": "Deciding how much of one's reserve to put at stake on a single opportunity, scaled to edge and risk of ruin.",
+     "termA": "bankroll management / bet sizing",
+     "termB": "position sizing",
+     "rationale": "Both are the discipline of choosing stake size relative to total funds to avoid ruin. The player sizes bets and picks stakes; the analyst sizes positions. Each register uses its native noun for 'the thing being staked' (bet vs position), so the phrases diverge though the calculus is the same.",
+     "votes": 2
+    },
+    {
+     "concept": "An observable, exploitable regularity in an opponent's or market's behavior that gives a predictable advantage.",
+     "termA": "a read / a leak in their game",
+     "termB": "an edge / alpha",
+     "rationale": "Both denote a exploitable predictable pattern one can profit from repeatedly. A 'read' is a player's inference on an opponent; 'alpha' is the analyst's excess-return signal. Note 'leak' is the opponent's exploitable flaw specifically. The registers diverge because 'alpha' is a statistical-return term and 'read' is interpersonal inference.",
+     "votes": 2
+    },
+    {
+     "concept": "An estimate of how likely each future outcome is, used to size decisions before results are known.",
+     "termA": "putting them on a range",
+     "termB": "probability distribution",
+     "rationale": "Both are the assigned spread of likelihoods over possible states. A player 'ranges' an opponent — assigns probabilities across possible holdings; the analyst models a distribution. The phrases share nothing lexically because 'range' is the poker term for the set of possible hands with weights.",
+     "votes": 2
+    }
+   ],
+   "hardNegativesB": [
+    {
+     "term": "beta",
+     "nearMissForConcept": "An observable, exploitable regularity that gives a predictable advantage (edge / alpha).",
+     "rationale": "Beta is the return you get merely for taking market exposure, the opposite of alpha; it is the baseline, not the exploitable edge. Swapping 'read/edge' for 'beta' inverts the meaning.",
+     "votes": 3
+    },
+    {
+     "term": "liquidity",
+     "nearMissForConcept": "The total reserve set aside to absorb swings (bankroll / risk capital).",
+     "rationale": "Liquidity is how quickly assets convert to cash, not the size of the loss-bearing reserve. A bankroll can be fully liquid or not; liquidity describes a property, not the dedicated pool itself.",
+     "votes": 3
+    },
+    {
+     "term": "drift",
+     "nearMissForConcept": "The natural fluctuation of results around their average (variance / volatility).",
+     "rationale": "Drift is the deterministic directional trend component, the opposite of the random dispersion component. Volatility is the noise around the drift, so 'drift' names the wrong half of the movement.",
+     "votes": 3
+    },
+    {
+     "term": "stop-loss",
+     "nearMissForConcept": "Reducing exposure by an offsetting position that caps loss (hedging).",
+     "rationale": "A stop-loss simply exits a position at a threshold; it does not offset with a countervailing position and it fully closes rather than balancing exposure. Hedging retains the position while neutralizing risk.",
+     "votes": 3
+    },
+    {
+     "term": "black swan",
+     "nearMissForConcept": "A rare low-probability event with extreme adverse impact (tail event / cooler).",
+     "rationale": "A black swan is specifically an unforeseeable, unmodeled event outside the known distribution; a tail event is an extreme but anticipated point on the known distribution. A cooler is expected and quantifiable, so 'tail event' matches but 'black swan' overshoots.",
+     "votes": 3
+    },
+    {
+     "term": "basis risk",
+     "nearMissForConcept": "The situation where you only get action from hands that beat you (adverse selection).",
+     "rationale": "Basis risk is the mismatch between a hedge and the thing hedged, an imperfect-offset problem, not an information asymmetry where counterparties act only when they hold the advantage.",
+     "votes": 3
+    },
+    {
+     "term": "Sharpe ratio",
+     "nearMissForConcept": "Basing a decision on price offered relative to chance of success (pot odds / risk-reward).",
+     "rationale": "The Sharpe ratio measures realized return per unit of volatility over a whole track record; pot odds are a single forward-looking price-versus-probability decision. One is a performance metric, the other a per-decision comparison.",
+     "votes": 3
+    },
+    {
+     "term": "leverage",
+     "nearMissForConcept": "Deciding how much of the reserve to stake on one opportunity (position sizing).",
+     "rationale": "Leverage is borrowing to amplify exposure beyond your own capital; position sizing is allocating a fraction of capital you already hold. Sizing can be zero-leverage, so they are distinct axes.",
+     "votes": 3
+    }
+   ],
+   "refereeCount": 3,
+   "survived": 10,
+   "proposed": 16
+  },
+  {
+   "id": "librarian-dba",
+   "registerA": "a research librarian",
+   "registerB": "a database administrator",
+   "surfaceExpectation": "high overlap: catalog, index, record, query are shared words",
+   "pairs": [
+    {
+     "concept": "A single organized record that describes one item and holds the descriptive fields used to find and identify it.",
+     "termA": "catalog record",
+     "termB": "row",
+     "rationale": "Both name one discrete unit of stored description with defined fields. The librarian thinks of it as a bibliographic description of a resource; the DBA thinks of it as one tuple in a table. Neither would spontaneously use the other's word: a librarian doesn't call a MARC record a 'row', and a DBA doesn't call a table entry a 'catalog record'.",
+     "votes": 3
+    },
+    {
+     "concept": "A term or code drawn from a fixed approved list so that the same thing is always recorded the same way.",
+     "termA": "controlled vocabulary",
+     "termB": "enumerated type",
+     "rationale": "Both constrain a field to a closed set of permitted values to enforce consistency. The librarian uses authorized subject headings and name authorities; the DBA uses an enum or lookup constraint. Same concept of a restricted value domain, different working words.",
+     "votes": 3
+    },
+    {
+     "concept": "The unique fixed identifier assigned to one item so it can always be referred to unambiguously.",
+     "termA": "call number / accession number",
+     "termB": "primary key",
+     "rationale": "Both are the assigned unique handle that pins down exactly one item. The librarian assigns a call or accession number to a physical/bibliographic item; the DBA assigns a primary key to a row. Same role as the definitive identifier, entirely different words.",
+     "votes": 3
+    },
+    {
+     "concept": "Removing an item from the active collection so it no longer appears as available.",
+     "termA": "weeding / deaccession",
+     "termB": "delete (or soft delete)",
+     "rationale": "Both are the deliberate removal of a record/item from the live set. The librarian weeds or deaccessions material; the DBA deletes or marks a row deleted. Same withdrawal action, and each profession's word would sound out of place in the other's mouth.",
+     "votes": 3
+    },
+    {
+     "concept": "The formal specification of which fields exist, what type of data each holds, and how records are structured.",
+     "termA": "metadata standard",
+     "termB": "schema",
+     "rationale": "Both define the fixed structure that every record must conform to. The librarian works with things like MARC or Dublin Core as agreed field definitions; the DBA works with a database schema as column definitions and types. They pick out the same structural blueprint but each register uses its own word for it.",
+     "votes": 2
+    },
+    {
+     "concept": "The activity of pulling records back out of the store in response to a request.",
+     "termA": "information retrieval",
+     "termB": "read operation",
+     "rationale": "Both describe fetching stored records to satisfy a request. The librarian speaks of retrieval as getting relevant resources to a patron; the DBA speaks of a read or SELECT. Same act of extraction, and neither would use the other's phrase in their own shop.",
+     "votes": 2
+    },
+    {
+     "concept": "The state where two stored descriptions of the same real thing disagree, so the record set contradicts itself.",
+     "termA": "conflicting records",
+     "termB": "data inconsistency",
+     "rationale": "Both name the failure where the store holds contradictory information about one entity. The librarian sees it as duplicate or clashing catalog entries; the DBA sees it as inconsistent data across rows or tables. Same defect, distinct vocabulary.",
+     "votes": 2
+    },
+    {
+     "concept": "Reworking messy or non-conforming entries so they match the required structure and rules.",
+     "termA": "authority control / cleanup",
+     "termB": "data cleansing",
+     "rationale": "Both are the corrective process of bringing nonstandard entries into conformance with the standard. The librarian normalizes headings and reconciles names; the DBA scrubs and normalizes field values. Same remediation process, different trade word.",
+     "votes": 2
+    },
+    {
+     "concept": "A stored pointer or entry that leads to a target which no longer exists.",
+     "termA": "broken link",
+     "termB": "dangling reference",
+     "rationale": "Both are the failure of a reference that points at a resource that is gone. The librarian means a dead URL or link to a withdrawn item; the DBA means an orphaned foreign key pointing to a deleted row. Same broken-pointer condition, each named in its own idiom.",
+     "votes": 2
+    },
+    {
+     "concept": "A rule that forbids two records from representing the same thing more than once.",
+     "termA": "de-duplication rule",
+     "termB": "unique constraint",
+     "rationale": "Both enforce single representation of an entity. The librarian dedupes so one work isn't cataloged twice; the DBA declares a unique or primary-key constraint. Same one-and-only-one restriction, expressed with each field's own phrase.",
+     "votes": 2
+    },
+    {
+     "concept": "Making a preservation copy so the collection can be restored if the working set is lost or damaged.",
+     "termA": "archival copy",
+     "termB": "backup",
+     "rationale": "Both are a safeguarded duplicate kept for recovery. The librarian keeps an archival or preservation master; the DBA keeps a backup. Same protective-copy concept, but a librarian rarely says 'backup' of holdings and a DBA rarely says 'archival copy' of a database dump.",
+     "votes": 2
+    },
+    {
+     "concept": "The requirement that access follows agreed permissions so only authorized users reach restricted material.",
+     "termA": "access restrictions",
+     "termB": "access control / permissions",
+     "rationale": "Both are the constraint governing who may reach what. The librarian manages access restrictions on protected or licensed collections; the DBA manages permissions and grants. Same gatekeeping constraint, near but distinct wording per register.",
+     "votes": 2
+    }
+   ],
+   "hardNegativesB": [
+    {
+     "term": "normalization",
+     "nearMissForConcept": "Reworking messy or non-conforming entries so they match the required structure and rules (data cleansing).",
+     "rationale": "Sounds like cleanup, but in DBA speech normalization means restructuring a schema to eliminate redundancy across tables, not correcting or standardizing the values in existing records. It is a design activity, not remediation of dirty data.",
+     "votes": 3
+    },
+    {
+     "term": "view",
+     "nearMissForConcept": "A single organized record that describes one item (catalog record / row).",
+     "rationale": "A view returns rows and looks record-like, but it is a saved query producing a virtual result set, not a stored unit of description. It holds no data of its own and is not the atomic record the pairing targets.",
+     "votes": 3
+    },
+    {
+     "term": "data type",
+     "nearMissForConcept": "A term drawn from a fixed approved list (controlled vocabulary / enumerated type).",
+     "rationale": "A data type constrains the format (integer, date, text) of a field, not the specific set of allowed values. Controlled vocabulary restricts to a named list of permissible entries; a data type does not, so it is the wrong swap.",
+     "votes": 3
+    },
+    {
+     "term": "cache",
+     "nearMissForConcept": "A preservation copy kept for recovery (archival copy / backup).",
+     "rationale": "A cache is a duplicate copy too, but it exists for speed and is transient and discardable, not a safeguarded copy kept for restoring lost data. Its purpose is performance, not preservation, so it is wrong for the backup concept.",
+     "votes": 3
+    },
+    {
+     "term": "foreign key",
+     "nearMissForConcept": "The unique fixed identifier assigned to one item (call number / primary key).",
+     "rationale": "A foreign key references a primary key but is not itself the unique handle of the item; it can repeat and it points elsewhere. It identifies a relationship, not the definitive single identifier the pairing needs.",
+     "votes": 3
+    },
+    {
+     "term": "truncation",
+     "nearMissForConcept": "Removing an item from the active collection (weeding / delete).",
+     "rationale": "TRUNCATE removes data, so it seems close, but it empties an entire table wholesale rather than removing one item's record. Weeding/delete concerns withdrawing a specific item, not clearing the whole set.",
+     "votes": 3
+    },
+    {
+     "term": "deadlock",
+     "nearMissForConcept": "The point at which too many requests exceed capacity (peak demand / bottleneck).",
+     "rationale": "A deadlock is a concurrency failure, but it is a mutual-wait standoff between transactions holding each other's locks, not a throughput saturation from excess load. Different failure mechanism than a capacity bottleneck.",
+     "votes": 3
+    },
+    {
+     "term": "replica",
+     "nearMissForConcept": "A stored pointer that leads to a target which no longer exists (broken link / dangling reference).",
+     "rationale": "A replica is a maintained duplicate of data for availability, not a reference at all, let alone a broken one. It shares nothing with the failed-pointer concept despite sounding technical and copy-related.",
+     "votes": 3
+    }
+   ],
+   "refereeCount": 3,
+   "survived": 12,
+   "proposed": 16
+  },
+  {
+   "id": "chef-chemist",
+   "registerA": "a restaurant chef",
+   "registerB": "a physical chemist",
+   "surfaceExpectation": "mixed: shared physical processes, split between craft and formal terms",
+   "pairs": [
+    {
+     "concept": "The formation of a stable dispersion in which tiny droplets of one liquid remain suspended throughout another liquid they would normally separate from, held apart by a substance that coats the droplet surfaces.",
+     "termA": "emulsifying / bringing the sauce together",
+     "termB": "forming a stabilized emulsion",
+     "rationale": "Both name the exact same physical system: dispersed droplets of one immiscible liquid in another, kept from coalescing by a surface-active agent. The chef speaks of the outcome at the pan (a smooth unified sauce); the chemist names the colloidal system by its formal type. Neither would spontaneously use the other's phrasing in their own workflow.",
+     "votes": 3
+    },
+    {
+     "concept": "The point at which two liquids that were combined stop staying blended and visibly split back into separate layers or droplets.",
+     "termA": "the sauce broke / it split",
+     "termB": "the emulsion destabilized / phase separation",
+     "rationale": "Same failure of a dispersed system: loss of stability leading to coalescence and separation into distinct phases. The chef describes the observable ruin; the chemist describes the mechanism. A chef never says 'phase separation' and a chemist never says 'broke' in a paper.",
+     "votes": 3
+    },
+    {
+     "concept": "Driving off water from a mixture by heating so that dissolved substances become more concentrated and flavors intensify.",
+     "termA": "reducing / cooking it down",
+     "termB": "concentration by evaporation of the solvent",
+     "rationale": "Identical process: removal of the volatile solvent (water) by heat, raising solute concentration. Chef names the culinary goal, chemist names the mass-transfer operation. 'Reduce' would confuse a chemist (who reads it as a redox term); 'evaporation of solvent' never appears on a line.",
+     "votes": 3
+    },
+    {
+     "concept": "The conversion of a liquid to a gel or solid network when heated, caused by proteins unfolding and linking into a continuous mesh.",
+     "termA": "setting / the eggs setting up",
+     "termB": "thermal denaturation and gelation of protein",
+     "rationale": "Same phenomenon: heat unfolds proteins which cross-link into a space-spanning network that immobilizes the liquid. Chef sees custard firming; chemist describes denaturation plus network formation. Chef would never say 'denaturation', chemist would never call it 'setting up'.",
+     "votes": 3
+    },
+    {
+     "concept": "The thickness or resistance-to-flow of a liquid, and how that resistance changes as you stir or pour it.",
+     "termA": "the body / how it coats the spoon",
+     "termB": "viscosity (and shear-thinning behavior)",
+     "rationale": "Same measurable property: internal resistance to flow. Chef judges it by nappe (coating a spoon) and mouthfeel; chemist measures viscosity and its dependence on shear rate. The chef's 'body' and the chemist's 'viscosity' name the identical physical quantity.",
+     "votes": 3
+    },
+    {
+     "concept": "The state where a solution holds as much dissolved solid as it possibly can at a given temperature, so any more just settles out undissolved.",
+     "termA": "as much salt/sugar as the water will take",
+     "termB": "a saturated solution",
+     "rationale": "Same equilibrium condition: solute concentration at the solubility limit, excess remaining as solid phase. Chef expresses it operationally ('it won't take any more'); chemist names it as saturation. A cook doesn't say 'saturated solution', a chemist doesn't say 'as much as it'll take'.",
+     "votes": 3
+    },
+    {
+     "concept": "Whether a substance readily mixes into another to form a single uniform liquid, versus staying as separate layers.",
+     "termA": "it won't mix in / oil and water don't blend",
+     "termB": "miscibility / immiscibility",
+     "rationale": "Same property: the capacity of two liquids to form a single homogeneous phase. Chef speaks of things 'not wanting to mix'; chemist uses miscible/immiscible. The chemist's term never surfaces on a menu or in a kitchen.",
+     "votes": 3
+    },
+    {
+     "concept": "The tendency of aromatic molecules to escape into the air more readily when warm, which is why hot food smells stronger.",
+     "termA": "the aromas coming off it / it's more fragrant hot",
+     "termB": "increased volatility / vapor-phase release of volatiles",
+     "rationale": "Same physical fact: elevated temperature raises the vapor pressure of aroma compounds so more enter the gas phase. Chef notices smell intensity; chemist speaks of volatility and partitioning into the vapor phase. Distinct working vocabularies for one mechanism.",
+     "votes": 3
+    },
+    {
+     "concept": "Speeding up softening or tenderizing of tough tissue by holding it at moderate heat for a long time so that connective structure gradually breaks down.",
+     "termA": "low and slow / braising until it breaks down",
+     "termB": "slow hydrolysis of collagen to gelatin",
+     "rationale": "Same chemistry: prolonged moist heat hydrolyzes collagen into soluble gelatin, tenderizing the tissue. Chef frames it as technique and doneness; chemist as the hydrolysis reaction. Neither would use the other's phrasing unprompted.",
+     "votes": 3
+    },
+    {
+     "concept": "The measure of how acidic or basic a water-based mixture is, which governs how ingredients behave and taste.",
+     "termA": "the acidity / brightness / how sour it reads",
+     "termB": "pH",
+     "rationale": "Both track hydrogen-ion concentration in an aqueous system. Chef judges acidity by taste ('needs more brightness / acid'); chemist quantifies it as pH. The chef almost never says 'pH' in service; the chemist doesn't say 'brightness'.",
+     "votes": 3
+    },
+    {
+     "concept": "The temperature range in which fats soften and turn from solid to liquid, spread rather than sharp because the material is a mixture of many components.",
+     "termA": "where the butter melts / melting the fat",
+     "termB": "melting range of the lipid",
+     "rationale": "Both pick out the solid-to-liquid transition of fats. Because fats are mixtures, both professions actually treat it as a range, not a single point. The chef frames it by handling behavior; the chemist by the thermodynamic transition of the lipid material.",
+     "votes": 2
+    },
+    {
+     "concept": "The formation of ordered solid grains from a concentrated sugar syrup, sometimes wanted and sometimes a defect.",
+     "termA": "the sugar crystallizing / grainy / it seized",
+     "termB": "crystallization / nucleation of the solute",
+     "rationale": "Both name the transition of dissolved sugar into an ordered solid phase from a supersaturated syrup. Chef judges it as texture (grainy caramel) and even shares the word 'crystallize', but frames control as 'don't let it seize'; chemist frames it as nucleation and crystal growth.",
+     "votes": 2
+    }
+   ],
+   "hardNegativesB": [
+    {
+     "term": "caramelization",
+     "nearMissForConcept": "The browning reaction between amino acids and reducing sugars under heat (Maillard).",
+     "rationale": "Caramelization is browning of sugars alone by pyrolysis, with no amino acids involved. It looks like the same 'browning' concept but is a chemically distinct pathway, so it is the wrong swap for the Maillard pairing.",
+     "votes": 3
+    },
+    {
+     "term": "colloid",
+     "nearMissForConcept": "A stable dispersion of tiny liquid droplets in another liquid (emulsion).",
+     "rationale": "An emulsion is one specific kind of colloid (liquid-in-liquid), but 'colloid' also covers sols, foams, and aerosols. It is broader than the concept and so an inexact substitution.",
+     "votes": 3
+    },
+    {
+     "term": "sublimation",
+     "nearMissForConcept": "Driving off water by heating to concentrate a mixture (reduction).",
+     "rationale": "Sublimation is a solid going directly to vapor without a liquid phase. It resembles 'evaporating something off' but the reduction concept is evaporation from a liquid, not sublimation, so it is wrong.",
+     "votes": 3
+    },
+    {
+     "term": "coagulation",
+     "nearMissForConcept": "The conversion of liquid to a gel/solid network when proteins unfold and link (setting).",
+     "rationale": "Coagulation names protein aggregation into clumps or curds, but the setting concept is specifically formation of a continuous space-spanning gel network; a chemist distinguishes coagulation (aggregation/precipitation) from gelation, so it is a near-miss not a match.",
+     "votes": 3
+    },
+    {
+     "term": "solubility",
+     "nearMissForConcept": "A solution holding as much dissolved solid as it can at a temperature (saturated).",
+     "rationale": "Solubility is the numerical limit itself, a property of the substance; 'saturated solution' is the state of a mixture at that limit. Related but not the same thing—one is a parameter, the other a condition.",
+     "votes": 3
+    },
+    {
+     "term": "latent heat",
+     "nearMissForConcept": "The temperature ceiling of a boiling water-based mixture.",
+     "rationale": "Latent heat is the energy absorbed during the phase change and explains the plateau, but it is not itself the temperature-limit concept; naming the energy quantity is not the same as naming the constraint the chef means.",
+     "votes": 3
+    },
+    {
+     "term": "Newtonian fluid",
+     "nearMissForConcept": "A mixture that flows when pushed but holds shape at rest (shear-thinning).",
+     "rationale": "A Newtonian fluid has viscosity independent of shear rate—the exact opposite behavior. It is superficially in the same rheology vocabulary but describes the contrary property.",
+     "votes": 3
+    },
+    {
+     "term": "vapor pressure",
+     "nearMissForConcept": "Aroma molecules escaping into the air more readily when warm (volatility).",
+     "rationale": "Vapor pressure is the equilibrium property that underlies volatility, but it is a static quantity at a given temperature, not the dynamic 'release of aromas' the chef perceives; a chemist would not treat them as identical.",
+     "votes": 3
+    }
+   ],
+   "refereeCount": 3,
+   "survived": 12,
+   "proposed": 16
+  }
+ ]
+}

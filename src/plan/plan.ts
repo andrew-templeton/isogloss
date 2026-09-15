@@ -13,7 +13,7 @@ import { fromText, zipfOfMax } from '../distribution/frequency.js'
 import { tokenize, bigrams, type TokenSpan } from '../distribution/tokenize.js'
 import { standingOf, type TermFinding } from '../distribution/residual.js'
 import { routeTerm, type RoutedTerm } from '../channels/routing.js'
-import { foldReport, type Fold } from '../folds/quanta.js'
+import { foldReport, type Fold, type DiagramPlacement } from '../folds/quanta.js'
 import type { AudienceModel } from '../audience/schema.js'
 import { nativeTermSet, collisionMap } from '../audience/schema.js'
 import { frontierPolicy, type FrontierPoint } from '../frontier/frontier.js'
@@ -52,6 +52,11 @@ export const buildPlan = (
     readonly audienceTable?: FrequencyTable
     /** Operating point on the fidelity-legibility frontier. Default 'balanced'. */
     readonly frontier?: FrontierPoint
+    /**
+     * Figures placed in this text, for fold-budget credit. Omit to measure the
+     * prose alone - which is what every call before the diagram layer did.
+     */
+    readonly diagrams?: readonly DiagramPlacement[]
   } = {},
 ): RewritePlan => {
   const source = fromText(text)
@@ -75,7 +80,7 @@ export const buildPlan = (
     // Only unigrams are frequency-scored in v0; bigrams surface only via
     // collision lists (multi-word terms of art must be declared, not inferred).
     const isBigram = term.includes(' ')
-    const { standing, misreadAs } = standingOf(
+    const { standing, misreadAs, misreadings, substituteWith } = standingOf(
       term,
       audienceTable,
       ambient,
@@ -93,6 +98,8 @@ export const buildPlan = (
       ambientZipf: zipfOfMax(ambient, term),
       standing,
       ...(misreadAs !== undefined ? { misreadAs } : {}),
+      ...(misreadings !== undefined ? { misreadings } : {}),
+      ...(substituteWith !== undefined ? { substituteWith } : {}),
     }
     const routed = routeTerm(finding, audience, { movementBias: policy.movementBias })
     if (routed.treatment === 'keep') continue // routed to no-op; keep the plan high-signal
@@ -107,6 +114,7 @@ export const buildPlan = (
   const folds = foldReport(text, nonNative, {
     foldWords: audience.foldWords,
     cap: audience.quantaPerFold,
+    ...(opts.diagrams === undefined ? {} : { diagrams: opts.diagrams }),
   })
 
   const totalTokens = tokens.length

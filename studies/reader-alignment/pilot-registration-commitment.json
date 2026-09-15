@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "551dae61-1311-4445-b252-dbd8b404628a",
+  "digest": "ef63492c67a454c723f052c0dd3677bb5d415532dba851936f267cae86c017c4",
+  "mode": "exploratory",
+  "audience": {
+    "id": "business-decision-reader-nontechnical-v1",
+    "background": "Business decision-makers unfamiliar with technical jargon, who review business cases or diligence and can read percentages.",
+    "eligibility": [
+      "I am an adult who has reviewed a business case, investment decision, or operating budget.",
+      "Machine-learning and statistical jargon are unfamiliar in my usual work.",
+      "I can read English paragraphs and numerical percentages without assistance."
+    ]
+  },
+  "scope": "Exploratory reader pilot for business decision-makers unfamiliar with technical jargon, using four already-public diligence passages and exact historical rewrites. Estimates describe this frozen case set only; they do not qualify current Isogloss or a human population.",
+  "samplingFrame": "Four purposively selected, already-public PE-audience corpus cases; convenience recruitment, with reader as the clustered analysis unit.",
+  "recruitment": "The operator invites eligible volunteers through their own authorized process; this tool does not contact or recruit anyone.",
+  "plannedParticipants": 12,
+  "plannedCases": 4,
+  "criteria": {
+    "minimumComprehensionGain": 0.1,
+    "minimumPreferenceGain": 0.1,
+    "maximumCandidateFidelityFailure": 0.1
+  },
+  "alpha": 0.05,
+  "exclusions": [
+    "Missing answers and abstentions remain reported and block complete evidence.",
+    "Ineligible readers or prior exposure are shown separately; no replacement after examining answers.",
+    "Model or test actors are never counted as human participants."
+  ],
+  "note": "Record this digest before collection. A local timestamp or digest alone does not prove preregistration.",
+  "collectionStatus": "prepared; no reader ballots collected",
+  "evidenceKind": "registration commitment only; no outcome evidence"
+}

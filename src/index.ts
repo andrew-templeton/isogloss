@@ -28,6 +28,7 @@ export {
   defaultThresholds,
   type TermStanding,
   type TermFinding,
+  type CollisionSense,
   type StandingThresholds,
 } from './distribution/residual.js'
 export {
@@ -44,8 +45,20 @@ export {
   type CollisionTerm,
 } from './audience/schema.js'
 export { composeLexicons, mergeAudiences } from './audience/compose.js'
-export { routeTerm, type Treatment, type RoutedTerm } from './channels/routing.js'
-export { foldReport, type Fold } from './folds/quanta.js'
+export {
+  routeTerm,
+  routeConcept,
+  isDiagramTreatment,
+  FIGURE_KINDS,
+  DEFAULT_FOREIGN_ABOVE,
+  type Treatment,
+  type RoutedTerm,
+  type FigureKind,
+  type ConceptStanding,
+  type ConceptFinding,
+  type RoutedConcept,
+} from './channels/routing.js'
+export { foldReport, type Fold, type DiagramPlacement } from './folds/quanta.js'
 export { buildPlan, type RewritePlan, type PlannedTerm } from './plan/plan.js'
 export {
   frontierPolicy,
@@ -88,6 +101,8 @@ export {
   audienceConceptCloud,
   conceptManifoldReport,
   manifoldPlanLines,
+  conceptFindings,
+  diagramConcepts,
   type ConceptMapping,
   type ManifoldReport,
 } from './manifold/manifold.js'
@@ -124,8 +139,12 @@ export {
   rephrase,
   scanBanned,
   scanFrozen,
+  diagramPlacements,
   RephraseResultSchema,
+  RephraseWithDiagramsSchema,
+  DiagramSpecSchema,
   type RephraseResult,
+  type DiagramSpec,
 } from './rephrase/rephrase.js'
 export {
   judgeOnce,
