@@ -6,6 +6,8 @@
 npm install isogloss
 ```
 
+For use within a larger assertion composition, see the [external Quality-SGD module example](./integrations/quality-sgd/README.md). It exposes a scoped text-fold diagnostic with an explicit assertion card; the composition engine remains a separate project.
+
 The objective, stated once: **minimal semantic loss with maximal legibility between readers.** Every mechanism below is one of those two terms made measurable - semantic loss by fidelity judges and document-embedding distance, legibility by frequency math, collision detection, and working-memory budgets.
 
 ## The idea
